@@ -4,6 +4,7 @@
 \usepackage{bm}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{placeins}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \newcommand{\M}{\mathsf{M}}
@@ -47,10 +48,10 @@
 
 The Letter states results; this document derives them and documents every number. It is written to be read from the beginning by someone who knows linear vibration theory but has not worked with impacting systems. Sections~\ref{sec:device}--\ref{sec:impacts} describe the physical model. Sections~\ref{sec:p1}--\ref{sec:multi} contain the theory, with every step shown. Sections~\ref{sec:numerics}--\ref{sec:gating} describe the computations that test the theory, and Sec.~\ref{sec:repro} explains how to reproduce them. Equations of the Letter are cited as ``Letter Eq.~(n)''.
 
-Table~\ref{tab:map} maps each claim of the Letter to the section that supports it and to the script that produces the numbers. All scripts are in the public repository~\cite{code}; outputs are written to \code{studies/out/}.
+Table~\ref{tab:map} maps each claim of the Letter to the section that supports it and to the script that produces the numbers. All scripts are in the public repository SlingshotX~\cite{code}, in the folder \code{SlingshotX-1.0}; outputs are written to \code{studies/out/}.
 
 \begin{table}[!htbp]
-\caption{Where each claim of the Letter is derived and computed. Scripts are in \code{studies/} unless a path is given.}
+\caption{Where each claim of the Letter is derived and computed. Paths are relative to the folder \code{SlingshotX-1.0} of the repository~\cite{code}; scripts are in \code{studies/} unless a path is given.}
 \label{tab:map}
 \begin{ruledtabular}
 \begin{tabular}{p{0.42\linewidth}p{0.14\linewidth}p{0.36\linewidth}}
@@ -845,7 +846,7 @@ Over the strain-admissible runs, the inertia counterfactual changes the delivere
 \label{sec:repro}
 %===========================================================================
 
-The code is a Python package (\code{slingshot}) with the layout below; it requires NumPy, SciPy and Matplotlib and was run with Python 3.13, NumPy 2.5, SciPy 1.18 and Matplotlib 3.11 on two CPU cores.
+Code, data and manuscript sources are in the public repository SlingshotX~\cite{code}, released under the MIT license. The repository has two main folders. \code{SlingshotX-1.0} holds the Python package \code{slingshot}, its tests, the study scripts with their saved outputs, and the script that regenerates the figures of the Letter. \code{Publications} holds the Letter, this Supplemental Material and their LaTeX sources. The package requires NumPy, SciPy and Matplotlib; the results were obtained with Python 3.13, NumPy 2.5, SciPy 1.18 and Matplotlib 3.11 on two CPU cores. Paths below are relative to \code{SlingshotX-1.0}.
 
 \begin{ruledtabular}
 \begin{tabular}{p{0.36\linewidth}p{0.56\linewidth}}
@@ -855,14 +856,17 @@ The code is a Python package (\code{slingshot}) with the layout below; it requir
 \code{src/slingshot/linear.py} & linearization, period-one and multi-impact orbits, impact resonances, loaded modes \\
 \code{src/slingshot/compliant.py} & Hertzian contact law and its integrator \\
 \code{src/slingshot/fe.py} & finite-element receiver \\
-\code{studies/s1}--\code{s8c} & the studies of Table~\ref{tab:map}; outputs in \code{studies/out/} \\
-\code{paper/figures/make\_figures.py} & the figures of the Letter, from the saved outputs \\
+\code{tests/} & the 75 verification tests of Table~\ref{tab:tests} \\
+\code{studies/s1}--\code{s8c} & the studies of Table~\ref{tab:map} \\
+\code{studies/out/} & saved outputs of every study (JSON data, PDF and PNG figures) \\
+\code{figures/make\_figures.py} & Figs.~2--4 of the Letter, from the saved outputs \\
 \end{tabular}
 \end{ruledtabular}
 
 \medskip
-After \code{pip install -e .[dev]}, \code{pytest} runs the 75 tests in about 30~s. The studies run from the repository root with \code{python studies/<name>.py}; the frequency sweep takes about 3~min, the robustness study about 5~min and the random-design study about 25~min on two cores. Random draws use fixed seeds (20261212 for the designs). Every simulation stores its energy-ledger residual, so any run can be audited after the fact.
+To reproduce the results, run from \code{SlingshotX-1.0}: \code{pip install -e ".[dev]"}, then \code{pytest}, which runs the 75 tests in about 30~s, then \code{python studies/<name>.py} for each study. The frequency sweep takes about 3~min, the robustness study about 5~min and the random-design study about 25~min on two cores. Random draws use fixed seeds (20261212 for the designs). Every simulation stores its energy-ledger residual, so any run can be audited after the fact.
 
+\FloatBarrier
 \bibliography{references,letter_extra}
 
 \end{document}

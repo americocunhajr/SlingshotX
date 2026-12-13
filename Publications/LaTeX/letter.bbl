@@ -242,10 +242,10 @@
   \bibinfo {pages} {357} (\bibinfo {year} {2011})}\BibitemShut {NoStop}%
 \bibitem [{cod()}]{code}%
   \BibitemOpen
-  \href@noop {} {}\bibinfo {note} {A. Cunha Jr., source code, study scripts and
-  data for this article, GitHub repository
-  https://github.com/americocunhajr/SlingshotX, archived on Zenodo, doi:[to be
-  inserted by the author]}\BibitemShut {NoStop}%
+  \href@noop {} {}\bibinfo {note} {A. Cunha Jr., SlingshotX: Slingshot
+  eXploration of Impact-Driven Energy Transfer, version 1.0,
+  \url{https://github.com/americocunhajr/SlingshotX} (2026), archived on
+  Zenodo, doi:[to be inserted by the author]}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Hairer}\ \emph {et~al.}(1993)\citenamefont {Hairer},
   \citenamefont {N{\o}rsett},\ and\ \citenamefont {Wanner}}]{Hairer1993}%
   \BibitemOpen

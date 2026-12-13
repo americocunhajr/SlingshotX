@@ -163,7 +163,7 @@ def kappa(lam, e1=0.95, e2=0.5):
 def fig3():
     s2 = load("s2_restitution")
     es = np.array(s2["e"])
-    fig, axes = plt.subplots(2, 1, figsize=(W1, 4.3), gridspec_kw={"hspace": 0.42})
+    fig, axes = plt.subplots(1, 2, figsize=(W2, 2.55), gridspec_kw={"wspace": 0.24})
     ax = axes[0]
     style = {"frozen, impact resonance": (COL["frozen"], "-", "o"),
              "frozen, off resonance": (COL["frozen"], (0, (3, 2)), "o"),

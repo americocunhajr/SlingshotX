@@ -2,6 +2,7 @@
 
 \usepackage{graphicx}
 \usepackage{bm}
+\usepackage{placeins}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \newcommand{\M}{\mathsf{M}}
@@ -99,11 +100,11 @@ Each term increases with $\Omega$ and jumps from $+\infty$ to $-\infty$ where $\
 \label{fig:spectra}
 \end{figure*}
 
-\begin{figure}[!tb]
-\includegraphics[width=\columnwidth]{figures/fig3_restitution.pdf}
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig3_restitution.pdf}
 \caption{Restitution signature. (a)~Power against restitution, normalized at $e=0.8$, at and away from impact resonances: frozen variant at 2.105~Hz ($A=0.03$~m/s$^2$) and 2.6~Hz, removed variant at 3.25 and 2.6~Hz ($A=0.1$~m/s$^2$). Lines: closed form; symbols: simulations, open where the motion is not period-one. (b)~Impulse ratio $J(0.95)/J(0.5)$ from the exact damped theory for 200 random designs, two variants and 40 frequencies each, against $|K|$. Curves: the exact ratio for $r=0$ and three values of $\Lambda$.}
 \label{fig:restitution}
-\end{figure}
+\end{figure*}
 
 
 At an impact resonance, the train of past impulses leaves the two bodies, one period later, exactly where they were relative to each other. The gap condition~\eqref{eq:gap} then no longer involves $J$ ($K=0$), and the impulse reaches $J_{\rm env}\sqrt{1-r^2}$, limited only by restitution and dissipation. Near a pole of $G$, by contrast, the memory of earlier impulses is large and $|K|\gg1$: the impulse falls to $J\to(|D|-\Delta_0\,\mathrm{sgn}\,K)/|G|$, a value fixed by kinematics and independent of both $e$ and $\Lambda$. Transfer is thus suppressed where linear intuition expects it to be largest, and harvesting peaks sit near impact resonances, not at natural frequencies (Fig.~\ref{fig:spectra}). For the frozen variant $G_0$ vanishes at 2.10~Hz, between the receiver mode (1.83~Hz) and the striker mode (2.48~Hz); the exact theory and the simulations peak at 2.11 and 2.10~Hz, where the impulse reaches 98\% of its envelope. For the free variant the zeros at 1.808, 2.035 and 2.762~Hz match the peaks of the exact theory at 1.805, 2.04 and 2.74~Hz. Two corrections refine the comparison (\SM{S8}). A resistive load stiffens each mode by $(\vartheta^2/C_p)\,\omega^2R^2C_p^2/(1+\omega^2R^2C_p^2)$; with load-corrected modes the zeros move up by 0.7--2.3\% and coincide with the zeros of the exact damped $G$ (3.3800 against 3.3802~Hz for the removed variant). At small forcing, a peak can also be cut off where the orbit ceases to exist: for the removed variant at $A=0.1$~m/s$^2$ grazing occurs at 3.31~Hz, so the peak sits at 3.21~Hz, and it moves to 3.35~Hz at $A=10$~m/s$^2$. Across 200 random designs (\SM{S12}), an impulse maximum of the exact damped theory lies within 15\% of 95\% of the 2734 impact resonances found, with a median offset of 2.4\% (1.3\% in intervals bounded by natural frequencies rather than by subharmonics). Damping erases some zeros between closely spaced subharmonics, where the memory of earlier impacts has decayed.
@@ -117,7 +118,7 @@ The influence of restitution decays as $K^{-2}$ away from an impact resonance an
 
 The law explains why the details of the contact barely matter. We replaced Newton's law by a Hertzian contact with hysteretic damping~\cite{HuntCrossley1975,Flores2011} for a steel striker on a PEEK or a steel pad, with contact times of 0.07--0.45~ms. The harvested power changes by a median 0.3--0.4\% (\SM{S13}). The compliant contact realizes an effective restitution $e_{\rm eff}=0.788$ instead of the nominal 0.8, and inserting $e_{\rm eff}$ into the closed form predicts the larger changes near resonance [Fig.~\ref{fig:mechanisms}(a)]: $-2.6\%$ predicted against $-2.5\%$ and $-2.6\%$ simulated for the frozen variant at 2.1~Hz, and $-5.3\%$ against $-5.2\%$ for the removed variant at 3.2~Hz. As long as contacts are much shorter than the periods of the modes they excite (here 0.45~ms against 11~ms for the second beam mode), contact compliance acts only through $e_{\rm eff}$ and, by Eq.~\eqref{eq:law}, matters only near impact resonances. Higher beam modes act in a similar way. In a converged finite-element model they take 1.5\% of the receiver's impulsive compliance, which lowers $m_*$ by 0.5\% and the frozen resonance peak by 2.4\%, independently of their damping. Coulomb friction in the pivots changes the power by a median 0.2\%.
 
-\begin{figure}[!b]
+\begin{figure}[!tb]
 \includegraphics[width=\columnwidth]{figures/fig4_mechanisms.pdf}
 \caption{(a)~Change in harvested power when Newton's law is replaced by a Hertzian contact (circles: PEEK pad; crosses: steel pad; colors as in Fig.~\ref{fig:spectra}), against the closed form evaluated with the effective restitution of the contact. Line: equality. (b)~Change in the energy delivered to the receiver, recomputed impact by impact, when the configuration dependence of $M_2(\varphi)$ is removed or when the receiver's pre-impact velocity $w^-$ is set to zero; 30 strain-admissible simulations of the free variant. Bars: medians.}
 \label{fig:mechanisms}
@@ -129,6 +130,8 @@ Near this resonance the period-one orbit is inadmissible: on 1.30--2.12~Hz the s
 
 Energy transfer by repeated collisions is thus organized by the zeros of the periodic Green's function of the contact, which depend only on the modal frequencies and contact participations of the colliding bodies. This yields three rules for any linear striker--receiver pair, from impact dampers to frequency up-converting harvesters. Tune the drive to impact resonances rather than to natural frequencies. Use the sensitivity to restitution, for instance by exchanging pads, to tell whether a device operates at one. Add degrees of freedom to the receiver to place impact resonances where they are needed. Contact stiffness, higher modes and inertia modulation matter far less. The theory assumes Newtonian impacts with constant $e$. A velocity-dependent restitution would make $K$ depend on the amplitude; extending the law to that case and to non-periodic regimes is the natural next step.
 
+\FloatBarrier
+
 \begin{acknowledgments}
 A.C.J.\ acknowledges the support of the Brazilian National Council for Scientific and Technological Development (CNPq), grant 303324/2026-0, of the Carlos Chagas Filho Research Foundation of Rio de Janeiro State (FAPERJ), grant 204.477/2024, and of the Coordination for the Improvement of Higher Education Personnel (CAPES), Finance Code 001. He also acknowledges the support of the National Institute of Science and Technology -- Smart Structures in Engineering (INCT-EIE), funded by CNPq under grant 406148/2022-8, and of the Minas Gerais State Research Support Foundation (FAPEMIG).
 
@@ -136,8 +139,8 @@ A.C.J.\ acknowledges the support of the Brazilian National Council for Scientifi
 \end{acknowledgments}
 
 \section*{Data availability}
-% TODO(author): replace the placeholder in Ref. [code] with the repository URL and the Zenodo DOI of the release.
-The code and data that support the findings of this article are openly available~\cite{code}.
+% TODO(author): add the Zenodo DOI of the release to Ref. [code].
+The code, data and manuscript sources that support the findings of this article are openly available in the SlingshotX repository~\cite{code}, released under the MIT license. The folder \texttt{SlingshotX-1.0} contains the Python package (event-driven simulator of the full model, closed-form period-one and multi-impact orbits, impact resonances, Hertzian-contact and finite-element receivers), the 75 verification tests, the scripts of all studies with their saved outputs, and the script that regenerates Figs.~2--4 from these outputs. The folder \texttt{Publications} contains this Letter, the Supplemental Material and their LaTeX sources.
 
 \nocite{Hairer1993,Baumgarte1972,Johnson1985,ErturkInman2011,Virtanen2020}
 \bibliography{references,letter_extra}
