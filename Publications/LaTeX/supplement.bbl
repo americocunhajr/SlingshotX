@@ -86,10 +86,10 @@
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~A.}\ \bibnamefont
   {Kember}}\ and\ \bibinfo {author} {\bibfnamefont {V.~I.}\ \bibnamefont
   {Babitsky}},\ }\bibfield  {title} {\bibinfo {title} {Excitation of
-  vibro-impact systems by periodic impulses},\ }\href
-  {https://doi.org/10.1006/jsvi.1999.2353} {\bibfield  {journal} {\bibinfo
-  {journal} {J. Sound Vib.}\ }\textbf {\bibinfo {volume} {227}},\ \bibinfo
-  {pages} {427} (\bibinfo {year} {1999})}\BibitemShut {NoStop}%
+  vibro-impact systems by periodic impulses},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {J. Sound Vib.}\ }\textbf {\bibinfo {volume}
+  {227}},\ \bibinfo {pages} {427} (\bibinfo {year} {1999})}\BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Leine}\ and\ \citenamefont
   {Nijmeijer}(2004)}]{LeineNijmeijer2004}%
   \BibitemOpen
