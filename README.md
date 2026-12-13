@@ -1,1 +1,119 @@
-# SlingshotX
+## Slingshot eXploration of Impact-Driven Energy Transfer
+
+**SlingshotX: Slingshot eXploration of Impact-Driven Energy Transfer** is an open-source Python code for the nonlinear dynamics of a pendulum-driven piezoelectric energy harvester, in which a driven hammer pendulum repeatedly strikes the tip of a gravity-loaded piezoelectric bimorph that carries a second pendulum. It combines an event-driven simulator of the full nonlinear model with a closed-form theory of periodic impacting motion, impact resonances and the restitution law of energy transfer by repeated collisions.
+
+
+<p align="center">
+<img src="logo/SlingshotX-Cover.png" width="90%">
+</p>
+
+### Table of Contents
+- [Overview](#overview)
+- [Features](#features)
+- [Usage](#usage)
+- [Documentation](#documentation)
+- [Reproducibility](#reproducibility)
+- [Authors](#authors)
+- [Citing SlingshotX](#citing-slingshotx)
+- [License](#license)
+- [Institutional support](#institutional-support)
+- [Funding](#funding)
+- [Contact](#contact)
+
+### Overview
+**SlingshotX** was developed to study how a driven striker transfers energy, through repeated collisions, into a compliant multi-mode receiver, with emphasis on:
+- Closed-form periodic impacting orbits of linear striker–receiver pairs
+- Impact resonances, the zeros of the periodic Green's function of the contact
+- Restitution sensitivity as a signature of operating at an impact resonance
+- Event-driven simulation of non-smooth dynamics with exact energy accounting
+- Robustness to contact compliance, higher beam modes and pivot friction
+
+The code is designed to bridge theory and computation: every closed-form prediction is checked against simulations of the full nonlinear model, and every simulation carries an energy ledger that certifies its accuracy.
+
+This repository accompanies the developments presented in:
+- *A. Cunha Jr*, Impact resonances and a restitution law for energy transfer by repeated collisions, manuscript, 2026.
+
+### Features
+- Full nonlinear model: Lagrangian with a gravity-softened single-mode PZT bimorph, a hammer pendulum, an internal pendulum and a resistive load
+- Newton impact law with configuration-dependent effective mass; chattering resolved into persistent contact
+- Per-subsystem energy ledger with residuals below 10⁻⁹
+- Closed-form period-one impacting orbits: impact phase, impulse, existence, admissibility, Floquet stability and harvested power
+- Semi-analytical periodic orbits with several impacts per period
+- Impact compliance, load-corrected modes and impact resonances
+- Hertzian contact model, finite-element receiver and Coulomb pivot friction for robustness studies
+- 75 verification tests, including an independent symbolic derivation of the equations of motion
+- Study scripts that reproduce every number and figure of the accompanying article
+
+### Usage
+To get started with **SlingshotX**, follow these steps:
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/americocunhajr/SlingshotX.git
+   ```
+2. Navigate to the package directory:
+   ```bash
+   cd SlingshotX/SlingshotX-1.0
+   ```
+3. Install the package and run the tests:
+   ```bash
+   pip install -e ".[dev]"
+   pytest
+   ```
+4. Run the studies (outputs are written to `studies/out/`):
+   ```bash
+   python studies/s1_frequency_sweep.py
+   ```
+
+The code includes the following studies:
+- `s1` frequency sweep of the three variants (theory against simulation)
+- `s2` restitution signature at and away from impact resonances
+- `s3` impact-by-impact decomposition of inertia and phase effects
+- `s4` impact compliance and its zeros
+- `s5` bifurcations and multi-impact orbits of the free variant
+- `s6` location of the impact resonances (load correction, forcing amplitude)
+- `s7`, `s7b` robustness to Hertzian contact, finite-element beam and friction
+- `s8`, `s8b`, `s8c` generality over 200 random designs and the restitution law
+
+### Documentation
+The routines in **SlingshotX** are commented to explain their purpose, inputs and outputs. The file `SlingshotX-1.0/README.md` describes the model, the numerical methods, the verification tests and the baseline design. The derivations are detailed in the Supplemental Material of the accompanying article.
+
+### Reproducibility
+Random draws use fixed seeds, the outputs of every study are stored in `SlingshotX-1.0/studies/out/` (JSON data and figures), and the figures of the article are regenerated from these outputs with `python figures/make_figures.py`. The test suite runs in about 30 s; the longest study takes about 25 min on two CPU cores.
+
+### Authors
+- Americo Cunha Jr
+
+### Citing SlingshotX
+If you use **SlingshotX** in your research, please cite the following publication:
+> *A. Cunha Jr*, Impact resonances and a restitution law for energy transfer by repeated collisions, manuscript, 2026.
+
+```bibtex
+@unpublished{SlingshotX2026,
+  author = {A. Cunha Jr},
+  title  = {Impact resonances and a restitution law for energy transfer by repeated collisions},
+  note   = {Manuscript},
+  year   = {2026},
+  url    = {https://github.com/americocunhajr/SlingshotX},
+}
+```
+
+### License
+
+**SlingshotX** is released under the MIT license. See the LICENSE file for details. All new contributions must be made under the MIT license.
+
+<img src="logo/mit_license_red.png" width="10%"> 
+
+### Institutional support
+
+<img src="logo/logo_lncc.png" width="25%"> &nbsp; &nbsp; <img src="logo/logo_uerj.png" width="13%">
+
+### Funding
+
+<img src="logo/faperj.png" width="20%"> &nbsp; &nbsp; <img src="logo/cnpq.png" width="20%"> &nbsp; &nbsp; <img src="logo/capes.png" width="10%">
+
+This work was also supported by the National Institute of Science and Technology – Smart Structures in Engineering (INCT-EIE), funded by CNPq under grant 406148/2022-8, and by the Minas Gerais State Research Support Foundation (FAPEMIG).
+
+### Contact
+For any questions or further information, please contact the author at:
+
+- Americo Cunha Jr: americo@lncc.br

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use SlingshotX in research, consult the publication citation in the repository README."
+title: "SlingshotX — Slingshot eXploration of Impact-Driven Energy Transfer"
+type: software
+version: "1.0"
+repository-code: "https://github.com/americocunhajr/SlingshotX"
+url: "https://americocunhajr.github.io/SlingshotX/"
+license: MIT
+authors:
+  - family-names: "Cunha Jr"
+    given-names: "Americo"
+    email: "americo@lncc.br"
+keywords:
+  - vibro-impact dynamics
+  - energy harvesting
+  - piezoelectricity
+  - impact resonance
+  - non-smooth dynamics

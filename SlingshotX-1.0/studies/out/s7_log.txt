@@ -1,0 +1,82 @@
+contact free 1.6: done
+contact free 1.9: done
+contact free 2.1: done
+contact free 2.2: done
+contact free 2.4: done
+contact free 2.6: done
+contact free 3.0: done
+contact free 3.2: done
+contact frozen 1.6: done
+contact frozen 1.9: done
+contact frozen 2.1: done
+contact frozen 2.2: done
+contact frozen 2.4: done
+contact frozen 2.6: done
+contact frozen 3.0: done
+contact frozen 3.2: done
+contact none 1.6: done
+contact none 1.9: done
+contact none 2.1: done
+contact none 2.2: done
+contact none 2.4: done
+contact none 2.6: done
+contact none 3.0: done
+contact none 3.2: done
+fe free: done
+fe frozen: done
+fe none: done
+friction x0 free 1.6: done
+friction x0 free 1.9: done
+friction x0 free 2.1: done
+friction x0 free 2.2: done
+friction x0 free 2.4: done
+friction x0 free 2.6: done
+friction x0 free 3.0: done
+friction x0 free 3.2: done
+friction x0 frozen 1.6: done
+friction x0 frozen 1.9: done
+friction x0 frozen 2.1: done
+friction x0 frozen 2.2: done
+friction x0 frozen 2.4: done
+friction x0 frozen 2.6: done
+friction x0 frozen 3.0: done
+friction x0 frozen 3.2: done
+friction x1 free 1.6: done
+friction x1 free 1.9: done
+friction x1 free 2.1: done
+friction x1 free 2.2: done
+friction x1 free 2.4: done
+friction x1 free 2.6: done
+friction x1 free 3.0: done
+friction x1 free 3.2: done
+friction x1 frozen 1.6: done
+friction x1 frozen 1.9: done
+friction x1 frozen 2.1: done
+friction x1 frozen 2.2: done
+friction x1 frozen 2.4: done
+friction x1 frozen 2.6: done
+friction x1 frozen 3.0: done
+friction x1 frozen 3.2: done
+friction x5 free 1.6: done
+friction x5 free 1.9: done
+friction x5 free 2.1: done
+friction x5 free 2.2: done
+friction x5 free 2.4: done
+friction x5 free 2.6: done
+friction x5 free 3.0: done
+friction x5 free 3.2: done
+friction x5 frozen 1.6: done
+friction x5 frozen 1.9: done
+friction x5 frozen 2.1: done
+friction x5 frozen 2.2: done
+friction x5 frozen 2.4: done
+friction x5 frozen 2.6: done
+friction x5 frozen 3.0: done
+friction x5 frozen 3.2: done
+4a PEEK pad: max |dP|/P over valid runs 8.730%, median 0.364%; contact time 0.000-0.449 ms
+4a steel pad: max |dP|/P over valid runs 304.663%, median 0.328%; contact time 0.000-0.119 ms
+4b free: beam modes [  1.82  86.85 286.53] Hz; max |dP|/P 15.146%, median 1.295% on 54 freqs; valid-region mismatch 7 freqs
+4b frozen: beam modes [  1.82  86.85 286.53] Hz; max |dP|/P 19.803%, median 1.241% on 159 freqs; valid-region mismatch 1 freqs
+4b none: beam modes [  4.08  89.43 289.41] Hz; max |dP|/P 39.589%, median 3.311% on 100 freqs; valid-region mismatch 2 freqs
+4c friction x1: max |dP|/P 3.074%, median 0.189%
+4c friction x5: max |dP|/P 9.208%, median 0.963%

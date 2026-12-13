@@ -1,0 +1,6 @@
+interlacing: 626/626 pole intervals increasing with one zero
+|K| in [0, 0.3): n=2994, ratio median 1.542, 10-90% [1.080, 3.215]
+|K| in [0.3, 1): n=4736, ratio median 1.360, 10-90% [1.064, 1.962]
+|K| in [1, 3): n=5735, ratio median 1.089, 10-90% [1.032, 1.241]
+|K| in [3, 10): n=1854, ratio median 1.021, 10-90% [1.007, 1.043]
+|K| in [10, inf): n=62, ratio median 1.002, 10-90% [1.000, 1.004]

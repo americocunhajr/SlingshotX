@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slingshot"
+version = "1.0.0"
+description = "Minimal model of an impact-driven, gravity-loaded piezoelectric harvester with an internal pendulum"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Americo Cunha Jr", email = "americo@lncc.br"}]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+test = ["pytest>=7", "sympy>=1.12"]
+dev = ["slingshot[plot,test]", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+extend-exclude = []
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]

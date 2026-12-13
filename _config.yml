@@ -1,0 +1,23 @@
+logo: /logo/SlingshotX.png
+show_downloads: true
+google_analytics:
+theme: jekyll-theme-minimal
+markdown: kramdown
+highlighter: rouge
+
+kramdown:
+  syntax_highlighter: rouge
+
+# Canonical site metadata and GitHub Pages SEO plugins
+title: "SlingshotX — Slingshot eXploration of Impact-Driven Energy Transfer"
+description: "Open-source Python code for impact-driven piezoelectric energy harvesting: event-driven simulation, closed-form periodic impacting orbits, impact resonances and the restitution law."
+url: "https://americocunhajr.github.io"
+baseurl: "/SlingshotX"
+lang: en
+image: /logo/SlingshotX.png
+exclude:
+  - SlingshotX-1.0/studies
+  - SlingshotX-1.0/tests
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap

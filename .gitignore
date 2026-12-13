@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SlingshotX additions
+.DS_Store
+*.npz
+SlingshotX-1.0/results/
+*.aux
