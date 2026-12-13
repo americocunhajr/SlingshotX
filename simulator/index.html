@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlingshotX simulator: impulse saturation and the restitution law</title>
+<meta name="description" content="Interactive simulation of a pendulum striker hitting a piezoelectric beam: exact event-driven integration, the closed-form period-one impulse, the line-circle law and frequency sweeps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <h1 class="wordmark">SlingshotX</h1>
+  <p class="subtitle">A pendulum strikes a piezoelectric beam, once per forcing cycle or not at all. Watch the collisions, then compare them with the closed-form impulse.</p>
+  <nav class="links" aria-label="Related material">
+    <a href="../Publications/Manuscript-PRE-2026-SlingshotX-Letter.pdf">Letter (PDF)</a>
+    <a href="../Publications/Manuscript-PRE-2026-SlingshotX-SM.pdf">Supplemental Material (PDF)</a>
+    <a href="https://github.com/americocunhajr/SlingshotX">Python code on GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section class="stage" aria-label="Simulation">
+  <figure>
+    <div class="canvas-box device-box"><canvas id="device" role="img" aria-label="Animated device: moving base, pendulum striker, piezoelectric beam with tip mass and internal pendulum"></canvas></div>
+    <figcaption id="device-caption"><b>(a)</b> The device in the moving frame. Displacements are magnified; the dimension line shows the current gap between pad and striker.</figcaption>
+  </figure>
+
+  <form class="controls" id="controls" onsubmit="return false">
+    <fieldset>
+      <legend>Internal pendulum</legend>
+      <div class="segmented">
+        <input type="radio" name="variant" id="v-free" value="free"><label for="v-free" title="The internal pendulum swings freely">Free</label>
+        <input type="radio" name="variant" id="v-frozen" value="frozen" checked><label for="v-frozen" title="The internal pendulum is locked to the tip mass">Frozen</label>
+        <input type="radio" name="variant" id="v-none" value="none"><label for="v-none" title="The internal pendulum is removed">Removed</label>
+      </div>
+    </fieldset>
+
+    <div class="slider">
+      <label class="ctl-label" for="f">Forcing frequency</label><output id="f-out" for="f"></output>
+      <input type="range" id="f" min="1" max="4.5" step="0.005" value="2.1">
+    </div>
+    <div class="slider">
+      <label class="ctl-label" for="A">Base acceleration amplitude</label><output id="A-out" for="A"></output>
+      <input type="range" id="A" min="0" max="1000" step="1">
+    </div>
+    <div class="slider">
+      <label class="ctl-label" for="e">Coefficient of restitution</label><output id="e-out" for="e"></output>
+      <input type="range" id="e" min="0.05" max="1" step="0.01" value="0.8">
+    </div>
+    <div class="slider">
+      <label class="ctl-label" for="gap">Gap at rest</label><output id="gap-out" for="gap"></output>
+      <input type="range" id="gap" min="0.2" max="3" step="0.05" value="1">
+    </div>
+    <div class="slider">
+      <label class="ctl-label" for="R">Load resistance</label><output id="R-out" for="R"></output>
+      <input type="range" id="R" min="0" max="1000" step="1">
+    </div>
+
+    <div class="buttons">
+      <button type="button" class="primary" id="play">Pause</button>
+      <button type="button" id="restart">Restart from rest</button>
+      <button type="button" id="on-orbit">Start on the period-one orbit</button>
+      <button type="button" id="skip">Skip 200 cycles</button>
+    </div>
+    <div class="speed">
+      <label for="speed">Playback</label>
+      <select id="speed">
+        <option value="0.1">0.1 × real time</option>
+        <option value="0.25">0.25 × real time</option>
+        <option value="0.5" selected>0.5 × real time</option>
+        <option value="1">Real time</option>
+        <option value="4">4 × real time</option>
+      </select>
+    </div>
+    <p class="hint">Changing a slider keeps the current motion, so you can follow one attractor across parameters. Restart from rest to see where the device settles on its own.</p>
+  </form>
+</section>
+
+<section class="readout" aria-label="Simulation compared with theory">
+  <table class="compare">
+    <thead><tr><th scope="col"></th><th scope="col">Simulation, last 20 cycles</th><th scope="col">Period-one theory</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Impacts per cycle</th><td id="r-n-sim"></td><td id="r-n-th"></td></tr>
+      <tr><th scope="row">Impulse <i>J</i></th><td id="r-J-sim"></td><td id="r-J-th"></td></tr>
+      <tr><th scope="row">Mean power in <i>R</i></th><td id="r-P-sim"></td><td id="r-P-th"></td></tr>
+      <tr><th scope="row">Peak tip deflection / strain limit</th><td id="r-x-sim"></td><td id="r-x-th"></td></tr>
+      <tr><th scope="row">Motion</th><td id="r-mot-sim"></td><td id="r-mot-th"></td></tr>
+    </tbody>
+  </table>
+  <div class="status" id="status" aria-live="polite"></div>
+</section>
+
+<section class="figures" aria-label="Analysis">
+  <figure class="fig-series">
+    <div class="canvas-box series-box"><canvas id="series" role="img" aria-label="Contact coordinate and voltage over the last six forcing cycles"></canvas></div>
+    <figcaption><b>(b)</b> Contact coordinate <i>δ</i> = <b>g</b><sup>T</sup><b>q</b> − Δ<sub>0</sub> and load voltage <i>v</i> over the last six forcing cycles. Impacts occur at <i>δ</i> = 0 and are marked by ticks.</figcaption>
+  </figure>
+  <figure class="fig-circle">
+    <div class="canvas-box circle-box"><canvas id="circle" role="img" aria-label="Line-circle construction of the period-one impulse"></canvas></div>
+    <figcaption><b>(c)</b> The period-one impulse <i>j</i> = <i>J</i>/<i>J</i><sub>env</sub> is the height where the line through (<i>r</i>, 0) with inverse slope <i>K</i> meets the unit circle. Grey dots are the last simulated impacts placed on that line; they sit on the circle only on a period-one orbit.</figcaption>
+  </figure>
+  <figure class="fig-sweep">
+    <div class="fig-tools">
+      <button type="button" id="sim-sweep">Simulate a sweep from rest</button>
+      <span class="progress" id="sweep-progress"></span>
+    </div>
+    <div class="canvas-box sweep-box"><canvas id="sweep" role="img" aria-label="Frequency response of the impulse and power"></canvas><div class="tooltip" id="sweep-tip"></div></div>
+    <figcaption><b>(d)</b> Closed-form period-one impulse and power against forcing frequency at the current amplitude, restitution, gap and load. Solid: admissible and stable; dashed: admissible but unstable; dotted: gap not respected. Diamonds mark saturation, <i>K</i> = −<i>r</i>, where <i>J</i> reaches <i>J</i><sub>env</sub>. Click to set the frequency. The sweep from rest starts the device from rest at each frequency, runs 150 cycles and plots every impulse of the last ten cycles and the mean power; filled power dots mark motions that settled on period one.</figcaption>
+  </figure>
+  <figure class="fig-strobe">
+    <div class="canvas-box strobe-box"><canvas id="strobe" role="img" aria-label="Stroboscopic section of the contact coordinate and its rate"></canvas></div>
+    <figcaption><b>(e)</b> Stroboscopic section: (<i>δ</i>, <i>δ̇</i>) sampled once per forcing cycle (dots, newest darkest) over the phase trajectory of the last cycle. A period-<i>m</i> motion settles on <i>m</i> points.</figcaption>
+  </figure>
+  <figure class="fig-floquet">
+    <div class="canvas-box floquet-box"><canvas id="floquet" role="img" aria-label="Floquet multipliers of the period-one orbits"></canvas></div>
+    <figcaption><b>(f)</b> Floquet multipliers of the period-one orbits (saltation matrix times the free-flight monodromy). An orbit is stable when all of them lie inside the unit circle.</figcaption>
+  </figure>
+</section>
+
+<section class="notes" aria-label="About the model">
+  <div>
+    <h2>What is computed</h2>
+    <p>The page integrates the four linearised equations of motion of the Letter (striker angle, tip deflection, internal pendulum angle and load voltage) with the baseline parameters of the paper. Between impacts the solution is exact: a harmonic particular response plus a matrix exponential. Impacts are located by bisection on that exact solution and obey Newton's law, <span class="math">J = (1+e) m<sub>*</sub> δ̇<sup>−</sup></span>. When impacts accumulate (chattering), the pair is held in contact until the contact force vanishes.</p>
+    <p>The validation in the paper uses the full nonlinear model; here large motions are only flagged, by the ratio of the peak tip deflection to the deflection at the strain limit of the piezoceramic.</p>
+  </div>
+  <div>
+    <h2>Reading the law</h2>
+    <p>Repeated impacts give the receiver a memory of earlier impulses, summarised by the periodic Green's function <span class="math">G</span> and its rate <span class="math">H</span>. With <span class="math">Λ = ½ + m<sub>*</sub>H</span> and <span class="math">b = Λ + (1−e)/[2(1+e)]</span>, the impulse is <span class="math">J = J<sub>env</sub> j</span>, with <span class="math">J<sub>env</sub> = m<sub>*</sub>Ω|D|/b</span> and <span class="math">(r + Kj)<sup>2</sup> + j<sup>2</sup> = 1</span>, where <span class="math">K = m<sub>*</sub>ΩG/b</span> and <span class="math">r = Δ<sub>0</sub>/|D|</span>.</p>
+    <p>The impulse saturates at <span class="math">J<sub>env</sub></span> when <span class="math">K = −r</span>, two orbits meet in a fold when <span class="math">1 + K<sup>2</sup> = r<sup>2</sup></span>, and restitution enters only through <span class="math">b</span>. The Letter and its Supplemental Material give the derivations, the stability analysis and the comparison with the nonlinear simulations.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Cunha Jr., A. Impulse saturation and a restitution law for energy transfer by repeated collisions (2026). Code: SlingshotX, <a href="https://github.com/americocunhajr/SlingshotX">github.com/americocunhajr/SlingshotX</a>, MIT License.</p>
+  <p>The closed-form results on this page are checked against the Python implementation by <code>simulator/test/run-tests.js</code>.</p>
+</footer>
+</div>
+
+<script src="model-data.js"></script>
+<script src="slingshot-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
