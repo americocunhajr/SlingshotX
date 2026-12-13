@@ -1,0 +1,72 @@
+{
+ "A=3.0": {
+  "A": 3.0,
+  "systems": 400,
+  "intervals": 2447,
+  "all_monotone": true,
+  "coincident_poles": 0,
+  "matched_fraction": 0.7993461381283203,
+  "unmatched_zeros": 491,
+  "extra_maxima": 14,
+  "rel_offset_median": 0.021705530176681295,
+  "rel_offset_p90": 0.054829216852744875,
+  "width_offset_median": 0.11214559337066299,
+  "width_offset_p90": 0.3631377886721424,
+  "width_offset_frac_below_0.1": 0.467280163599182,
+  "fundamental": {
+   "n": 224,
+   "width_offset_median": 0.020272933693222958
+  },
+  "subharmonic": {
+   "n": 1732,
+   "width_offset_median": 0.13284399832498706
+  },
+  "per_design_frac_matched_median": 0.8571428571428571,
+  "per_design_frac_matched_min": 0.0,
+  "per_design_width_offset_median_of_medians": 0.10275098538896953,
+  "per_design_width_offset_p90_of_medians": 0.20017876374814364,
+  "Phi_at_match_median": 0.9557588512568294,
+  "Phi_at_match_p10": 0.737579093543383,
+  "max_to_saturation_width_median": 0.07930681896446257,
+  "damped_crossings_positive": 1367,
+  "damped_crossings_negative": 823,
+  "Lambda_positive_median": 0.155843176553299,
+  "Lambda_negative_median": 1.525652685831265,
+  "intervals_with_positive_crossing": 0.5586432366162648
+ },
+ "A=0.3": {
+  "A": 0.3,
+  "systems": 400,
+  "intervals": 2447,
+  "all_monotone": true,
+  "coincident_poles": 0,
+  "matched_fraction": 0.7642010625255414,
+  "unmatched_zeros": 577,
+  "extra_maxima": 9,
+  "rel_offset_median": 0.02531036717518507,
+  "rel_offset_p90": 0.0650883270639786,
+  "width_offset_median": 0.1305859275882406,
+  "width_offset_p90": 0.37434614387990545,
+  "width_offset_frac_below_0.1": 0.4160427807486631,
+  "fundamental": {
+   "n": 226,
+   "width_offset_median": 0.03483023975796702
+  },
+  "subharmonic": {
+   "n": 1644,
+   "width_offset_median": 0.15103678925967895
+  },
+  "per_design_frac_matched_median": 0.8333333333333334,
+  "per_design_frac_matched_min": 0.2,
+  "per_design_width_offset_median_of_medians": 0.11439470378242192,
+  "per_design_width_offset_p90_of_medians": 0.22081556035756295,
+  "Phi_at_match_median": 0.9449701231885448,
+  "Phi_at_match_p10": 0.6846805167419505,
+  "max_to_saturation_width_median": 0.07053339635978122,
+  "damped_crossings_positive": 1367,
+  "damped_crossings_negative": 823,
+  "Lambda_positive_median": 0.155843176553299,
+  "Lambda_negative_median": 1.525652685831265,
+  "intervals_with_positive_crossing": 0.5586432366162648
+ }
+}

@@ -1,65 +1,267 @@
 \documentclass[tikz,border=2pt]{standalone}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
 \usepackage[siunitx]{circuitikz}
-\usetikzlibrary{patterns,arrows.meta,decorations.pathreplacing,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,arrows.meta,decorations.pathreplacing,calc,shadows}
+% ------------------------------------------------------------------ palette
+\definecolor{ink}{HTML}{1E2328}
+\definecolor{ink2}{HTML}{5B636B}
+\definecolor{steel}{HTML}{8E9AA6}
+\definecolor{steeld}{HTML}{4C5A68}
+\definecolor{frame}{HTML}{3D4752}
+\definecolor{pzt}{HTML}{F2A65A}
+\definecolor{pztd}{HTML}{C96F1E}
+\definecolor{shim}{HTML}{6E7781}
+\definecolor{padc}{HTML}{2A2F35}
 \definecolor{cfree}{HTML}{257DE0}
-\definecolor{cpzt}{HTML}{F4A261}
-\definecolor{cink}{HTML}{1F1F1F}
-\definecolor{cgrey}{HTML}{8A8A8A}
+\definecolor{cfrozen}{HTML}{F47230}
+\definecolor{cnone}{HTML}{00A884}
+\definecolor{base}{HTML}{C9CED4}
+\definecolor{panel}{HTML}{F4F6F8}
+\definecolor{accent}{HTML}{B8322E}
+\tikzset{
+  >={Stealth[length=4.2pt,width=3.2pt]},
+  dim/.style={<->, ink2, line width=0.45pt},
+  lab/.style={font=\footnotesize, text=ink},
+  sm/.style={font=\scriptsize, text=ink2},
+  ext/.style={ink2!70, line width=0.3pt},
+  rod/.style={line width=1.5pt, steeld, line cap=round},
+  ghost/.style={line width=1.0pt, steeld!30, dash pattern=on 2pt off 1.5pt},
+  panellabel/.style={font=\small\bfseries, text=ink, anchor=north west},
+}
+\newcommand{\ball}[3]{% center, radius, color
+  \shade[ball color=#3] #1 circle (#2);
+  \draw[#3!40!black, line width=0.35pt] #1 circle (#2);}
+\newcommand{\com}[1]{% centre-of-mass symbol
+  \begin{scope}[shift={#1}]
+    \fill[white] (0,0) circle (0.065);
+    \fill[ink] (0,0) -- (0.065,0) arc (0:90:0.065) -- cycle;
+    \fill[ink] (0,0) -- (-0.065,0) arc (180:270:0.065) -- cycle;
+    \draw[ink, line width=0.3pt] (0,0) circle (0.065);
+  \end{scope}}
 \begin{document}
-\ctikzset{bipoles/length=0.75cm}
-\begin{tikzpicture}[font=\footnotesize, line cap=round, line join=round,
-    every node/.style={inner sep=1pt}, >={Stealth[length=4pt]}]
-  % ---------------- base ----------------
-  \fill[pattern=north east lines, pattern color=cgrey] (-0.35,-0.18) rectangle (4.15,0);
-  \draw[thick] (-0.35,0) -- (4.15,0);
-  \draw[<->, thick] (1.2,-0.42) -- (2.6,-0.42);
-  \node[below] at (1.9,-0.46) {$a(t)=A\cos\Omega t$};
-  % ---------------- frame and striker ----------------
-  \draw[line width=1.6pt, cgrey] (0.25,0) -- (0.25,4.62) -- (1.45,4.62);
-  \fill[cink] (1.45,4.48) circle (0.045);
-  \draw[cgrey, line width=0.8pt] (1.45,4.62) -- (1.45,4.52);
-  \draw[line width=1.1pt] (1.45,4.48) -- (1.45,3.31);
-  \shade[ball color=cgrey!50] (1.45,3.15) circle (0.16);
-  \node[left] at (1.27,3.15) {$m_1$};
-  \draw[dashed, cgrey] (1.45,4.48) -- ++(-115:1.15);
-  \draw[->] (1.45,3.62) arc[start angle=-90, end angle=-112, radius=0.86];
-  \node at (1.06,3.86) {$\theta$};
-  \draw[decorate, decoration={brace, amplitude=2pt}]
-       (1.58,4.48) -- (1.58,3.36) node[midway, right=3pt] {$d_1$};
-  % ---------------- receiver: upright bimorph ----------------
-  \fill[cink!70] (2.15,0) rectangle (2.2,2.98);           % shim
-  \fill[cpzt] (2.10,0) rectangle (2.15,2.98);             % PZT layers
-  \fill[cpzt] (2.20,0) rectangle (2.25,2.98);
-  \draw[very thin] (2.10,0) rectangle (2.25,2.98);
-  \node[left, align=right] at (2.04,1.75) {PZT\\bimorph};
-  % tip mass and pad
-  \fill[cgrey!35] (1.86,2.98) rectangle (2.49,3.34);
-  \draw (1.86,2.98) rectangle (2.49,3.34);
-  \fill[cink] (1.80,3.03) rectangle (1.86,3.29);
-  \node at (2.17,3.16) {$m$};
-  % gap
-  \draw[<->, very thin] (1.61,2.86) -- (1.80,2.86);
-  \node[below] at (1.70,2.84) {$\Delta_0$};
-  \draw[very thin, cgrey] (1.61,2.82) -- (1.61,3.15);
-  \draw[very thin, cgrey] (1.80,2.82) -- (1.80,3.03);
-  % tip deflection
-  \draw[->] (2.42,3.50) -- (1.95,3.50) node[midway, above=1pt] {$x$};
-  % internal pendulum
-  \fill[cink] (2.49,3.10) circle (0.04);
-  \draw[line width=1.0pt] (2.49,3.10) -- ++(-75:0.72) coordinate (P2);
-  \shade[ball color=cfree!45] (P2) circle (0.15);
-  \node[right] at ($(P2)+(0.16,0)$) {$m_2$};
-  \draw[dashed, cgrey] (2.49,3.10) -- (2.49,2.25);
-  \draw[->] (2.49,2.58) arc[start angle=-90, end angle=-75, radius=0.52];
-  \node at (2.36,2.62) {$\varphi$};
-  % ---------------- electrical load ----------------
-  \draw (2.25,0.30) -- (3.25,0.30);
-  \draw (2.25,1.30) -- (3.25,1.30);
-  \draw (3.25,0.30) to[R, l_=$R$] (3.25,1.30);
-  \draw[<->, very thin] (2.75,0.38) -- (2.75,1.22);
-  \node[left] at (2.73,0.80) {$v$};
-  % ---------------- gravity ----------------
-  \draw[->, thick] (3.85,4.4) -- (3.85,3.85) node[right=1pt, midway] {$g$};
+\begin{tikzpicture}[line join=round, line cap=round]
+
+% =================================================================== (a) device
+\fill[panel, rounded corners=6pt] (-0.25,-1.15) rectangle (7.45,7.25);
+\node[panellabel] at (-0.15,7.15) {(a)};
+
+% ---- moving base on rollers
+\fill[pattern=north east lines, pattern color=ink2!55] (0.05,-0.62) rectangle (7.15,-0.40);
+\draw[ink2, line width=0.6pt] (0.05,-0.40) -- (7.15,-0.40);
+\foreach \xx in {0.50,1.60,5.60,6.70} {
+  \shade[ball color=base] (\xx,-0.27) circle (0.13);
+  \draw[ink2, line width=0.3pt] (\xx,-0.27) circle (0.13);}
+\shade[top color=base!55, bottom color=base!90!black, rounded corners=1.5pt]
+      (0.0,-0.14) rectangle (7.2,0.14);
+\draw[ink2, line width=0.4pt, rounded corners=1.5pt] (0.0,-0.14) rectangle (7.2,0.14);
+\draw[<->, accent, line width=0.9pt] (2.55,-0.86) -- (4.15,-0.86);
+\node[lab, text=accent, anchor=west] at (4.25,-0.86) {$a(t)=A\cos\Omega t$};
+\node[sm, anchor=east] at (2.45,-0.86) {moving base};
+
+% ---- striker frame
+\shade[left color=frame!85, right color=frame!55] (6.45,0.14) rectangle (6.75,6.80);
+\shade[top color=frame!50, bottom color=frame!85] (3.55,6.55) rectangle (6.75,6.80);
+\draw[frame!60!black, line width=0.3pt] (6.45,0.14) -- (6.45,6.55) -- (3.55,6.55)
+      -- (3.55,6.80) -- (6.75,6.80) -- (6.75,0.14);
+\fill[frame!70] (3.80,6.55) rectangle (3.94,6.28);
+\coordinate (O1) at (3.87,6.22);
+% ghost striker at theta > 0 (away from the pad)
+\draw[ghost] (O1) -- ++(-74:1.29);
+\draw[steeld!28, dash pattern=on 2pt off 1.5pt, line width=0.5pt] ($(O1)+(-74:1.62)$) circle (0.33);
+% striker at rest
+\draw[rod] (O1) -- (3.87,4.95);
+\ball{(3.87,4.62)}{0.33}{steel}
+\com{(3.87,4.62)}
+\fill[ink] (O1) circle (0.055); \fill[white] (O1) circle (0.022);
+\node[lab] at (4.42,4.08) {$m_1$};
+% theta
+\draw[ext, dash pattern=on 1.5pt off 1pt] (O1) -- (3.87,5.20);
+\draw[->, ink, line width=0.6pt] (3.87,5.40) arc[start angle=-90, end angle=-74, radius=0.82];
+\node[lab] at (4.17,5.27) {$\theta$};
+% d1, l1
+\draw[ext] (3.98,6.22) -- (5.12,6.22);
+\draw[ext] (4.72,4.62) -- (5.12,4.62);
+\draw[dim] (5.02,4.62) -- (5.02,6.22);
+\node[lab, anchor=west] at (5.06,5.42) {$d_1,\ l_1$};
+
+% ---- receiver: clamp, bimorph, tip mass, pad
+\shade[top color=steeld!70, bottom color=steeld] (2.50,0.14) rectangle (3.30,0.78);
+\draw[steeld!60!black, line width=0.3pt] (2.50,0.14) rectangle (3.30,0.78);
+\foreach \yy in {0.32,0.60} \fill[ink!85] (2.60,\yy) circle (0.035);
+\shade[left color=pzt!70, right color=pzt] (2.80,0.78) rectangle (2.86,4.36);
+\fill[shim] (2.86,0.78) rectangle (2.92,4.36);
+\shade[left color=pzt, right color=pzt!70] (2.92,0.78) rectangle (2.98,4.36);
+\draw[pztd!80!black, line width=0.25pt] (2.80,0.78) rectangle (2.98,4.36);
+% L_b on the left of the beam
+\draw[ext] (2.79,0.78) -- (2.62,0.78);
+\draw[dim] (2.70,0.80) -- (2.70,4.34);
+\node[lab, anchor=east] at (2.68,2.45) {$L_b$};
+% tip mass and pad
+\shade[top color=steel!45, bottom color=steel!85, rounded corners=1pt] (2.60,4.36) rectangle (3.18,4.88);
+\draw[steeld, line width=0.35pt, rounded corners=1pt] (2.60,4.36) rectangle (3.18,4.88);
+\node[lab] at (2.89,4.62) {$m$};
+\fill[padc, rounded corners=0.6pt] (3.18,4.45) rectangle (3.26,4.79);
+\node[sm, anchor=south] at (3.22,4.90) {pad};
+% gap
+\draw[ext] (3.26,4.43) -- (3.26,4.02);
+\draw[ext] (3.54,4.55) -- (3.54,4.02);
+\draw[dim] (3.26,4.10) -- (3.54,4.10);
+\node[lab, anchor=north] at (3.40,4.06) {$\Delta_0$};
+% x
+\draw[->, ink, line width=0.7pt] (2.30,5.10) -- (2.85,5.10);
+\node[lab, anchor=south] at (2.57,5.11) {$x$};
+% internal pendulum on an outrigger
+\fill[steeld] (1.74,4.58) rectangle (2.60,4.66);
+\coordinate (O2) at (1.80,4.62);
+\coordinate (C2) at ($(O2)+(-70:1.30)$);
+\draw[ext, dash pattern=on 1.5pt off 1pt] (O2) -- (1.80,3.85);
+\draw[rod, line width=1.2pt] (O2) -- ($(O2)+(-70:0.95)$);
+\ball{(C2)}{0.36}{cfree}
+\com{(C2)}
+\fill[ink] (O2) circle (0.05); \fill[white] (O2) circle (0.02);
+\draw[->, ink, line width=0.6pt] (1.80,4.00) arc[start angle=-90, end angle=-70, radius=0.62];
+\node[lab] at ($(O2)+(-80:0.84)$) {$\varphi$};
+\draw[ext] ($(O2)+(-160:0.08)$) -- ($(O2)+(-160:0.52)$);
+\draw[ext] ($(C2)+(-160:0.38)$) -- ($(C2)+(-160:0.52)$);
+\draw[dim] ($(O2)+(-160:0.45)$) -- ($(C2)+(-160:0.45)$);
+\node[lab] at ($(O2)!0.5!(C2)+(-160:0.66)$) {$l_2$};
+\node[lab] at ($(C2)+(0,-0.56)$) {$m_2$};
+
+% ---- bimorph cross-section (magnified)
+\draw[ink2, line width=0.4pt] (2.89,2.30) circle (0.13);
+\draw[ink2, line width=0.35pt] (3.02,2.30) -- (3.80,2.30);
+\begin{scope}[shift={(3.80,1.45)}]
+  \fill[white, rounded corners=3pt, drop shadow={opacity=0.12, shadow xshift=0.4pt,
+        shadow yshift=-0.6pt}] (0,0) rectangle (2.55,1.62);
+  \shade[top color=pzt!70, bottom color=pzt] (0.22,0.90) rectangle (1.42,1.16);
+  \fill[shim] (0.22,0.72) rectangle (1.42,0.90);
+  \shade[top color=pzt, bottom color=pzt!70] (0.22,0.46) rectangle (1.42,0.72);
+  \draw[pztd!80!black, line width=0.3pt] (0.22,0.46) rectangle (1.42,1.16);
+  \draw[ink, line width=0.9pt] (0.22,1.165) -- (1.42,1.165);
+  \draw[ink, line width=0.9pt] (0.22,0.455) -- (1.42,0.455);
+  \draw[->, pztd!60!black, line width=0.55pt] (0.50,0.93) -- (0.50,1.13);
+  \draw[->, pztd!60!black, line width=0.55pt] (0.50,0.69) -- (0.50,0.49);
+  \node[sm, anchor=west] at (1.46,1.03) {$t_p$};
+  \node[sm, anchor=west] at (1.46,0.81) {$t_s$};
+  \node[sm, anchor=west] at (1.46,0.59) {$t_p$};
+    \draw[dim] (0.22,0.30) -- (1.42,0.30);
+  \node[sm] at (0.82,0.15) {$b$};
+  \node[sm, anchor=north west] at (0.06,1.58) {PZT\,/\,steel\,/\,PZT};
+\end{scope}
+
+% ---- electrical port: equivalent circuit (load on the left)
+\begin{scope}[shift={(0.05,0.42)}]
+  \ctikzset{bipoles/length=0.60cm, bipoles/thickness=0.8}
+  \draw[ink, line width=0.5pt] (0.55,0.25) to[R, l^={\scriptsize$R$}, color=accent] (0.55,1.35);
+  \draw[ink, line width=0.5pt] (0.55,0.25) -- (1.40,0.25);
+  \draw[ink, line width=0.5pt] (0.55,1.35) -- (1.40,1.35);
+  \draw[ink, line width=0.5pt] (1.40,0.25) to[C, l^={\scriptsize$C_p$}, color=ink] (1.40,1.35);
+  \draw[ink, line width=0.5pt] (1.40,0.25) -- (2.25,0.25);
+  \draw[ink, line width=0.5pt] (1.40,1.35) -- (2.25,1.35);
+  \draw[ink, line width=0.5pt] (2.25,0.25) to[I, l^={\scriptsize$\vartheta\dot x$}, color=ink] (2.25,1.35);
+  \draw[ink, line width=0.5pt] (2.25,0.25) -- (2.38,0.25) -- (2.38,-0.10) -- (2.55,-0.10);
+  \draw[ink, line width=0.5pt] (2.25,1.35) -- (2.45,1.35) -- (2.45,0.18) -- (2.55,0.18);
+  \draw[->, ink2, line width=0.45pt] (0.05,0.33) -- (0.05,1.27);
+  \node[lab, anchor=east] at (0.04,0.80) {$v$};
+  \draw[ink2!70, dash pattern=on 2pt off 1.2pt, rounded corners=2pt, line width=0.35pt]
+        (0.88,0.06) rectangle (2.40,1.57);
+  \node[sm, anchor=south] at (1.64,1.55) {bimorph};
+\end{scope}
+
+% ---- gravity
+\draw[->, ink, line width=0.8pt] (0.40,6.70) -- (0.40,6.05);
+\node[lab, anchor=west] at (0.45,6.40) {$g$};
+
+% =================================================================== (b) variants
+\fill[panel, rounded corners=6pt] (7.70,3.25) rectangle (17.55,7.25);
+\node[panellabel] at (7.80,7.15) {(b)};
+\begin{scope}[shift={(8.35,4.30)}]
+  \foreach \i/\name/\col in {0/{$m_2$ free}/cfree, 1/{$m_2$ frozen}/cfrozen, 2/{$m_2$ removed}/cnone} {
+    \begin{scope}[shift={(3.15*\i,0)}]
+      \shade[left color=pzt!70, right color=pzt] (1.15,1.30) rectangle (1.21,2.20);
+      \fill[shim] (1.21,1.30) rectangle (1.27,2.20);
+      \shade[left color=pzt, right color=pzt!70] (1.27,1.30) rectangle (1.33,2.20);
+      \shade[top color=steel!45, bottom color=steel!85, rounded corners=1pt] (0.96,2.20) rectangle (1.52,2.68);
+      \draw[steeld, line width=0.3pt, rounded corners=1pt] (0.96,2.20) rectangle (1.52,2.68);
+      \fill[padc] (1.52,2.28) rectangle (1.59,2.60);
+      \node[font=\footnotesize, text=\col!80!black] at (0.95,0.98) {\name};
+    \end{scope}
+  }
+  % free
+  \fill[steeld] (0.36,2.40) rectangle (0.96,2.48);
+  \draw[rod, line width=1.1pt] (0.40,2.44) -- ++(-74:0.66);
+  \ball{($(0.40,2.44)+(-74:0.94)$)}{0.26}{cfree}
+  \fill[ink] (0.40,2.44) circle (0.04);
+  \draw[<->, cfree!80!black, line width=0.5pt] ($(0.40,2.44)+(-122:1.36)$) arc[start angle=-122, end angle=-58, radius=1.36];
+  % frozen
+  \begin{scope}[shift={(3.15,0)}]
+    \fill[steeld] (0.36,2.40) rectangle (0.96,2.48);
+    \draw[rod, line width=1.1pt] (0.40,2.44) -- (0.40,1.78);
+    \ball{(0.40,1.50)}{0.26}{cfrozen}
+    \fill[ink] (0.40,2.44) circle (0.04);
+    \draw[frame, line width=1.3pt] (0.40,1.98) -- (0.98,2.26);
+    \fill[frame] (0.40,1.98) circle (0.035);
+    \node[sm, anchor=east] at (0.30,2.02) {lock};
+  \end{scope}
+  % removed
+  \begin{scope}[shift={(6.30,0)}]
+    \draw[ink2!55, dash pattern=on 1.5pt off 1.2pt, line width=0.4pt] (0.40,2.44) -- (0.40,1.78);
+    \draw[ink2!55, dash pattern=on 1.5pt off 1.2pt, line width=0.4pt] (0.40,1.50) circle (0.26);
+  \end{scope}
+  % mini spectra: contact participation p_j m_* at each short-circuit natural frequency
+  \foreach \i/\col/\data in {
+      0/cfree/{1.635/0.134,2.483/0.426,5.648/0.441},
+      1/cfrozen/{1.827/0.333,2.483/0.667},
+      2/cnone/{2.483/0.400,4.080/0.600}} {
+    \begin{scope}[shift={(0.25+3.15*\i,-0.55)}]
+      \draw[ink2, line width=0.4pt] (0,0) -- (2.55,0);
+      \foreach \ff in {1,2,...,6} {
+        \draw[ink2, line width=0.3pt] ({(\ff-1)*0.50+0.03},0) -- ++(0,-0.06);
+        \node[font=\tiny, text=ink2, anchor=north] at ({(\ff-1)*0.50+0.03},-0.05) {\ff};}
+      \foreach \ff/\pp in \data {
+        \draw[\col, line width=1.7pt] ({(\ff-1)*0.50+0.03},0) -- ++(0,{\pp*1.15});
+        \fill[\col] ({(\ff-1)*0.50+0.03},{\pp*1.15}) circle (0.05);}
+    \end{scope}
+  }
+  \node[sm, anchor=north] at (4.70,-0.80) {natural frequency $\omega_j/2\pi$ (Hz)};
+  \node[sm, rotate=90, anchor=south] at (0.22,-0.18) {$p_jm_*$};
+\end{scope}
+
+% =================================================================== (c) orbit
+\fill[panel, rounded corners=6pt] (7.70,-1.15) rectangle (17.55,3.05);
+\node[panellabel] at (7.80,2.95) {(c)};
+\begin{axis}[at={(8.85cm,-0.55cm)}, anchor=south west,
+    width=8.55cm, height=3.95cm, scale only axis=false,
+    xmin=-0.22, xmax=3.05, ymin=-7.7, ymax=4.6,
+    axis lines=left, axis line style={ink2, line width=0.45pt, -},
+    tick style={ink2, line width=0.4pt}, tick label style={font=\scriptsize, text=ink2},
+    xtick={0,1,2,3}, xticklabels={$t_i$,$t_i{+}T$,$t_i{+}2T$,$t_i{+}3T$},
+    ytick={-6,-4,-2,0,2,4}, ylabel={\footnotesize contact coordinate $\delta$ (mm)},
+    ylabel style={text=ink, yshift=-6pt}, clip=false]
+  \fill[pattern=north east lines, pattern color=ink2!40] (axis cs:-0.22,0) rectangle (axis cs:3.05,4.6);
+  \fill[white, opacity=0.5] (axis cs:-0.22,0) rectangle (axis cs:3.05,4.6);
+  \draw[padc, line width=1.1pt] (axis cs:-0.22,0) -- (axis cs:3.05,0);
+  \node[font=\scriptsize, text=ink2, anchor=north east, fill=white, inner sep=1pt] at (axis cs:3.03,4.45)
+        {pad: $\delta>0$ excluded};
+  \draw[ink2, dash pattern=on 1pt off 1.5pt, line width=0.4pt] (axis cs:-0.22,-1) -- (axis cs:3.05,-1);
+  \node[font=\scriptsize, text=ink2, anchor=west] at (axis cs:3.07,-1) {rest};
+  \addplot[ink2!80, line width=0.8pt, dash pattern=on 3pt off 1.8pt] table[x=tau, y=forced] {data/fig1_orbit.dat};
+  \addplot[ink2!80, line width=0.8pt, dash pattern=on 3pt off 1.8pt] table[x=tau, y=forced] {data/fig1_forced_pre.dat};
+  \addplot[cfrozen!90!black, line width=1.2pt] table[x=tau, y=delta] {data/fig1_orbit.dat};
+  \pgfplotsinvokeforeach{0,1,2,3}{
+    \fill[accent] (axis cs:#1,0) circle (2.0pt);
+    \draw[->, accent, line width=0.85pt] (axis cs:#1,0.45) -- (axis cs:#1,2.05);}
+  \node[font=\scriptsize, text=accent, anchor=west] at (axis cs:0.04,1.55) {$J$};
+  \node[font=\scriptsize, text=ink2, anchor=south west, fill=white, inner sep=1pt] at (axis cs:0.50,3.15)
+        {impact-free motion};
+  \node[font=\scriptsize, text=cfrozen!85!black] at (axis cs:0.30,-6.35) {impacting orbit};
+  \draw[dim] (axis cs:2,-7.15) -- (axis cs:3,-7.15);
+  \node[font=\scriptsize, text=ink2, fill=panel, inner sep=1pt] at (axis cs:2.5,-7.15) {$T$};
+  \draw[dim] (axis cs:2.82,-1) -- (axis cs:2.82,-0.04);
+  \node[font=\scriptsize, text=ink2, anchor=east] at (axis cs:2.80,-0.50) {$\Delta_0$};
+\end{axis}
+
 \end{tikzpicture}
 \end{document}

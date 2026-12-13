@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{16}%
+\begin{thebibliography}{18}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -72,25 +72,34 @@
   {address} {Berlin},\ \bibinfo {year} {1998})\ \bibinfo {note} {revised
   English edition of the 1978 Russian monograph (Nauka, Moscow)}\BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Babitsky}\ and\ \citenamefont
+  {Krupenin}(2001)}]{BabitskyKrupenin2001}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.~I.}\ \bibnamefont
+  {Babitsky}}\ and\ \bibinfo {author} {\bibfnamefont {V.~L.}\ \bibnamefont
+  {Krupenin}},\ }\href@noop {} {\emph {\bibinfo {title} {Vibration of Strongly
+  Nonlinear Discontinuous Systems}}}\ (\bibinfo  {publisher} {Springer},\
+  \bibinfo {address} {Berlin},\ \bibinfo {year} {2001})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Kember}\ and\ \citenamefont
   {Babitsky}(1999)}]{KemberBabitsky1999}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~A.}\ \bibnamefont
   {Kember}}\ and\ \bibinfo {author} {\bibfnamefont {V.~I.}\ \bibnamefont
   {Babitsky}},\ }\bibfield  {title} {\bibinfo {title} {Excitation of
-  vibro-impact systems by periodic impulses},\ }\href@noop {} {\bibfield
-  {journal} {\bibinfo  {journal} {J. Sound Vib.}\ }\textbf {\bibinfo {volume}
-  {227}},\ \bibinfo {pages} {427} (\bibinfo {year} {1999})}\BibitemShut
-  {NoStop}%
+  vibro-impact systems by periodic impulses},\ }\href
+  {https://doi.org/10.1006/jsvi.1999.2353} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Sound Vib.}\ }\textbf {\bibinfo {volume} {227}},\ \bibinfo
+  {pages} {427} (\bibinfo {year} {1999})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Leine}\ and\ \citenamefont
   {Nijmeijer}(2004)}]{LeineNijmeijer2004}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~I.}\ \bibnamefont
   {Leine}}\ and\ \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
   {Nijmeijer}},\ }\href@noop {} {\emph {\bibinfo {title} {Dynamics and
-  Bifurcations of Non-Smooth Mechanical Systems}}}\ (\bibinfo  {publisher}
-  {Springer},\ \bibinfo {address} {Berlin},\ \bibinfo {year}
-  {2004})\BibitemShut {NoStop}%
+  Bifurcations of Non-Smooth Mechanical Systems}}},\ \bibinfo {series} {Lecture
+  Notes in Applied and Computational Mechanics}, Vol.~\bibinfo {volume} {18}\
+  (\bibinfo  {publisher} {Springer},\ \bibinfo {address} {Berlin},\ \bibinfo
+  {year} {2004})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {di~Bernardo}\ \emph {et~al.}(2008)\citenamefont
   {di~Bernardo}, \citenamefont {Budd}, \citenamefont {Champneys},\ and\
   \citenamefont {Kowalczyk}}]{diBernardo2008}%
@@ -100,7 +109,8 @@
   {Budd}}, \bibinfo {author} {\bibfnamefont {A.~R.}\ \bibnamefont
   {Champneys}},\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
   {Kowalczyk}},\ }\href@noop {} {\emph {\bibinfo {title} {Piecewise-smooth
-  Dynamical Systems: Theory and Applications}}}\ (\bibinfo  {publisher}
+  Dynamical Systems: Theory and Applications}}},\ \bibinfo {series} {Applied
+  Mathematical Sciences}, Vol.\ \bibinfo {volume} {163}\ (\bibinfo  {publisher}
   {Springer},\ \bibinfo {address} {London},\ \bibinfo {year}
   {2008})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Foster}(1924)}]{Foster1924}%
@@ -115,10 +125,10 @@
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~P.}\ \bibnamefont
   {Ivanov}},\ }\bibfield  {title} {\bibinfo {title} {Stabilization of an impact
-  oscillator near grazing incidence owing to resonance},\ }\href@noop {}
-  {\bibfield  {journal} {\bibinfo  {journal} {J. Sound Vib.}\ }\textbf
-  {\bibinfo {volume} {162}},\ \bibinfo {pages} {562} (\bibinfo {year}
-  {1993})}\BibitemShut {NoStop}%
+  oscillator near grazing incidence owing to resonance},\ }\href
+  {https://doi.org/10.1006/jsvi.1993.1142} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Sound Vib.}\ }\textbf {\bibinfo {volume} {162}},\ \bibinfo
+  {pages} {562} (\bibinfo {year} {1993})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Goodman}\ and\ \citenamefont
   {Simpson}(2026)}]{GoodmanSimpson2026}%
   \BibitemOpen
@@ -136,15 +146,28 @@
   Nonlinear Systems}}}\ (\bibinfo  {publisher} {Nauka},\ \bibinfo {address}
   {Moscow},\ \bibinfo {year} {1985})\ \bibinfo {note} {in Russian}\BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Babitskii}\ \emph {et~al.}(1988)\citenamefont
+  {Babitskii}, \citenamefont {Veprik},\ and\ \citenamefont
+  {Krupenin}}]{BabitskiiVeprikKrupenin1988}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.~I.}\ \bibnamefont
+  {Babitskii}}, \bibinfo {author} {\bibfnamefont {A.~M.}\ \bibnamefont
+  {Veprik}},\ and\ \bibinfo {author} {\bibfnamefont {V.~L.}\ \bibnamefont
+  {Krupenin}},\ }\bibfield  {title} {\bibinfo {title} {Vibroimpact effects due
+  to the restricted oscillations of the one-dimensional string of elastically
+  connected beads},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Dokl. Akad. Nauk SSSR}\ }\textbf {\bibinfo {volume} {300}},\ \bibinfo
+  {pages} {562} (\bibinfo {year} {1988})},\ \bibinfo {note} {in
+  Russian}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Virtanen}\ \emph {et~al.}(2020)\citenamefont
   {Virtanen} \emph {et~al.}}]{Virtanen2020}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
   {Virtanen}} \emph {et~al.},\ }\bibfield  {title} {\bibinfo {title} {{SciPy}
-  1.0: fundamental algorithms for scientific computing in {Python}},\
-  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Nat. Methods}\
-  }\textbf {\bibinfo {volume} {17}},\ \bibinfo {pages} {261} (\bibinfo {year}
-  {2020})}\BibitemShut {NoStop}%
+  1.0: fundamental algorithms for scientific computing in {Python}},\ }\href
+  {https://doi.org/10.1038/s41592-019-0686-2} {\bibfield  {journal} {\bibinfo
+  {journal} {Nat. Methods}\ }\textbf {\bibinfo {volume} {17}},\ \bibinfo
+  {pages} {261} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Hairer}\ \emph {et~al.}(1993)\citenamefont {Hairer},
   \citenamefont {N{\o}rsett},\ and\ \citenamefont {Wanner}}]{Hairer1993}%
   \BibitemOpen
@@ -153,16 +176,18 @@
   {N{\o}rsett}},\ and\ \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
   {Wanner}},\ }\href@noop {} {\emph {\bibinfo {title} {Solving Ordinary
   Differential Equations I: Nonstiff Problems}}},\ \bibinfo {edition} {2nd}\
-  ed.\ (\bibinfo  {publisher} {Springer},\ \bibinfo {address} {Berlin},\
-  \bibinfo {year} {1993})\BibitemShut {NoStop}%
+  ed.,\ \bibinfo {series} {Springer Series in Computational Mathematics},
+  Vol.~\bibinfo {volume} {8}\ (\bibinfo  {publisher} {Springer},\ \bibinfo
+  {address} {Berlin},\ \bibinfo {year} {1993})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Baumgarte}(1972)}]{Baumgarte1972}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
   {Baumgarte}},\ }\bibfield  {title} {\bibinfo {title} {Stabilization of
-  constraints and integrals of motion in dynamical systems},\ }\href@noop {}
-  {\bibfield  {journal} {\bibinfo  {journal} {Comput. Methods Appl. Mech.
-  Eng.}\ }\textbf {\bibinfo {volume} {1}},\ \bibinfo {pages} {1} (\bibinfo
-  {year} {1972})}\BibitemShut {NoStop}%
+  constraints and integrals of motion in dynamical systems},\ }\href
+  {https://doi.org/10.1016/0045-7825(72)90018-7} {\bibfield  {journal}
+  {\bibinfo  {journal} {Comput. Methods Appl. Mech. Eng.}\ }\textbf {\bibinfo
+  {volume} {1}},\ \bibinfo {pages} {1} (\bibinfo {year} {1972})}\BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Hunt}\ and\ \citenamefont
   {Crossley}(1975)}]{HuntCrossley1975}%
   \BibitemOpen

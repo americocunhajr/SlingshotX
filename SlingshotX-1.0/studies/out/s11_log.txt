@@ -1,0 +1,6 @@
+running basins
+done basins
+running adaptive
+done adaptive
+running basins2
+done basins2

@@ -1,4 +1,8 @@
-"""Figures 2-4 of the article, from the saved study outputs.
+"""Figures for the Letter (Figs. 1-3) and the Supplemental Material (Fig. S4).
+
+Fig. 1 is the TikZ/pgfplots source ``fig1_device.tex``; this script writes the
+period-one orbit it plots (``data/fig1_orbit.dat``), after which
+``pdflatex fig1_device.tex`` builds it.
 
 Reads the saved study outputs in ``studies/out`` (no re-simulation) plus a few
 closed-form evaluations, and writes vector PDFs next to this script.
@@ -18,7 +22,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 from slingshot import Model, NoExcitation, design_baseline  # noqa: E402
-from slingshot.linear import impact_compliance_undamped, linearize  # noqa: E402
+from slingshot.linear import (  # noqa: E402
+    impact_compliance_undamped,
+    impulse_structure,
+    linearize,
+    memory,
+)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = ROOT / "studies" / "out"
@@ -60,15 +69,53 @@ def panel_label(ax, text, x=0.02, y=0.96):
 
 
 # --------------------------------------------------------------------------- #
-# Fig. 2: impact compliance and harvested power
+# Fig. 1(c): closed-form period-one orbit of the frozen variant (data for TikZ)
 # --------------------------------------------------------------------------- #
+def fig1_data(A=0.1, f=2.10, n=400):
+    from scipy.linalg import expm
+
+    from slingshot.linear import harmonic_response, period_one_orbits
+
+    lin = linearize(Model(design_baseline(), NoExcitation(), internal="frozen"))
+    om, T = 2 * math.pi * f, 1.0 / f
+    o = [o for o in period_one_orbits(lin, A, om) if o.valid][0]
+    Z = harmonic_response(lin, A, om)
+    E = expm(lin.A * (T / n))
+    zf0 = o.z_plus - np.real(Z * np.exp(1j * om * o.t_impact))
+    rows = []
+    for per in range(3):
+        z = zf0.copy()
+        for k in range(n + 1):
+            t = o.t_impact + per * T + k * T / n
+            zz = np.real(Z * np.exp(1j * om * t)) + z
+            forced = np.real((lin.c_pos @ Z) * np.exp(1j * om * t)) - lin.gap
+            delta = (lin.c_pos @ zz - lin.gap) / lin.gap
+            rows.append(((t - o.t_impact) / T, delta, forced / lin.gap))
+            z = E @ z
+    pre = [(k / n, (np.real((lin.c_pos @ Z) * np.exp(1j * om * (o.t_impact + k * T / n))) - lin.gap)
+            / lin.gap) for k in range(-60, 1)]
+    (OUT / "data").mkdir(exist_ok=True)
+    np.savetxt(OUT / "data" / "fig1_orbit.dat", np.array(rows), header="tau delta forced",
+               comments="")
+    np.savetxt(OUT / "data" / "fig1_forced_pre.dat", np.array(pre), header="tau forced",
+               comments="")
+
+
+# --------------------------------------------------------------------------- #
+# Fig. 2: impact compliance, impulse and power
+# --------------------------------------------------------------------------- #
+def _best(row, key, valid=True):
+    vals = [o[key] for o in row["orbits"] if (o["valid"] or not valid)]
+    return max(vals) if vals else np.nan
+
+
 def fig2():
     s1 = load("s1_frequency_sweep")
-    ft = np.array(s1["f_theory"])
+    s9 = load("s9_energy_power")
     dev = design_baseline()
     fg = np.linspace(1.15, 4.25, 6000)
-    fig, axes = plt.subplots(2, 3, figsize=(W2, 3.55), sharex=True,
-                             gridspec_kw={"height_ratios": [1.0, 1.55], "hspace": 0.06,
+    fig, axes = plt.subplots(3, 3, figsize=(W2, 4.75), sharex=True,
+                             gridspec_kw={"height_ratios": [0.85, 1.0, 1.35], "hspace": 0.07,
                                           "wspace": 0.08})
     for c, v in enumerate(("free", "frozen", "none")):
         meta = s1["meta"][v]
@@ -76,43 +123,81 @@ def fig2():
         g0 = np.array([2 * lin.m_eff * 2 * math.pi * f
                        * impact_compliance_undamped(lin, 2 * math.pi * f) for f in fg])
         g0[np.r_[False, np.abs(np.diff(g0)) > 6]] = np.nan  # break at the poles
+        fd = np.linspace(1.15, 4.25, 1500)
+        gd = np.array([2 * lin.m_eff * 2 * math.pi * f * memory(lin, 2 * math.pi * f)[2]
+                       for f in fd])
         poles = sorted({fm / k for fm in meta["mode_f"] for k in range(1, 60)
                         if fg[0] < fm / k < fg[-1]})
         zeros = [z for z in meta["resonances"] if fg[0] < z < fg[-1]]
+        # ---- row 1: impact compliance, conservative and damped
         ax = axes[0, c]
-        for p in poles:
-            ax.axvline(p, color=LIGHT, linewidth=0.5, linestyle=(0, (2, 2)), zorder=0)
+        for pl in poles:
+            ax.axvline(pl, color=LIGHT, linewidth=0.5, linestyle=(0, (2, 2)), zorder=0)
         ax.axhline(0, color=GREY, linewidth=0.5)
-        ax.plot(fg, g0, color=COL[v], linewidth=1.0)
+        ax.plot(fd, gd, color=GREY, linewidth=0.7, zorder=2)
+        ax.plot(fg, g0, color=COL[v], linewidth=1.0, zorder=3)
         ax.plot(zeros, np.zeros(len(zeros)), "o", color=COL[v], markersize=3.2,
                 markeredgecolor="white", markeredgewidth=0.5, zorder=5)
         ax.set_ylim(-4.2, 4.2)
         ax.set_yticks([-4, 0, 4])
         ax.set_title(NAME[v], loc="left", pad=3)
         if c == 0:
-            ax.set_ylabel(r"$2m_*\Omega G_0$")
+            ax.set_ylabel(r"$2m_*\Omega G$")
         else:
             ax.tick_params(labelleft=False)
-        # power
+        # ---- row 2: impulse and its envelope
+        rows = s9["data"][f"{v}_0.1"]["rows"]
+        f9 = np.array([r["f"] for r in rows])
+        jenv = np.array([r["J_env"] for r in rows]) * 1e3
+        jv = np.array([_best(r, "J") for r in rows]) * 1e3
+        ja = np.array([_best(r, "J", valid=False) for r in rows]) * 1e3
         ax = axes[1, c]
         for z in zeros:
-            ax.axvline(z, color=COL[v], linewidth=0.6, linestyle=(0, (4, 2)), alpha=0.55,
-                       zorder=0)
-        th = s1["theory"][f"{v}_0.1"]
-        p_any = np.array(th["any"], float) * 1e6
-        p_val = np.array(th["valid"], float) * 1e6
-        ax.semilogy(ft, p_any, color=GREY, linewidth=0.6, linestyle=(0, (1, 1.2)))
-        ax.semilogy(ft, p_val, color=INK, linewidth=1.2)
-        sims = [s for s in s1["sims"] if s["internal"] == v and s["A"] == 0.1 and s.get("ok")]
-        for s in sims:
-            p1 = abs(s["impacts_per_period"] - 1) < 1e-6 and s["phase_spread"] < 1e-4
+            ax.axvline(z, color=COL[v], linewidth=0.6, linestyle=(0, (4, 2)), alpha=0.55, zorder=0)
+        ax.semilogy(f9, jenv, color=COL[v], linewidth=0.8, linestyle=(0, (3, 1.5)), alpha=0.9)
+        ax.semilogy(f9, ja, color=GREY, linewidth=0.6, linestyle=(0, (1, 1.2)))
+        ax.semilogy(f9, jv, color=INK, linewidth=1.2)
+        sat = np.array([abs(r["K"] + r["r"]) for r in rows])
+        for i in range(1, f9.size - 1):
+            if (np.isfinite(jv[i]) and sat[i] <= sat[i - 1] and sat[i] < sat[i + 1]
+                    and sat[i] < 0.02):
+                ax.semilogy(f9[i], jv[i], "D", color=INK, markersize=3.0, markerfacecolor="white",
+                            markeredgewidth=0.7, zorder=6)
+        sims = [cmp for cmp in s9["sim_comparison"] if cmp["internal"] == v and cmp["A"] == 0.1]
+        for cmp in sims:
+            ax.semilogy(cmp["f"], cmp["J_sim"] * 1e3, "o", color=COL[v], markersize=2.8,
+                        markeredgewidth=0.0, zorder=5)
+        ax.set_ylim(4e-3, 5)
+        if c == 0:
+            ax.set_ylabel(r"impulse $J$ [mN\,s]")
+        else:
+            ax.tick_params(labelleft=False)
+        # ---- row 3: power in the load, impact-free power, energy delivered by impacts
+        ax = axes[2, c]
+        for z in zeros:
+            ax.axvline(z, color=COL[v], linewidth=0.6, linestyle=(0, (4, 2)), alpha=0.55, zorder=0)
+        pv = np.array([_best(r, "P") for r in rows]) * 1e6
+        pa = np.array([_best(r, "P", valid=False) for r in rows]) * 1e6
+        pf = np.array([max([o["P_f"] for o in r["orbits"]], default=np.nan) for r in rows]) * 1e6
+        de = np.array([_best(r, "dE_r") for r in rows]) * f9 * 1e6
+        ax.semilogy(f9, pa, color=GREY, linewidth=0.6, linestyle=(0, (1, 1.2)))
+        ax.semilogy(f9, pf, color=GREY, linewidth=0.8, linestyle=(0, (4, 1.5)))
+        ax.semilogy(f9, np.where(de > 0, de, np.nan), color=COL[v], linewidth=0.9, alpha=0.55)
+        neg = np.isfinite(pv) & (de <= 0)
+        if np.any(neg):
+            ax.fill_between(f9, 1.05e-2, 1.6e-2, where=neg, color=COL[v], alpha=0.35,
+                            linewidth=0)
+        ax.semilogy(f9, pv, color=INK, linewidth=1.2)
+        allsims = [x for x in s1["sims"] if x["internal"] == v and x["A"] == 0.1 and x.get("ok")]
+        for x in allsims:
+            p1 = abs(x["impacts_per_period"] - 1) < 1e-6 and x["phase_spread"] < 1e-4
             kw = dict(markersize=2.8, markeredgewidth=0.6, zorder=4)
             if p1:
-                ax.semilogy(s["f"], s["power"] * 1e6, "o", color=COL[v], **kw)
+                ax.semilogy(x["f"], x["power"] * 1e6, "o", color=COL[v], **kw)
             else:
-                ax.semilogy(s["f"], s["power"] * 1e6, "s", markerfacecolor="white",
+                ax.semilogy(x["f"], x["power"] * 1e6, "s", markerfacecolor="white",
                             markeredgecolor=COL[v], **kw)
-        if v == "free":  # multi-impact theory (Sec. S9): two-impact branch, period-two orbit
+        if v == "free":
             two = load("s5_bifurcation")["two"]
             f2 = np.array([r["f"] for r in two])
             p2 = np.array([r["power"] if r["valid"] else np.nan for r in two]) * 1e6
@@ -120,94 +205,169 @@ def fig2():
             ax.semilogy(1.82, 168.6, "*", color=INK, markersize=6, zorder=6)
         for fm in meta["mode_f"]:
             if fg[0] < fm < fg[-1]:
-                ax.plot(fm, 1.6e-2, "^", color=INK, markersize=4, zorder=5)
+                ax.plot(fm, 2.2e-2, "^", color=INK, markersize=4, zorder=5)
         ax.set_ylim(1e-2, 4e2)
         ax.set_xlim(fg[0], fg[-1])
         ax.set_xlabel(r"forcing frequency $\Omega/2\pi$ [Hz]")
         if c == 0:
-            ax.set_ylabel(r"power in the load [$\mu$W]")
+            ax.set_ylabel(r"power [$\mu$W]")
         else:
             ax.tick_params(labelleft=False)
-    h = [plt.Line2D([], [], color=INK, linewidth=1.2),
+    h = [plt.Line2D([], [], color=GREY, linewidth=0.7),
+         plt.Line2D([], [], color=GREY, linewidth=0.6, linestyle=(0, (4, 2))),
+         plt.Line2D([], [], color=GREY, linewidth=0.8, linestyle=(0, (3, 1.5))),
+         plt.Line2D([], [], marker="D", color=INK, markerfacecolor="white", linestyle="none",
+                    markersize=3),
+         plt.Line2D([], [], color=INK, linewidth=1.2),
          plt.Line2D([], [], color=GREY, linewidth=0.6, linestyle=(0, (1, 1.2))),
          plt.Line2D([], [], marker="o", color=GREY, linestyle="none", markersize=3),
          plt.Line2D([], [], marker="s", markerfacecolor="white", markeredgecolor=GREY,
                     linestyle="none", markersize=3),
+         plt.Line2D([], [], color=GREY, linewidth=0.8, linestyle=(0, (4, 1.5))),
+         plt.Line2D([], [], color=GREY, linewidth=0.9, alpha=0.55),
          plt.Line2D([], [], marker="^", color=INK, linestyle="none", markersize=4),
-         plt.Line2D([], [], color=GREY, linewidth=0.6, linestyle=(0, (4, 2))),
-         plt.Line2D([], [], color=INK, linewidth=1.6, linestyle=(0, (5, 1.5, 1, 1.5))),
-         plt.Line2D([], [], marker="*", color=INK, linestyle="none", markersize=6)]
-    lab = ["theory, one impact per period", "theory, unstable or inadmissible",
+         plt.Line2D([], [], color=INK, linewidth=1.6, linestyle=(0, (5, 1.5, 1, 1.5)))]
+    lab = [r"damped $G$ (colored: undamped $G_0$)", r"zero of $G_0$",
+           r"envelope $J_{\rm env}$", r"saturation $K=-r$ ($J=J_{\rm env}$)",
+           "theory, stable admissible period one", "theory, unstable or inadmissible",
            "simulation, one impact per period", "simulation, other",
-           "natural frequency", r"impact resonance $G_0=0$",
-           "theory, two impacts per period", "theory, six impacts per two periods"]
-    fig.legend(h, lab, loc="lower center", ncol=3, frameon=False, handlelength=2.0,
-               columnspacing=1.6, bbox_to_anchor=(0.5, -0.12))
+           r"impact-free power $P_f$", r"$\Delta E_r/T$ (impacts to receiver)",
+           "natural frequency", "theory, two and six impacts"]
+    fig.legend(h, lab, loc="lower center", ncol=4, frameon=False, handlelength=2.0,
+               columnspacing=1.2, bbox_to_anchor=(0.5, -0.075))
     fig.savefig(OUT / "fig2_spectra.pdf")
     plt.close(fig)
 
 
 # --------------------------------------------------------------------------- #
-# Fig. 3: restitution signature and law
+# Fig. 3: geometry of the impulse, restitution elasticity, simulations
 # --------------------------------------------------------------------------- #
-def F(K, r):
-    return np.abs(K) * (np.sqrt(1 + K**2 - r**2) - K * r) / (1 + K**2)
+def phi_branch(K, r, sgn):
+    disc = 1 + K**2 - r**2
+    out = np.full_like(K, np.nan, dtype=float)
+    ok = disc >= 0
+    out[ok] = (-K[ok] * r + sgn * np.sqrt(disc[ok])) / (1 + K[ok] ** 2)
+    return out
 
 
-def kappa(lam, e1=0.95, e2=0.5):
-    def gain(e):
-        return (1 + e) / ((1 - e) / 2 + (1 + e) * lam)
-    return gain(e1) / gain(e2)
+def elasticity(K, r, sgn):
+    disc = 1 + K**2 - r**2
+    ph = phi_branch(K, r, sgn)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        e = sgn * ph / np.sqrt(disc)
+    e[~(ph > 0)] = np.nan
+    return e
 
 
 def fig3():
     s2 = load("s2_restitution")
     es = np.array(s2["e"])
-    fig, axes = plt.subplots(1, 2, figsize=(W2, 2.55), gridspec_kw={"wspace": 0.24})
+    fig, axes = plt.subplots(1, 3, figsize=(W2, 2.3),
+                             gridspec_kw={"wspace": 0.40, "width_ratios": [1.25, 1.0, 1.0]})
+    # ---- (a) geometry
     ax = axes[0]
+    t = np.linspace(0, np.pi, 300)
+    ax.fill_between(np.cos(t), 0, np.sin(t), color="#eef1f4", zorder=0)
+    ax.plot(np.cos(t), np.sin(t), color=INK, linewidth=1.0, zorder=3)
+    ax.axhline(0, color=GREY, linewidth=0.5)
+    ax.axvline(0, color=GREY, linewidth=0.5)
+
+    def seg(r, K, col, ls, lw=0.9):
+        jj = np.linspace(0, 1.12, 60)
+        cc = r + K * jj
+        ok = (cc > -1.2) & (cc < 1.75)
+        ax.plot(cc[ok], jj[ok], color=col, linewidth=lw, linestyle=ls, zorder=4)
+
+    seg(0.5, 0.0, COL["frozen"], (0, (3, 1.5)))
+    seg(0.5, -0.5, COL["frozen"], "-")
+    seg(0.5, 1.6, COL["frozen"], (0, (1, 1)))
+    seg(1.4, -2.0, COL["none"], "-")
+    seg(1.4, -np.sqrt(1.4**2 - 1), COL["none"], (0, (3, 1.5)))
+    for r, K, col in ((0.5, 0.0, COL["frozen"]), (0.5, -0.5, COL["frozen"]),
+                      (0.5, 1.6, COL["frozen"]), (1.4, -2.0, COL["none"]),
+                      (1.4, -np.sqrt(1.4**2 - 1), COL["none"])):
+        for sg in (1, -1):
+            ph = phi_branch(np.array([K]), r, sg)[0]
+            if np.isfinite(ph) and ph > 0:
+                ax.plot(r + K * ph, ph, "o", color=col, markersize=3.4, markeredgecolor="white",
+                        markeredgewidth=0.4, zorder=6)
+    ax.plot([0.5, 1.4], [0, 0], "o", color=INK, markersize=2.6, zorder=6)
+    ax.plot(1, 0, "x", color=INK, markersize=4.5, markeredgewidth=0.9, zorder=6)
+    ax.text(-0.06, 1.06, r"$j=1$", fontsize=6.5, color=COL["frozen"], ha="right")
+    ax.text(-0.50, 0.74, r"$j_+$", fontsize=6.5, color=COL["none"], ha="right")
+    ax.text(1.03, 0.33, r"$j_-$", fontsize=6.5, color=COL["none"], ha="left")
+    ax.text(0.80, 0.70, "fold", fontsize=6.5, color=COL["none"], ha="left")
+    ax.text(1.0, -0.07, "grazing", fontsize=6.0, color=INK, ha="center", va="top")
+    ax.text(0.46, -0.07, r"$r$", fontsize=7, ha="right", va="top")
+    ax.text(1.40, -0.07, r"$r$", fontsize=7, ha="center", va="top")
+    ax.set_xlim(-1.2, 1.75)
+    ax.set_ylim(-0.30, 1.30)
+    ax.set_aspect("equal")
+    ax.set_xlabel(r"$\cos\psi=r+Kj$", labelpad=1)
+    ax.set_ylabel(r"$j=J/J_{\rm env}=-\sin\psi$", labelpad=1)
+    ax.set_xticks([-1, 0, 1])
+    ax.set_yticks([0, 0.5, 1])
+    ax.text(0.015, 0.985, "(a)", transform=ax.transAxes, ha="left", va="top", fontsize=8,
+            bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
+    # ---- (b) restitution elasticity
+    ax = axes[1]
+    K = np.concatenate([-np.logspace(1.6, -3, 600), np.logspace(-3, 1.6, 600)])
+    styles = [(0.0, INK), (0.5, COL["frozen"]), (0.9, "#8e44ad"), (1.2, COL["none"])]
+    for r, col in styles:
+        ax.plot(K, elasticity(K, r, 1), color=col, linewidth=1.0, label=rf"$r={r:g}$")
+        if r > 1:
+            ax.plot(K, -elasticity(K, r, -1), color=col, linewidth=0.9, linestyle=(0, (3, 1.5)))
+    kk = np.logspace(0.5, 1.6, 50)
+    ax.plot(kk, 1 / kk**2, color=GREY, linewidth=0.6, linestyle=(0, (1, 1)))
+    ax.plot(-kk, 1 / kk**2, color=GREY, linewidth=0.6, linestyle=(0, (1, 1)))
+    # device cases of panel (c), at e = 0.8
+    for (variant, f, A, _case), mk in zip(s2["cases"], ("o", "o", "D", "D"), strict=True):
+        lin = linearize(Model(design_baseline(), NoExcitation(), internal=variant))
+        st = impulse_structure(lin, A, 2 * math.pi * f)
+        col = COL["frozen"] if variant == "frozen" else COL["none"]
+        el = elasticity(np.array([st.K]), st.r, 1)[0]
+        ax.plot(st.K, el, mk, color=col, markersize=3.6, markeredgecolor="white",
+                markeredgewidth=0.5, zorder=6)
+    ax.set_xscale("symlog", linthresh=0.3, linscale=0.8)
+    ax.set_yscale("log")
+    ax.set_xlim(-40, 40)
+    ax.set_ylim(1e-3, 20)
+    ax.set_xticks([-10, -1, 0, 1, 10])
+    ax.set_xticklabels([r"$-10$", r"$-1$", r"$0$", r"$1$", r"$10$"])
+    ax.set_xlabel(r"$K$")
+    ax.set_ylabel(r"$|\partial\ln J/\partial\ln b^{-1}|$")
+    ax.legend(loc="upper right", frameon=False, fontsize=6.0, handlelength=1.4, borderaxespad=0.1,
+              labelspacing=0.25)
+    panel_label(ax, "(b)", x=0.03, y=0.98)
+    # ---- (c) simulations: power against restitution
+    ax = axes[2]
     style = {"frozen, impact resonance": (COL["frozen"], "-", "o"),
              "frozen, off resonance": (COL["frozen"], (0, (3, 2)), "o"),
              "removed, near impact resonance": (COL["none"], "-", "D"),
              "removed, off resonance": (COL["none"], (0, (3, 2)), "D")}
-    labels = {"frozen, impact resonance": r"frozen, at resonance ($|K|<0.06$)",
-              "frozen, off resonance": r"frozen, off resonance ($|K|>4.6$)",
-              "removed, near impact resonance": r"removed, near resonance ($|K|<1.4$)",
-              "removed, off resonance": r"removed, off resonance ($|K|>3.1$)"}
+    labels = {"frozen, impact resonance": r"frozen, 2.105 Hz",
+              "frozen, off resonance": r"frozen, 2.6 Hz",
+              "removed, near impact resonance": r"removed, 3.25 Hz",
+              "removed, off resonance": r"removed, 2.6 Hz"}
     for case, (col, ls, mk) in style.items():
         th = [s2["theory"][f"{case}|{e:g}"] for e in es]
         pt = np.array([t["power"] if t and t["power"] is not None else np.nan for t in th])
         variant = "frozen" if case.startswith("frozen") else "none"
-        sims = sorted([s for s in s2["sims"] if s["internal"] == variant
-                       and _case_of(s2, s) == case], key=lambda s: s["restitution"])
+        sims = sorted([x for x in s2["sims"] if x["internal"] == variant
+                       and _case_of(s2, x) == case], key=lambda x: x["restitution"])
         ref = next(t["power"] for t, e in zip(th, es, strict=True) if abs(e - 0.8) < 1e-9)
         ax.semilogy(es, pt / ref, color=col, linestyle=ls, linewidth=1.0, label=labels[case])
-        for s in sims:
-            p1 = abs(s["impacts_per_period"] - 1) < 1e-6
-            ax.semilogy(s["restitution"], s["power"] / ref, mk, markersize=3,
+        for x in sims:
+            p1 = abs(x["impacts_per_period"] - 1) < 1e-6
+            ax.semilogy(x["restitution"], x["power"] / ref, mk, markersize=3,
                         markerfacecolor=col if p1 else "white", markeredgecolor=col,
                         markeredgewidth=0.6)
     ax.set_xlabel(r"coefficient of restitution $e$")
     ax.set_ylabel(r"$P(e)/P(0.8)$")
-    ax.set_ylim(8e-3, 80)
-    ax.legend(loc="upper left", bbox_to_anchor=(0.07, 1.0), frameon=False, handlelength=2.2,
-              fontsize=6.5)
-    panel_label(ax, "(a)")
-    ax = axes[1]
-    pts = np.array(load("s8b_restitution_collapse")["points"])
-    ax.semilogx(np.maximum(pts[:, 0], 1e-3), pts[:, 1], ".", color=COL["free"], markersize=1.2,
-                alpha=0.35, rasterized=True)
-    K = np.logspace(-3, 1.5, 400)
-    for lam, ls in ((0.0, "-"), (0.05, (0, (4, 2))), (0.2, (0, (1, 1.2)))):
-        ax.semilogx(K, F(kappa(lam) * K, 0.0) / F(K, 0.0), color=INK, linestyle=ls,
-                    linewidth=0.9, label=rf"$\Lambda={lam:g}$")
-    ax.axhline(1, color=GREY, linewidth=0.5)
-    ax.set_ylim(0.9, 7.5)
-    ax.set_xlim(1e-3, 30)
-    ax.set_xlabel(r"$|K|$ at $e=0.5$")
-    ax.set_ylabel(r"$\hat J(0.95)/\hat J(0.5)$")
-    ax.legend(loc="upper right", frameon=False, fontsize=6.5, handlelength=2.2,
-              title=r"$\gamma\,\Phi(\gamma K;0)/\Phi(K;0)$", title_fontsize=6.5)
-    panel_label(ax, "(b)")
+    ax.set_ylim(8e-3, 30)
+    ax.legend(loc="upper left", frameon=False, handlelength=2.0, fontsize=6.3,
+              bbox_to_anchor=(0.08, 1.0))
+    panel_label(ax, "(c)", x=0.03, y=0.98)
     fig.savefig(OUT / "fig3_restitution.pdf", dpi=400)
     plt.close(fig)
 
@@ -225,7 +385,7 @@ def _case_of(s2, s):
 def fig4():
     a = load("s7b_mechanisms")["a"]
     g = [r for r in load("s3_gating") if r["valid"]]
-    fig, axes = plt.subplots(1, 2, figsize=(W1, 1.75), gridspec_kw={"wspace": 0.55})
+    fig, axes = plt.subplots(1, 2, figsize=(W1 * 1.25, 1.95), gridspec_kw={"wspace": 0.6})
     ax = axes[0]
     lim = 6
     ax.plot([-lim, lim], [-lim, lim], color=LIGHT, linewidth=0.6, zorder=0)
@@ -251,16 +411,18 @@ def fig4():
                     markeredgewidth=0)
         ax.plot([k - 0.3, k + 0.3], [np.median(vals)] * 2, color=INK, linewidth=1.0)
     ax.set_xticks([0, 1])
-    ax.set_xticklabels([r"$M_2(\varphi)$", r"$w^-$"])
+    ax.set_xticklabels([r"$M_2(\varphi)\to M_2(0)$", r"$w^-\to0$"], fontsize=6.5)
     ax.set_xlim(-0.6, 1.6)
     ax.set_ylim(1e-3, 5e3)
-    ax.set_ylabel(r"change in delivered energy [\%]", labelpad=1)
+    ax.set_ylabel(r"$|\sum\Delta E_r^{\rm cf}-\sum\Delta E_r|/|\sum\Delta E_r|$ [\%]", labelpad=1,
+                  fontsize=6.5)
     panel_label(ax, "(b)", x=0.05)
     fig.savefig(OUT / "fig4_mechanisms.pdf")
     plt.close(fig)
 
 
 if __name__ == "__main__":
+    fig1_data()
     fig2()
     fig3()
     fig4()

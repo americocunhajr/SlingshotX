@@ -29,8 +29,14 @@ with ``D = c_pos . Z = |D| e^{i chi}`` and ``vartheta = Omega t_i + chi``.  Henc
 A root is an orbit when ``J > 0`` (approach), it is admissible when the gap
 stays open between impacts, and it is stable when the eigenvalues of the
 monodromy ``S Phi`` (S: saltation matrix of the impact) lie inside the unit
-circle.  Existence requires ``|D| sqrt(1 + K^2) >= |Delta0|``; equality is the
-grazing boundary.
+circle.  Real roots require ``|D| sqrt(1 + K^2) >= |Delta0|``.  With
+``j = J / J_env`` and ``r = Delta0 / |D|`` the two conditions combine into
+``(r + K j)^2 + j^2 = 1``: the impulse is the height at which the line through
+``(r, 0)`` with inverse slope ``K`` meets the unit circle.  For ``r < 1`` exactly
+one root has ``J > 0``.  For ``r > 1`` two roots have ``J > 0`` when
+``K <= -sqrt(r^2 - 1)``; they merge at ``1 + K^2 = r^2``, an algebraic fold
+(saddle-node of the two branches, at which ``J = J_env |K| / r > 0``).
+Grazing (``J = 0``) occurs only at ``r = 1``.
 """
 
 from __future__ import annotations
@@ -169,7 +175,14 @@ def harmonic_response(lin: LinearSystem, amplitude: float, omega: float) -> np.n
 
 def period_one_orbits(lin: LinearSystem, amplitude: float, omega: float,
                       n_check: int = 4000) -> list[PeriodOneOrbit]:
-    """All period-one impacting orbits (0, 1 or 2) at the given forcing."""
+    """All period-one impacting orbits (0, 1 or 2) at the given forcing.
+
+    Orbits are returned in the order of the sign in ``vartheta = beta +- acos``;
+    use :func:`impulse_structure` to label the upper (``j+``) and lower (``j-``)
+    branches.  Admissibility is decided on a uniform grid of ``n_check`` points
+    and, near every grid maximum of the gap, by bounded maximisation of the
+    analytical gap function (see :func:`_refine_gap_max`).
+    """
     T = 2.0 * math.pi / omega
     n = lin.n
     Phi = expm(lin.A * T)
@@ -210,7 +223,8 @@ def period_one_orbits(lin: LinearSystem, amplitude: float, omega: float,
         gaps = zs @ lin.c_pos - lin.gap
         interior = gaps[1:-1]
         tol = 1e-9 * max(absD, abs(lin.gap), 1e-12)
-        admissible = bool(np.all(interior <= tol))
+        gmax_refined = _refine_gap_max(lin, Z, omega, t_i, z_plus - z_h_i, taus, gaps)
+        admissible = bool(np.all(interior <= tol)) and gmax_refined <= tol
         # stability: monodromy = saltation(at impact) @ Phi
         a_i = amplitude * math.cos(omega * t_i)
         f_minus = lin.A @ z_minus + lin.B_f * a_i
@@ -240,9 +254,41 @@ def period_one_orbits(lin: LinearSystem, amplitude: float, omega: float,
             power_input_receiver=mean(p_r), delivered=ke_r_p - ke_r_m,
             striker_loss=ke_s_m - ke_s_p, impact_loss=0.5 * (1 - e * e) * me * dd * dd,
             striker_ke_minus=ke_s_m, admittance_G=G, admittance_H=H,
-            max_gap=float(np.max(interior)) if interior.size else float("nan"),
+            max_gap=max(float(np.max(interior)), gmax_refined) if interior.size
+            else float("nan"),
         ))
     return orbits
+
+
+def _refine_gap_max(lin: LinearSystem, Z: np.ndarray, omega: float, t_i: float,
+                    z_free0: np.ndarray, taus: np.ndarray, gaps: np.ndarray) -> float:
+    """Largest interior value of the analytical gap function between impacts.
+
+    The gap ``c_pos . z(t_i + tau) - Delta0`` is a sum of a harmonic and damped
+    exponentials.  Every interior local maximum of its grid samples (and the
+    samples next to the end points, where a narrow excursion could hide) is
+    refined by bounded scalar maximisation of the exact expression.
+    """
+    from scipy.optimize import minimize_scalar
+
+    def gap(tau: float) -> float:
+        z = np.real(Z * np.exp(1j * omega * (t_i + tau))) + expm(lin.A * tau) @ z_free0
+        return float(lin.c_pos @ z - lin.gap)
+
+    n = taus.size
+    cand = [k for k in range(1, n - 1) if gaps[k] >= gaps[k - 1] and gaps[k] >= gaps[k + 1]]
+    cand += [1, n - 2]
+    best = -np.inf
+    for k in sorted(set(cand)):
+        lo, hi = taus[max(k - 1, 0)], taus[min(k + 1, n - 1)]
+        lo = max(lo, 1e-9 * taus[-1])
+        hi = min(hi, taus[-1] * (1.0 - 1e-9))
+        if hi <= lo:
+            continue
+        res = minimize_scalar(lambda t: -gap(t), bounds=(lo, hi), method="bounded",
+                              options={"xatol": 1e-12 * taus[-1]})
+        best = max(best, -float(res.fun), gaps[k])
+    return float(best)
 
 
 def _periodic_mean(values: np.ndarray) -> float:
@@ -497,3 +543,179 @@ def loaded_modes(lin: LinearSystem, model: Model, iterations: int = 50
 def impact_compliance_loaded(lin: LinearSystem, model: Model, omega: float) -> float:
     w, p = loaded_modes(lin, model)
     return float(np.sum(p / (2.0 * w) / np.tan(math.pi * w / omega)))
+
+
+# --------------------------------------------------------------------------- #
+# Structure of the period-one impulse: branches, folds, restitution elasticity
+# --------------------------------------------------------------------------- #
+def memory(lin: LinearSystem, omega: float) -> tuple[np.ndarray, np.ndarray, float, float]:
+    """One-period transition matrix, memory vector and the scalars G, H.
+
+    ``w = (I - Phi)^{-1} Phi b`` is the state that a T-periodic train of unit
+    impulses leaves just before the next impulse; ``G = c_pos . w`` and
+    ``H = c_vel . w`` are its contact displacement and velocity.
+    """
+    T = 2.0 * math.pi / omega
+    Phi = expm(lin.A * T)
+    w = np.linalg.solve(np.eye(lin.n) - Phi, Phi @ lin.b)
+    return Phi, w, float(lin.c_pos @ w), float(lin.c_vel @ w)
+
+
+def restitution_factor(Lam: float, restitution: float) -> float:
+    """b(e) = Lambda + (1 - e) / (2 (1 + e)); J_env and K are both proportional to 1/b."""
+    return Lam + 0.5 * (1.0 - restitution) / (1.0 + restitution)
+
+
+def resonance_factor(K: float, r: float, branch: int = 1) -> float:
+    """Phi_pm(K; r) = (-K r +- sqrt(1 + K^2 - r^2)) / (1 + K^2); NaN if no real root."""
+    disc = 1.0 + K * K - r * r
+    if disc < 0.0:
+        return float("nan")
+    return (-K * r + branch * math.sqrt(disc)) / (1.0 + K * K)
+
+
+def restitution_elasticity(K: float, r: float, branch: int = 1) -> float:
+    """d ln J / d ln(1/b) = +-Phi_pm / sqrt(1 + K^2 - r^2) for the branch J_pm.
+
+    Since J depends on e only through b(e), and db/de = -1/(1+e)^2,
+    ``d ln J / de = elasticity / ((1 + e)^2 b)``.  Equal to 1 at K = 0 and at the
+    saturation point K = -r, of order (1 -+ r)/K^2 for |K| >> 1, and singular at
+    the fold 1 + K^2 = r^2 (upper branch: +inf, lower branch: -inf).
+    """
+    disc = 1.0 + K * K - r * r
+    if disc <= 0.0:
+        return float("nan")
+    return branch * resonance_factor(K, r, branch) / math.sqrt(disc)
+
+
+@dataclass
+class ImpulseStructure:
+    """Dimensionless description of the period-one impulse at one frequency."""
+
+    omega: float
+    G: float
+    H: float
+    Lam: float
+    b: float
+    K: float
+    D: float  # |D|, forced contact amplitude
+    r: float  # Delta0 / |D|
+    J_env: float
+    j_upper: float  # Phi_+ (NaN if no real root)
+    j_lower: float  # Phi_- (NaN if no real root)
+    regime: str  # 'unique' (r<1), 'two' (r>1, both J>0), 'none', 'grazing' (r=1)
+
+    @property
+    def fold_distance(self) -> float:
+        """1 + K^2 - r^2: the discriminant; zero at an algebraic fold."""
+        return 1.0 + self.K ** 2 - self.r ** 2
+
+
+def impulse_structure(lin: LinearSystem, amplitude: float, omega: float) -> ImpulseStructure:
+    """K, r, Lambda, J_env and both algebraic impulse branches j_pm = J_pm / J_env."""
+    _, _, G, H = memory(lin, omega)
+    e, me = lin.restitution, lin.m_eff
+    Lam = 0.5 + me * H
+    b = restitution_factor(Lam, e)
+    K = me * omega * G / b
+    D = abs(complex(lin.c_pos @ harmonic_response(lin, amplitude, omega)))
+    r = abs(lin.gap) / D if D > 0 else float("inf")
+    J_env = me * omega * D / b
+    ju, jl = resonance_factor(K, r, 1), resonance_factor(K, r, -1)
+    if abs(r - 1.0) < 1e-12:
+        regime = "grazing"
+    elif r < 1.0:
+        regime = "unique"
+    elif not math.isnan(jl) and jl > 0.0:
+        regime = "two"
+    else:
+        regime = "none"
+    return ImpulseStructure(omega=omega, G=G, H=H, Lam=Lam, b=b, K=K, D=D, r=r, J_env=J_env,
+                            j_upper=ju, j_lower=jl, regime=regime)
+
+
+def primary_resonance_impulse(lin: LinearSystem, amplitude: float) -> tuple[np.ndarray,
+                                                                          np.ndarray]:
+    """Limit of the impulse at a primary resonance Omega = omega_j of a lightly damped mode.
+
+    There the forced contact amplitude and the velocity memory both diverge as
+    1/zeta_j, and ``J_env -> pi |f_j| / (omega_j |g . phi_j|)`` with
+    ``f_j = (phi_j . s) A`` the modal forcing: each impact removes the modal
+    momentum that the resonant forcing injects in one period, independently of
+    e, damping and gap.  Returns (omega_j, J_res_j) for the short-circuit modes.
+    """
+    from scipy.linalg import eigh
+
+    nd = lin.ndof
+    M = lin.mass
+    Kmat = -M @ lin.A[nd:2 * nd, :nd]
+    Kmat = 0.5 * (Kmat + Kmat.T)
+    w2, V = eigh(Kmat, M)
+    g = lin.c_pos[:nd]
+    out = []
+    for j in range(nd):
+        phi = V[:, j] / math.sqrt(V[:, j] @ M @ V[:, j])
+        f = (phi @ lin.s_h) * amplitude
+        out.append(math.pi * abs(f) / (math.sqrt(w2[j]) * abs(g @ phi)))
+    return np.sqrt(w2), np.array(out)
+
+
+# --------------------------------------------------------------------------- #
+# Energy transfer and harvested power along a period-one orbit
+# --------------------------------------------------------------------------- #
+def receiver_impact_mass(lin: LinearSystem) -> float:
+    """M2 = 1 / (M_R^{-1})_xx at rest (receiver block = all coordinates but the striker)."""
+    MR = lin.mass[1:, 1:]
+    return 1.0 / float(np.linalg.inv(MR)[0, 0])
+
+
+def energy_decomposition(lin: LinearSystem, orbit: PeriodOneOrbit) -> dict[str, float]:
+    """Receiver energy gain per impact, split into forced and impulse-train parts.
+
+    With w the receiver contact velocity (along +x), w^- = w_f(t_i) - J H_r and
+    ``Delta E_r = -J w^- + J^2/(2 M2) = -J w_f(t_i) + J^2 Lambda_r / M2``,
+    ``Lambda_r = 1/2 + M2 H_r >= 0`` (passivity of the receiver alone).
+    """
+    nd = lin.ndof
+    _, w, _, _ = memory(lin, orbit.omega)
+    Z = harmonic_response(lin, orbit.amplitude, orbit.omega)
+    iw = nd + 1  # velocity of x
+    w_f = float(np.real(Z[iw] * np.exp(1j * orbit.omega * orbit.t_impact)))
+    H_r = float(w[iw])
+    M2 = receiver_impact_mass(lin)
+    J = orbit.impulse
+    Lam_r = 0.5 + M2 * H_r
+    dE = -J * w_f + J * J * Lam_r / M2
+    return {"w_f": w_f, "H_r": H_r, "M2": M2, "Lambda_r": Lam_r, "dE_r": dE,
+            "dE_forced": -J * w_f, "dE_train": J * J * Lam_r / M2,
+            "dE_r_direct": orbit.delivered}
+
+
+def power_decomposition(lin: LinearSystem, orbit: PeriodOneOrbit, n: int = 4000
+                        ) -> dict[str, float]:
+    """Exact split of the mean load power, P = P_f - 2 J B + J^2 C.
+
+    v(t_i + tau) = v_f(t_i + tau) - J u(tau), u(tau) = c_volt . e^{A tau} (I - Phi)^{-1} b,
+    so ``P_f = <v_f^2>/R`` (impact-free power), ``B = <v_f u>/R`` (interference of
+    the forced and impact-induced voltages, which depends on the impact phase)
+    and ``C = <u^2>/R >= 0`` (power of a unit periodic impulse train).
+    """
+    T = 2.0 * math.pi / orbit.omega
+    Phi = expm(lin.A * T)
+    u0 = np.linalg.solve(np.eye(lin.n) - Phi, lin.b)
+    E_dt = expm(lin.A * (T / n))
+    Z = harmonic_response(lin, orbit.amplitude, orbit.omega)
+    taus = np.arange(n + 1) * (T / n)
+    vf = np.real(Z[-1] * np.exp(1j * orbit.omega * (orbit.t_impact + taus)))
+    u = np.empty(n + 1)
+    z = u0.copy()
+    for k in range(n + 1):
+        u[k] = z[-1]
+        z = E_dt @ z
+    R = lin.load
+    Pf = _periodic_mean(vf * vf) / R
+    B = _periodic_mean(vf * u) / R
+    C = _periodic_mean(u * u) / R
+    J = orbit.impulse
+    return {"P_f": Pf, "B": B, "C": C, "P": Pf - 2 * J * B + J * J * C,
+            "P_direct": orbit.power_load}

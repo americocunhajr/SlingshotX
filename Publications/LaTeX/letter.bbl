@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{26}%
+\begin{thebibliography}{28}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -84,9 +84,10 @@
   {Serdukova}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Kuske}},\
   and\ \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Yurchenko}},\
   }\bibfield  {title} {\bibinfo {title} {Post-grazing dynamics of a
-  vibro-impacting energy generator},\ }\href@noop {} {\bibfield  {journal}
-  {\bibinfo  {journal} {J. Sound Vib.}\ }\textbf {\bibinfo {volume} {492}},\
-  \bibinfo {pages} {115811} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+  vibro-impacting energy generator},\ }\href
+  {https://doi.org/10.1016/j.jsv.2020.115811} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Sound Vib.}\ }\textbf {\bibinfo {volume} {492}},\ \bibinfo
+  {pages} {115811} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Cottone}\ \emph {et~al.}(2009)\citenamefont
   {Cottone}, \citenamefont {Vocca},\ and\ \citenamefont
   {Gammaitoni}}]{Cottone2009}%
@@ -98,15 +99,31 @@
   {https://doi.org/10.1103/PhysRevLett.102.080601} {\bibfield  {journal}
   {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {102}},\
   \bibinfo {pages} {080601} (\bibinfo {year} {2009})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Norenberg}\ \emph {et~al.}(2023)\citenamefont
+  {Norenberg}, \citenamefont {Luo}, \citenamefont {Lopes}, \citenamefont
+  {Peterson},\ and\ \citenamefont {Cunha~Jr}}]{Norenberg2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~a.~P.}\
+  \bibnamefont {Norenberg}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Luo}}, \bibinfo {author} {\bibfnamefont {V.~G.}\ \bibnamefont {Lopes}},
+  \bibinfo {author} {\bibfnamefont {J.~a. V. L.~L.}\ \bibnamefont {Peterson}},\
+  and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Cunha~Jr}},\
+  }\bibfield  {title} {\bibinfo {title} {Nonlinear dynamics of asymmetric
+  bistable energy harvesters},\ }\href
+  {https://doi.org/10.1016/j.ijmecsci.2023.108542} {\bibfield  {journal}
+  {\bibinfo  {journal} {Int. J. Mech. Sci.}\ }\textbf {\bibinfo {volume}
+  {257}},\ \bibinfo {pages} {108542} (\bibinfo {year} {2023})}\BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Shaw}\ and\ \citenamefont
   {Holmes}(1983)}]{ShawHolmes1983}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~W.}\ \bibnamefont
   {Shaw}}\ and\ \bibinfo {author} {\bibfnamefont {P.~J.}\ \bibnamefont
   {Holmes}},\ }\bibfield  {title} {\bibinfo {title} {A periodically forced
-  piecewise linear oscillator},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
-   {journal} {J. Sound Vib.}\ }\textbf {\bibinfo {volume} {90}},\ \bibinfo
-  {pages} {129} (\bibinfo {year} {1983})}\BibitemShut {NoStop}%
+  piecewise linear oscillator},\ }\href
+  {https://doi.org/10.1016/0022-460X(83)90407-8} {\bibfield  {journal}
+  {\bibinfo  {journal} {J. Sound Vib.}\ }\textbf {\bibinfo {volume} {90}},\
+  \bibinfo {pages} {129} (\bibinfo {year} {1983})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Natsiavas}(1993)}]{Natsiavas1993}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
@@ -137,16 +154,37 @@
   Nonlinear Systems}}}\ (\bibinfo  {publisher} {Nauka},\ \bibinfo {address}
   {Moscow},\ \bibinfo {year} {1985})\ \bibinfo {note} {in Russian}\BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Babitsky}\ and\ \citenamefont
+  {Krupenin}(2001)}]{BabitskyKrupenin2001}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.~I.}\ \bibnamefont
+  {Babitsky}}\ and\ \bibinfo {author} {\bibfnamefont {V.~L.}\ \bibnamefont
+  {Krupenin}},\ }\href@noop {} {\emph {\bibinfo {title} {Vibration of Strongly
+  Nonlinear Discontinuous Systems}}}\ (\bibinfo  {publisher} {Springer},\
+  \bibinfo {address} {Berlin},\ \bibinfo {year} {2001})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Babitskii}\ \emph {et~al.}(1988)\citenamefont
+  {Babitskii}, \citenamefont {Veprik},\ and\ \citenamefont
+  {Krupenin}}]{BabitskiiVeprikKrupenin1988}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.~I.}\ \bibnamefont
+  {Babitskii}}, \bibinfo {author} {\bibfnamefont {A.~M.}\ \bibnamefont
+  {Veprik}},\ and\ \bibinfo {author} {\bibfnamefont {V.~L.}\ \bibnamefont
+  {Krupenin}},\ }\bibfield  {title} {\bibinfo {title} {Vibroimpact effects due
+  to the restricted oscillations of the one-dimensional string of elastically
+  connected beads},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Dokl. Akad. Nauk SSSR}\ }\textbf {\bibinfo {volume} {300}},\ \bibinfo
+  {pages} {562} (\bibinfo {year} {1988})},\ \bibinfo {note} {in
+  Russian}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Kember}\ and\ \citenamefont
   {Babitsky}(1999)}]{KemberBabitsky1999}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~A.}\ \bibnamefont
   {Kember}}\ and\ \bibinfo {author} {\bibfnamefont {V.~I.}\ \bibnamefont
   {Babitsky}},\ }\bibfield  {title} {\bibinfo {title} {Excitation of
-  vibro-impact systems by periodic impulses},\ }\href@noop {} {\bibfield
-  {journal} {\bibinfo  {journal} {J. Sound Vib.}\ }\textbf {\bibinfo {volume}
-  {227}},\ \bibinfo {pages} {427} (\bibinfo {year} {1999})}\BibitemShut
-  {NoStop}%
+  vibro-impact systems by periodic impulses},\ }\href
+  {https://doi.org/10.1006/jsvi.1999.2353} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Sound Vib.}\ }\textbf {\bibinfo {volume} {227}},\ \bibinfo
+  {pages} {427} (\bibinfo {year} {1999})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Nordmark}(1991)}]{Nordmark1991}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~B.}\ \bibnamefont
@@ -174,7 +212,8 @@
   {Budd}}, \bibinfo {author} {\bibfnamefont {A.~R.}\ \bibnamefont
   {Champneys}},\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
   {Kowalczyk}},\ }\href@noop {} {\emph {\bibinfo {title} {Piecewise-smooth
-  Dynamical Systems: Theory and Applications}}}\ (\bibinfo  {publisher}
+  Dynamical Systems: Theory and Applications}}},\ \bibinfo {series} {Applied
+  Mathematical Sciences}, Vol.\ \bibinfo {volume} {163}\ (\bibinfo  {publisher}
   {Springer},\ \bibinfo {address} {London},\ \bibinfo {year}
   {2008})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Goodman}\ and\ \citenamefont
@@ -185,22 +224,59 @@
   {Simpson}},\ }\href@noop {} {\bibinfo {title} {Grazing bifurcations of linear
   impact oscillators in the zero damping limit}},\ \bibinfo {howpublished}
   {arXiv:2607.25229} (\bibinfo {year} {2026})\BibitemShut {NoStop}%
-\bibitem [{SM()}]{SM}%
+\bibitem [{\citenamefont {Hairer}\ \emph {et~al.}(1993)\citenamefont {Hairer},
+  \citenamefont {N{\o}rsett},\ and\ \citenamefont {Wanner}}]{Hairer1993}%
   \BibitemOpen
-  \href@noop {} {}\bibinfo {note} {See Supplemental Material at [URL will be
-  inserted by publisher] for the model of the device, step-by-step derivations
-  of Eqs.~(3)--(8), the multi-impact extension, the numerical methods and their
-  verification, and the generality and robustness studies, which includes
-  Refs.~22--26}\BibitemShut {NoStop}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Hairer}}, \bibinfo {author} {\bibfnamefont {S.~P.}\ \bibnamefont
+  {N{\o}rsett}},\ and\ \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Wanner}},\ }\href@noop {} {\emph {\bibinfo {title} {Solving Ordinary
+  Differential Equations I: Nonstiff Problems}}},\ \bibinfo {edition} {2nd}\
+  ed.,\ \bibinfo {series} {Springer Series in Computational Mathematics},
+  Vol.~\bibinfo {volume} {8}\ (\bibinfo  {publisher} {Springer},\ \bibinfo
+  {address} {Berlin},\ \bibinfo {year} {1993})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Baumgarte}(1972)}]{Baumgarte1972}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Baumgarte}},\ }\bibfield  {title} {\bibinfo {title} {Stabilization of
+  constraints and integrals of motion in dynamical systems},\ }\href
+  {https://doi.org/10.1016/0045-7825(72)90018-7} {\bibfield  {journal}
+  {\bibinfo  {journal} {Comput. Methods Appl. Mech. Eng.}\ }\textbf {\bibinfo
+  {volume} {1}},\ \bibinfo {pages} {1} (\bibinfo {year} {1972})}\BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Leine}\ and\ \citenamefont
   {Nijmeijer}(2004)}]{LeineNijmeijer2004}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~I.}\ \bibnamefont
   {Leine}}\ and\ \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
   {Nijmeijer}},\ }\href@noop {} {\emph {\bibinfo {title} {Dynamics and
-  Bifurcations of Non-Smooth Mechanical Systems}}}\ (\bibinfo  {publisher}
-  {Springer},\ \bibinfo {address} {Berlin},\ \bibinfo {year}
-  {2004})\BibitemShut {NoStop}%
+  Bifurcations of Non-Smooth Mechanical Systems}}},\ \bibinfo {series} {Lecture
+  Notes in Applied and Computational Mechanics}, Vol.~\bibinfo {volume} {18}\
+  (\bibinfo  {publisher} {Springer},\ \bibinfo {address} {Berlin},\ \bibinfo
+  {year} {2004})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Johnson}(1985)}]{Johnson1985}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~L.}\ \bibnamefont
+  {Johnson}},\ }\href@noop {} {\emph {\bibinfo {title} {Contact Mechanics}}}\
+  (\bibinfo  {publisher} {Cambridge University Press},\ \bibinfo {address}
+  {Cambridge},\ \bibinfo {year} {1985})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Erturk}\ and\ \citenamefont
+  {Inman}(2011)}]{ErturkInman2011}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Erturk}}\ and\ \bibinfo {author} {\bibfnamefont {D.~J.}\ \bibnamefont
+  {Inman}},\ }\href@noop {} {\emph {\bibinfo {title} {Piezoelectric Energy
+  Harvesting}}}\ (\bibinfo  {publisher} {Wiley},\ \bibinfo {address}
+  {Chichester},\ \bibinfo {year} {2011})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Virtanen}\ \emph {et~al.}(2020)\citenamefont
+  {Virtanen} \emph {et~al.}}]{Virtanen2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Virtanen}} \emph {et~al.},\ }\bibfield  {title} {\bibinfo {title} {{SciPy}
+  1.0: fundamental algorithms for scientific computing in {Python}},\ }\href
+  {https://doi.org/10.1038/s41592-019-0686-2} {\bibfield  {journal} {\bibinfo
+  {journal} {Nat. Methods}\ }\textbf {\bibinfo {volume} {17}},\ \bibinfo
+  {pages} {261} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Foster}(1924)}]{Foster1924}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~M.}\ \bibnamefont
@@ -213,10 +289,10 @@
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~P.}\ \bibnamefont
   {Ivanov}},\ }\bibfield  {title} {\bibinfo {title} {Stabilization of an impact
-  oscillator near grazing incidence owing to resonance},\ }\href@noop {}
-  {\bibfield  {journal} {\bibinfo  {journal} {J. Sound Vib.}\ }\textbf
-  {\bibinfo {volume} {162}},\ \bibinfo {pages} {562} (\bibinfo {year}
-  {1993})}\BibitemShut {NoStop}%
+  oscillator near grazing incidence owing to resonance},\ }\href
+  {https://doi.org/10.1006/jsvi.1993.1142} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Sound Vib.}\ }\textbf {\bibinfo {volume} {162}},\ \bibinfo
+  {pages} {562} (\bibinfo {year} {1993})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Hunt}\ and\ \citenamefont
   {Crossley}(1975)}]{HuntCrossley1975}%
   \BibitemOpen
@@ -246,45 +322,4 @@
   eXploration of Impact-Driven Energy Transfer, version 1.0,
   \url{https://github.com/americocunhajr/SlingshotX} (2026), archived on
   Zenodo, doi:[to be inserted by the author]}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Hairer}\ \emph {et~al.}(1993)\citenamefont {Hairer},
-  \citenamefont {N{\o}rsett},\ and\ \citenamefont {Wanner}}]{Hairer1993}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
-  {Hairer}}, \bibinfo {author} {\bibfnamefont {S.~P.}\ \bibnamefont
-  {N{\o}rsett}},\ and\ \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
-  {Wanner}},\ }\href@noop {} {\emph {\bibinfo {title} {Solving Ordinary
-  Differential Equations I: Nonstiff Problems}}},\ \bibinfo {edition} {2nd}\
-  ed.\ (\bibinfo  {publisher} {Springer},\ \bibinfo {address} {Berlin},\
-  \bibinfo {year} {1993})\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Baumgarte}(1972)}]{Baumgarte1972}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
-  {Baumgarte}},\ }\bibfield  {title} {\bibinfo {title} {Stabilization of
-  constraints and integrals of motion in dynamical systems},\ }\href@noop {}
-  {\bibfield  {journal} {\bibinfo  {journal} {Comput. Methods Appl. Mech.
-  Eng.}\ }\textbf {\bibinfo {volume} {1}},\ \bibinfo {pages} {1} (\bibinfo
-  {year} {1972})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Johnson}(1985)}]{Johnson1985}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~L.}\ \bibnamefont
-  {Johnson}},\ }\href@noop {} {\emph {\bibinfo {title} {Contact Mechanics}}}\
-  (\bibinfo  {publisher} {Cambridge University Press},\ \bibinfo {address}
-  {Cambridge},\ \bibinfo {year} {1985})\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Erturk}\ and\ \citenamefont
-  {Inman}(2011)}]{ErturkInman2011}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
-  {Erturk}}\ and\ \bibinfo {author} {\bibfnamefont {D.~J.}\ \bibnamefont
-  {Inman}},\ }\href@noop {} {\emph {\bibinfo {title} {Piezoelectric Energy
-  Harvesting}}}\ (\bibinfo  {publisher} {Wiley},\ \bibinfo {address}
-  {Chichester},\ \bibinfo {year} {2011})\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Virtanen}\ \emph {et~al.}(2020)\citenamefont
-  {Virtanen} \emph {et~al.}}]{Virtanen2020}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
-  {Virtanen}} \emph {et~al.},\ }\bibfield  {title} {\bibinfo {title} {{SciPy}
-  1.0: fundamental algorithms for scientific computing in {Python}},\
-  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Nat. Methods}\
-  }\textbf {\bibinfo {volume} {17}},\ \bibinfo {pages} {261} (\bibinfo {year}
-  {2020})}\BibitemShut {NoStop}%
 \end{thebibliography}%

@@ -4,8 +4,10 @@ Reference implementation of the model and theory behind **SlingshotX**: a driven
 hammer pendulum strikes the tip of an upright, gravity-loaded piezoelectric
 bimorph, and a second pendulum hangs from that tip. The code supports a theory of
 impact-mediated energy transfer from a driven striker into a multi-mode
-electromechanical receiver (closed-form and multi-impact periodic orbits, impact
-resonances, restitution law), with robustness checks. The Python package is
+electromechanical receiver (closed-form and multi-impact periodic orbits, the
+geometry and branches of the impulse, restitution law and elasticity, energy and
+power identities, impact resonances), with robustness, accessibility and
+convergence checks. The Python package is
 imported as `slingshot`.
 
 ```
@@ -14,21 +16,29 @@ src/slingshot/
   excitation.py   prescribed base accelerations (horizontal and vertical)
   model.py        equations of motion, per-subsystem energy ledger, Newton impact law, friction
   simulate.py     event-driven integrator (impacts, persistent contact, chattering)
-  linear.py       linearisation, closed-form period-one orbits, multi-impact periodic orbits,
-                  impact resonances (short-circuit and load-corrected), capture bound
+  linear.py       linearisation, closed-form period-one orbits, impulse branches and
+                  restitution elasticity, energy and power decompositions, primary-resonance
+                  limit, multi-impact periodic orbits, impact resonances (short-circuit and
+                  load-corrected), capture bound
   compliant.py    Hunt-Crossley (Flores) Hertz contact and its event-driven integrator
   fe.py           finite-element receiver (Hermite beam, geometric stiffness, Rayleigh
                   damping, optional modal truncation) as a LinearSystem
   diagnostics.py  impact statistics, theory curves, validity checks
-tests/            75 verification tests (pytest)
+tests/            93 verification tests (pytest)
 scripts/run_baseline.py   baseline run of the three variants + figures (writes results/)
+scripts/export_web_model.py  linearised model and reference orbits for the web simulator
 studies/          s1 frequency sweep, s2 restitution, s3 gating decomposition, s4 figures,
                   s5 bifurcations of the free variant, s6 resonance shift (load, amplitude),
                   s7/s7b robustness (contact, FE beam, friction) and its mechanisms,
-                  s8/s8b/s8c generality over random designs and the restitution law
+                  s7c higher beam modes at small gap ratio,
+                  s8/s8b/s8c generality over random designs and the restitution law,
+                  s9 impulse, received energy and power along the period-one branch,
+                  s10/s10b one-to-one matching of resonances and impulse maxima and its
+                  realisation, s11 numerical checks (accounting, admissibility, adaptive
+                  steady state, basins, tolerance, Floquet multipliers, strain feasibility)
 studies/out/      saved outputs of every study (JSON data, PDF and PNG figures)
-figures/          make_figures.py (Figs. 2-4 of the article from studies/out) and
-                  fig1_device.tex (schematic of the device, TikZ/circuitikz)
+figures/          make_figures.py (Figs. 2-3 of the Letter, Fig. S4, and the orbit data of
+                  Fig. 1 from studies/out) and fig1_device.tex (Fig. 1, TikZ/pgfplots)
 ```
 
 ## Model
@@ -144,6 +154,6 @@ solver settings and library versions; raw records as .npz; figures).
 
 ## Figures of the article
 
-`python figures/make_figures.py` regenerates Figs. 2–4 of the article from the saved
+`python figures/make_figures.py` regenerates Figs. 2–3 of the Letter and Fig. S4 from the saved
 study outputs (it needs a LaTeX installation with the cm-super fonts for the
-matplotlib text). Fig. 1 is `figures/fig1_device.tex`; compile it with `pdflatex`.
+matplotlib text). It also writes `figures/data/fig1_orbit.dat`, the computed orbit of Fig. 1(c); Fig. 1 is `figures/fig1_device.tex` (TikZ/pgfplots/circuitikz), compiled with `pdflatex` in the `figures/` folder.
