@@ -31,7 +31,7 @@
 The code is designed to bridge theory and computation: every closed-form prediction is checked against simulations of the full nonlinear model, and every simulation carries an energy ledger that certifies its accuracy.
 
 This repository accompanies the developments presented in:
-- *A. Cunha Jr*, Impact resonances and a restitution law for energy transfer by repeated collisions, manuscript, 2026.
+- *A. Cunha Jr*, Impact resonances and a restitution law for energy transfer by repeated collisions, manuscript, 2026. [Letter](Publications/Manuscript-PRE-2026-SlingshotX-Letter.pdf) and [Supplemental Material](Publications/Manuscript-PRE-2026-SlingshotX-SM.pdf).
 
 ### Features
 - Full nonlinear model: Lagrangian with a gravity-softened single-mode PZT bimorph, a hammer pendulum, an internal pendulum and a resistive load
@@ -75,7 +75,7 @@ The code includes the following studies:
 - `s8`, `s8b`, `s8c` generality over 200 random designs and the restitution law
 
 ### Documentation
-The routines in **SlingshotX** are commented to explain their purpose, inputs and outputs. The file `SlingshotX-1.0/README.md` describes the model, the numerical methods, the verification tests and the baseline design. The derivations are detailed in the Supplemental Material of the accompanying article.
+The routines in **SlingshotX** are commented to explain their purpose, inputs and outputs. The file `SlingshotX-1.0/README.md` describes the model, the numerical methods, the verification tests and the baseline design. The derivations are detailed, step by step, in the [Supplemental Material](Publications/Manuscript-PRE-2026-SlingshotX-SM.pdf) of the accompanying article; its LaTeX sources and those of the Letter are in `Publications/LaTeX`.
 
 ### Reproducibility
 Random draws use fixed seeds, the outputs of every study are stored in `SlingshotX-1.0/studies/out/` (JSON data and figures), and the figures of the article are regenerated from these outputs with `python figures/make_figures.py`. The test suite runs in about 30 s; the longest study takes about 25 min on two CPU cores.
@@ -85,7 +85,7 @@ Random draws use fixed seeds, the outputs of every study are stored in `Slingsho
 
 ### Citing SlingshotX
 If you use **SlingshotX** in your research, please cite the following publication:
-> *A. Cunha Jr*, Impact resonances and a restitution law for energy transfer by repeated collisions, manuscript, 2026.
+> *A. Cunha Jr*, Impact resonances and a restitution law for energy transfer by repeated collisions, manuscript, 2026. [PDF](Publications/Manuscript-PRE-2026-SlingshotX-Letter.pdf)
 
 ```bibtex
 @unpublished{SlingshotX2026,

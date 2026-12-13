@@ -1,0 +1,65 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath}
+\usepackage[siunitx]{circuitikz}
+\usetikzlibrary{patterns,arrows.meta,decorations.pathreplacing,calc}
+\definecolor{cfree}{HTML}{257DE0}
+\definecolor{cpzt}{HTML}{F4A261}
+\definecolor{cink}{HTML}{1F1F1F}
+\definecolor{cgrey}{HTML}{8A8A8A}
+\begin{document}
+\ctikzset{bipoles/length=0.75cm}
+\begin{tikzpicture}[font=\footnotesize, line cap=round, line join=round,
+    every node/.style={inner sep=1pt}, >={Stealth[length=4pt]}]
+  % ---------------- base ----------------
+  \fill[pattern=north east lines, pattern color=cgrey] (-0.35,-0.18) rectangle (4.15,0);
+  \draw[thick] (-0.35,0) -- (4.15,0);
+  \draw[<->, thick] (1.2,-0.42) -- (2.6,-0.42);
+  \node[below] at (1.9,-0.46) {$a(t)=A\cos\Omega t$};
+  % ---------------- frame and striker ----------------
+  \draw[line width=1.6pt, cgrey] (0.25,0) -- (0.25,4.62) -- (1.45,4.62);
+  \fill[cink] (1.45,4.48) circle (0.045);
+  \draw[cgrey, line width=0.8pt] (1.45,4.62) -- (1.45,4.52);
+  \draw[line width=1.1pt] (1.45,4.48) -- (1.45,3.31);
+  \shade[ball color=cgrey!50] (1.45,3.15) circle (0.16);
+  \node[left] at (1.27,3.15) {$m_1$};
+  \draw[dashed, cgrey] (1.45,4.48) -- ++(-115:1.15);
+  \draw[->] (1.45,3.62) arc[start angle=-90, end angle=-112, radius=0.86];
+  \node at (1.06,3.86) {$\theta$};
+  \draw[decorate, decoration={brace, amplitude=2pt}]
+       (1.58,4.48) -- (1.58,3.36) node[midway, right=3pt] {$d_1$};
+  % ---------------- receiver: upright bimorph ----------------
+  \fill[cink!70] (2.15,0) rectangle (2.2,2.98);           % shim
+  \fill[cpzt] (2.10,0) rectangle (2.15,2.98);             % PZT layers
+  \fill[cpzt] (2.20,0) rectangle (2.25,2.98);
+  \draw[very thin] (2.10,0) rectangle (2.25,2.98);
+  \node[left, align=right] at (2.04,1.75) {PZT\\bimorph};
+  % tip mass and pad
+  \fill[cgrey!35] (1.86,2.98) rectangle (2.49,3.34);
+  \draw (1.86,2.98) rectangle (2.49,3.34);
+  \fill[cink] (1.80,3.03) rectangle (1.86,3.29);
+  \node at (2.17,3.16) {$m$};
+  % gap
+  \draw[<->, very thin] (1.61,2.86) -- (1.80,2.86);
+  \node[below] at (1.70,2.84) {$\Delta_0$};
+  \draw[very thin, cgrey] (1.61,2.82) -- (1.61,3.15);
+  \draw[very thin, cgrey] (1.80,2.82) -- (1.80,3.03);
+  % tip deflection
+  \draw[->] (2.42,3.50) -- (1.95,3.50) node[midway, above=1pt] {$x$};
+  % internal pendulum
+  \fill[cink] (2.49,3.10) circle (0.04);
+  \draw[line width=1.0pt] (2.49,3.10) -- ++(-75:0.72) coordinate (P2);
+  \shade[ball color=cfree!45] (P2) circle (0.15);
+  \node[right] at ($(P2)+(0.16,0)$) {$m_2$};
+  \draw[dashed, cgrey] (2.49,3.10) -- (2.49,2.25);
+  \draw[->] (2.49,2.58) arc[start angle=-90, end angle=-75, radius=0.52];
+  \node at (2.36,2.62) {$\varphi$};
+  % ---------------- electrical load ----------------
+  \draw (2.25,0.30) -- (3.25,0.30);
+  \draw (2.25,1.30) -- (3.25,1.30);
+  \draw (3.25,0.30) to[R, l_=$R$] (3.25,1.30);
+  \draw[<->, very thin] (2.75,0.38) -- (2.75,1.22);
+  \node[left] at (2.73,0.80) {$v$};
+  % ---------------- gravity ----------------
+  \draw[->, thick] (3.85,4.4) -- (3.85,3.85) node[right=1pt, midway] {$g$};
+\end{tikzpicture}
+\end{document}

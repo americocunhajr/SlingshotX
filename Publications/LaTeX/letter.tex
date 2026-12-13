@@ -1,0 +1,145 @@
+\documentclass[reprint,pre,amsmath,amssymb,superscriptaddress,floatfix]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\M}{\mathsf{M}}
+\newcommand{\C}{\mathsf{C}}
+\newcommand{\K}{\mathsf{K}}
+\newcommand{\SM}[1]{SM, Sec.~#1}
+
+\begin{document}
+
+\title{Impact resonances and a restitution law for energy transfer\\ by repeated collisions}
+
+\author{Americo Cunha Jr.}
+\affiliation{Laborat\'orio Nacional de Computa\c{c}\~ao Cient\'ifica -- LNCC, Petr\'opolis, RJ, Brazil}
+\affiliation{Universidade do Estado do Rio de Janeiro -- UERJ, Rio de Janeiro, RJ, Brazil}
+
+\date{\today}
+
+\begin{abstract}
+A driven body that repeatedly strikes a compliant structure transfers energy in brief, phase-sensitive bursts. For linear bodies with Newtonian impacts, we solve the periodic impacting motion in closed form. The impulse equals a kinematic maximum, set by the forced approach velocity, times a resonance factor bounded by one. Both are governed by two properties of the periodic Green's function at the contact: an impact compliance $G$ and an impact-damping number $\Lambda\ge0$. The factor approaches one near impact resonances, the zeros of $G$, which interlace with the natural frequencies and their subharmonics instead of coinciding with them. Only there does the transfer depend on restitution; away from them the sensitivity decays as $K^{-2}$, with $K\propto G$. Consequently, contact compliance acts only through an effective restitution, and an internal degree of freedom of the receiver raises transfer by adding impact resonances, not by modulating its impulsive inertia. Simulations of a pendulum-driven piezoelectric harvester, an analysis of 200 random designs, and finite-element and Hertzian-contact models confirm these predictions.
+\end{abstract}
+
+\maketitle
+
+Repeated collisions are a common way to move mechanical energy between bodies. Impact dampers drain vibration from a structure into a loose mass~\cite{Masri1965}, percussion machines turn slow motion into impulses~\cite{Babitsky1998}, and frequency up-converting harvesters let a slow, driven striker hit a stiffer transducer that then rings at its own frequency~\cite{GuLivermore2011,Serdukova2021}, one of several ways in which nonlinearity is used to harvest low-frequency vibration~\cite{Cottone2009}. The nonsmooth dynamics behind these devices is well charted. Periodic impacting orbits of linear systems can be computed exactly~\cite{ShawHolmes1983,Natsiavas1993,Pun1998}, the periodic Green's function gives the steady response to trains of impulses~\cite{Babitsky1998,BabitskyKrupenin1985,KemberBabitsky1999}, and grazing organizes the bifurcations~\cite{Nordmark1991,FredrikssonNordmark1997,diBernardo2008,GoodmanSimpson2026}. A designer, however, needs answers to two plainer questions. At which driving frequencies does a striker transfer most energy into a compliant, multi-mode receiver? And which properties of the contact matter there?
+
+We answer both for linear bodies with Newtonian impacts. The steady motion with one impact per period follows in closed form, and the impulse factorizes into a kinematic maximum, set by the forced approach velocity, and a resonance factor bounded by one. Both are governed by two properties of the periodic Green's function of the contact: an impact compliance $G$, which is the contact displacement left at an impact by all earlier impacts of a unit periodic train, and a velocity memory that defines an impact-damping number $\Lambda\ge0$. The construction of periodic impacting orbits is classical~\cite{Babitsky1998,Natsiavas1993}; what is new is this factorization, the impact-damping number, the interlacing of the zeros of $G$ for multi-mode bodies, and an exact restitution law. Three results follow. (i)~Transfer peaks near impact resonances, $G=0$, which lie strictly between consecutive natural frequencies and their subharmonics, one in each interval. (ii)~The impulse depends on restitution only near impact resonances. (iii)~Contact compliance acts only through an effective restitution, and an internal degree of freedom acts by adding impact resonances.
+
+We test these statements on the piezoelectric harvester of Fig.~\ref{fig:device}, derived from a pendulum-slingshot mechanism in which a pendulum strikes a spring-mounted cart that carries a second pendulum. A hammer pendulum (mass $m_1=19$~g, contact arm $d_1=40$~mm) is driven by a horizontal base acceleration $a(t)=A\cos\Omega t$. Across a gap $\Delta_0=1$~mm it strikes a pad on the tip mass $m=11.8$~g of an upright PZT-5A bimorph that powers a resistive load $R$. Gravity halves the bending stiffness of the bimorph, which doubles its electromechanical coupling coefficient to $\kappa^2=0.17$. A second pendulum ($m_2=24.8$~g, arm $l_2=24.7$~mm) hangs from the tip. We compare three variants: $m_2$ free, $m_2$ frozen (locked to the tip), and $m_2$ removed. The full model keeps the geometric nonlinearities, the configuration-dependent impulsive inertia of the receiver and Newton's impact law. It is integrated event by event, with a per-subsystem energy balance closed to $10^{-9}$. The Supplemental Material (SM)~\cite{SM} gives the model, the parameters and every derivation (SM, Secs.~S2--S4 and S10). At $A=0.1$~m/s$^2$ the device delivers up to 119~$\mu$W within the strain limit of the ceramic.
+
+\begin{figure}[t]
+\includegraphics[width=0.78\columnwidth]{figures/fig1_device.pdf}
+\caption{Pendulum-driven piezoelectric harvester. A driven hammer pendulum ($m_1$, angle $\theta$) strikes the tip mass $m$ of an upright, gravity-loaded PZT bimorph (tip deflection $x$) across a gap $\Delta_0$. A pendulum $m_2$ (angle $\varphi$) hangs from the tip. The bimorph drives a load $R$ at voltage $v$.}
+\label{fig:device}
+\end{figure}
+
+Between impacts, and for small motions, the device obeys four ordinary differential equations, with $a=a(t)$,
+\begin{subequations}
+\label{eq:odes}
+\begin{align}
+J_1\ddot\theta+c_1\dot\theta+m_1gl_1\theta&=-m_1l_1a,\\
+(M+m_2)\ddot x+m_2l_2\ddot\varphi+c_b\dot x+kx&=\vartheta v-\Gamma a,\\
+J_2\ddot\varphi+m_2l_2\ddot x+c_2\dot\varphi+m_2gl_2\varphi&=-m_2l_2a,\\
+C_p\dot v+R^{-1}v&=-\vartheta\dot x,
+\end{align}
+\end{subequations}
+Here $J_i$ and $l_i$ are the pivot inertia and center-of-mass arm of pendulum $i$; $M=m+\tfrac{33}{140}m_b$ is the modal mass of the beam with its tip mass ($m_b$ is the beam mass) and $\Gamma=m+m_2+\tfrac38m_b$; $k$ is the gravity-softened bending stiffness; $c_1$, $c_b$ and $c_2$ are viscous coefficients; $\vartheta$ is the piezoelectric coupling, $C_p$ the capacitance, and $\kappa^2=\vartheta^2/(kC_p)$. In the frozen variant $\varphi\equiv0$, and in the removed variant also $m_2=0$. The contact coordinate $\delta=x-d_1\theta-\Delta_0$ is negative while the gap is open.
+
+Equations~(\ref{eq:odes}a)--(\ref{eq:odes}c) have the form $\M\ddot{\bm q}+\C\dot{\bm q}+\K\bm q-\bm\vartheta v=-\bm s\,a(t)$, with $\bm q=(\theta,x,\varphi)$, $\bm\vartheta=(0,\vartheta,0)$ and $\delta=\bm g^\top\bm q-\Delta_0$, $\bm g=(-d_1,1,0)$. Everything below holds for any linear striker--receiver pair of this form. When $\delta$ reaches zero with $\dot\delta^->0$, Newton's law with restitution coefficient $e$ applies an impulse $J$ along $\M^{-1}\bm g$,
+\begin{equation}
+\begin{gathered}
+\dot{\bm q}^+=\dot{\bm q}^- - J\,\M^{-1}\bm g,\\
+J=(1+e)\,m_*\dot\delta^-,\qquad m_*^{-1}=\bm g^{\top}\M^{-1}\bm g,
+\end{gathered}
+\label{eq:newton}
+\end{equation}
+so that $\dot\delta^+=-e\dot\delta^-$. The effective contact mass is $m_*^{-1}=d_1^2/J_1+M_2^{-1}$, where $M_2=M+m_2(1-\rho_2)$, with $\rho_2=m_2l_2^2/J_2$, is the impulsive mass of the receiver.
+
+We seek steady motion with one impact per forcing period $T=2\pi/\Omega$. Let $h(t)$ be the contact displacement produced by a unit impulse, that is, the response $\bm g^{\top}\bm q(t)$ of Eqs.~\eqref{eq:odes} to $\dot{\bm q}(0^+)=\M^{-1}\bm g$. Superposing the responses to all earlier impacts yields the two quantities that control the motion,
+\begin{equation}
+G(\Omega)=\sum_{k\ge1}h(kT),\qquad H(\Omega)=\sum_{k\ge1}\dot h(kT).
+\label{eq:GH}
+\end{equation}
+They are the displacement and velocity that a $T$-periodic train of unit impulses leaves at the contact at the instant of the next impulse. $G$ is the zero-delay value of the periodic Green's function of the contact, the central object of the theory of vibro-impact systems developed by Babitsky and co-workers~\cite{Babitsky1998,KemberBabitsky1999}; we call it the impact compliance. Write the forced contact motion without impacts as $|D|\cos(\Omega t+\chi)$ and let $\psi=\Omega t_i+\chi$ be the impact phase. Gap closure, $|D|\cos\psi-JG=\Delta_0$, and Newton's law, $J=(1+e)m_*(V-JH)$ with the forced approach velocity $V=-\Omega|D|\sin\psi$, then give
+\begin{align}
+J&=\frac{(1+e)\,m_*V}{\tfrac12(1-e)+(1+e)\Lambda},\qquad \Lambda\equiv\tfrac12+m_*H,
+\label{eq:J}\\
+\Delta_0&=|D|\,(\cos\psi+K\sin\psi),\quad K\equiv\frac{(1+e)\,m_*\Omega G}{\tfrac12(1-e)+(1+e)\Lambda}.
+\label{eq:gap}
+\end{align}
+Equation~\eqref{eq:gap} fixes the impact phase. Its two roots exist when $|D|^2(1+K^2)\ge\Delta_0^2$, with equality at grazing. Stability follows from the saltation matrix of the impact~\cite{LeineNijmeijer2004,diBernardo2008}, admissibility from checking that the gap stays open between impacts, and the harvested power from the closed-form trajectory (\SM{S5}). For the 99 simulations of the full nonlinear model that settled on a period-one orbit with a valid theoretical counterpart, the closed form predicts the harvested power with a median error of 0.23\%, and at most 5.2\% within the strain limit (\SM{S11}).
+
+Eliminating $\psi$ makes the structure of the impulse explicit (\SM{S7}):
+\begin{equation}
+\begin{gathered}
+J=J_{\rm env}\,\Phi(K;r),\qquad
+J_{\rm env}=\frac{(1+e)\,m_*\Omega|D|}{\tfrac12(1-e)+(1+e)\Lambda},\\
+\Phi(K;r)=\frac{\sqrt{1+K^2-r^2}-Kr}{1+K^2},
+\end{gathered}
+\label{eq:Phi}
+\end{equation}
+with $r=\Delta_0/|D|$. The envelope $J_{\rm env}$ is the impulse of an impact at the instant of maximal forced approach velocity, $V=\Omega|D|$. The resonance factor obeys $\Phi\le1$ by the Cauchy--Schwarz inequality, with equality at $K=-r$, the only value for which Eq.~\eqref{eq:gap} allows $\sin\psi=-1$. It is close to one where $|K|$ is small [$\Phi=(1+K^2)^{-1/2}$ for $r=0$] and decays as $1/|K|$ where $|K|$ is large.
+
+The impact-damping number is never negative. Drive the passive linear system with the periodic train of impulses alone. Just before an impulse $\dot\delta^-=-JH$, and just after it $\dot\delta^+=\dot\delta^--J/m_*$, so each impulse does the work $-J(\dot\delta^-+\dot\delta^+)/2=J^2\Lambda/m_*$ on the bodies. In steady state this work equals the energy dissipated per period by damping and by the load. Hence $\Lambda\ge0$, with equality only without dissipation. $\Lambda$ measures, in units of $J^2/m_*$, the energy that the structure dissipates between impacts. It caps the envelope: once $\Lambda\gg(1-e)/[2(1+e)]$, $J_{\rm env}\approx m_*\Omega|D|/\Lambda$, independent of restitution.
+
+Light damping exposes the structure of $G$. Let $\bm\phi_j$ be the mass-normalized modes of the short-circuited structure, $\omega_j$ their frequencies and $p_j=(\bm g^{\top}\bm\phi_j)^2$ their contact participations, which sum to $1/m_*$. The impulse response is then $h(t)=\sum_jp_j\sin(\omega_jt)/\omega_j$, and as damping vanishes the sums in Eq.~\eqref{eq:GH} converge to their Abel limits: $H\to-1/(2m_*)$, so that $\Lambda\to0$, and
+\begin{equation}
+G\to G_0(\Omega)=\sum_j\frac{p_j}{2\omega_j}\cot\frac{\pi\omega_j}{\Omega}.
+\label{eq:G0}
+\end{equation}
+Each term increases with $\Omega$ and jumps from $+\infty$ to $-\infty$ where $\Omega=\omega_j/n$, $n=1,2,\dots$ Between two consecutive points of this pole set, $G_0$ therefore rises monotonically from $-\infty$ to $+\infty$ and has exactly one zero [Fig.~\ref{fig:spectra}, top]. We call these zeros impact resonances. The monotonicity is the impulsive analog of Foster's reactance theorem for lossless circuits~\cite{Foster1924}. For a single oscillator hitting a rigid stop, the zeros $\Omega=2\omega_1/(2n+1)$ and the poles $\omega_1/n$ together form the classical resonance set $\omega_1/\Omega=n/2$ of the impact oscillator~\cite{Ivanov1993,GoodmanSimpson2026}.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig2_spectra.pdf}
+\caption{Impact compliance and harvested power for the three variants. Top: normalized undamped impact compliance $2m_*\Omega G_0$ [Eq.~\eqref{eq:G0}], with poles $\omega_j/n$ (dotted) and zeros (dots). Bottom: mean power in the load at $A=0.1$~m/s$^2$. Lines: closed-form period-one theory, solid where the orbit is stable and admissible; for the free variant also the multi-impact theory (dash-dotted line and star). Symbols: full nonlinear simulations, filled for motion with one impact per period. Triangles mark natural frequencies and dashed lines impact resonances. The peaks follow the zeros of $G_0$, not the natural frequencies.}
+\label{fig:spectra}
+\end{figure*}
+
+\begin{figure}[!tb]
+\includegraphics[width=\columnwidth]{figures/fig3_restitution.pdf}
+\caption{Restitution signature. (a)~Power against restitution, normalized at $e=0.8$, at and away from impact resonances: frozen variant at 2.105~Hz ($A=0.03$~m/s$^2$) and 2.6~Hz, removed variant at 3.25 and 2.6~Hz ($A=0.1$~m/s$^2$). Lines: closed form; symbols: simulations, open where the motion is not period-one. (b)~Impulse ratio $J(0.95)/J(0.5)$ from the exact damped theory for 200 random designs, two variants and 40 frequencies each, against $|K|$. Curves: the exact ratio for $r=0$ and three values of $\Lambda$.}
+\label{fig:restitution}
+\end{figure}
+
+
+At an impact resonance, the train of past impulses leaves the two bodies, one period later, exactly where they were relative to each other. The gap condition~\eqref{eq:gap} then no longer involves $J$ ($K=0$), and the impulse reaches $J_{\rm env}\sqrt{1-r^2}$, limited only by restitution and dissipation. Near a pole of $G$, by contrast, the memory of earlier impulses is large and $|K|\gg1$: the impulse falls to $J\to(|D|-\Delta_0\,\mathrm{sgn}\,K)/|G|$, a value fixed by kinematics and independent of both $e$ and $\Lambda$. Transfer is thus suppressed where linear intuition expects it to be largest, and harvesting peaks sit near impact resonances, not at natural frequencies (Fig.~\ref{fig:spectra}). For the frozen variant $G_0$ vanishes at 2.10~Hz, between the receiver mode (1.83~Hz) and the striker mode (2.48~Hz); the exact theory and the simulations peak at 2.11 and 2.10~Hz, where the impulse reaches 98\% of its envelope. For the free variant the zeros at 1.808, 2.035 and 2.762~Hz match the peaks of the exact theory at 1.805, 2.04 and 2.74~Hz. Two corrections refine the comparison (\SM{S8}). A resistive load stiffens each mode by $(\vartheta^2/C_p)\,\omega^2R^2C_p^2/(1+\omega^2R^2C_p^2)$; with load-corrected modes the zeros move up by 0.7--2.3\% and coincide with the zeros of the exact damped $G$ (3.3800 against 3.3802~Hz for the removed variant). At small forcing, a peak can also be cut off where the orbit ceases to exist: for the removed variant at $A=0.1$~m/s$^2$ grazing occurs at 3.31~Hz, so the peak sits at 3.21~Hz, and it moves to 3.35~Hz at $A=10$~m/s$^2$. Across 200 random designs (\SM{S12}), an impulse maximum of the exact damped theory lies within 15\% of 95\% of the 2734 impact resonances found, with a median offset of 2.4\% (1.3\% in intervals bounded by natural frequencies rather than by subharmonics). Damping erases some zeros between closely spaced subharmonics, where the memory of earlier impacts has decayed.
+
+Restitution enters Eqs.~\eqref{eq:J}--\eqref{eq:Phi} only through $K$ and $J_{\rm env}$, because $G$, $D$, $\Delta_0$ and $\Lambda$ do not depend on $e$. For two coefficients $e_1>e_2$, both scale by the same factor $\gamma(\Lambda)=K(e_1)/K(e_2)$, which depends on $\Lambda$ alone ($\gamma=13$ for $e_1=0.95$, $e_2=0.5$ and $\Lambda=0$). The impulse ratio is therefore exactly $J(e_1)/J(e_2)=\gamma\,\Phi(\gamma K;r)/\Phi(K;r)$, with $K$ evaluated at $e_2$, and for $|K|\gg1$
+\begin{equation}
+\frac{J(e_1)}{J(e_2)}-1=\frac{(1\mp r)(1-\gamma^{-2})}{2K^2}+O(K^{-4}),\qquad K\gtrless0.
+\label{eq:law}
+\end{equation}
+The influence of restitution decays as $K^{-2}$ away from an impact resonance and is strongest at it, where the ratio approaches $\gamma$. Sensitivity to restitution is thus a signature of operating at an impact resonance. Figure~\ref{fig:restitution}(a) shows this in simulations. Raising $e$ from 0.3 to 0.95 multiplies the power by 2.8 for the frozen variant at its resonance ($|K|<0.06$). For the removed variant near its resonance ($|K|<1.4$) the power grows 220-fold between $e=0.4$ and 0.95, and at $e=0.3$ impacts die out. Off resonance ($|K|>3$) the same change raises the power by less than 9\%. Across random designs the ratio decays as predicted [Fig.~\ref{fig:restitution}(b)]: its median is 1.54 for $|K|<0.3$, 1.09 for $1\le|K|<3$ and 1.002 for $|K|\ge10$.
+
+The law explains why the details of the contact barely matter. We replaced Newton's law by a Hertzian contact with hysteretic damping~\cite{HuntCrossley1975,Flores2011} for a steel striker on a PEEK or a steel pad, with contact times of 0.07--0.45~ms. The harvested power changes by a median 0.3--0.4\% (\SM{S13}). The compliant contact realizes an effective restitution $e_{\rm eff}=0.788$ instead of the nominal 0.8, and inserting $e_{\rm eff}$ into the closed form predicts the larger changes near resonance [Fig.~\ref{fig:mechanisms}(a)]: $-2.6\%$ predicted against $-2.5\%$ and $-2.6\%$ simulated for the frozen variant at 2.1~Hz, and $-5.3\%$ against $-5.2\%$ for the removed variant at 3.2~Hz. As long as contacts are much shorter than the periods of the modes they excite (here 0.45~ms against 11~ms for the second beam mode), contact compliance acts only through $e_{\rm eff}$ and, by Eq.~\eqref{eq:law}, matters only near impact resonances. Higher beam modes act in a similar way. In a converged finite-element model they take 1.5\% of the receiver's impulsive compliance, which lowers $m_*$ by 0.5\% and the frozen resonance peak by 2.4\%, independently of their damping. Coulomb friction in the pivots changes the power by a median 0.2\%.
+
+\begin{figure}[!b]
+\includegraphics[width=\columnwidth]{figures/fig4_mechanisms.pdf}
+\caption{(a)~Change in harvested power when Newton's law is replaced by a Hertzian contact (circles: PEEK pad; crosses: steel pad; colors as in Fig.~\ref{fig:spectra}), against the closed form evaluated with the effective restitution of the contact. Line: equality. (b)~Change in the energy delivered to the receiver, recomputed impact by impact, when the configuration dependence of $M_2(\varphi)$ is removed or when the receiver's pre-impact velocity $w^-$ is set to zero; 30 strain-admissible simulations of the free variant. Bars: medians.}
+\label{fig:mechanisms}
+\end{figure}
+
+The internal pendulum was conceived as an inertia switch. Its angle sets the impulsive mass of the receiver, $M_2(\varphi)=M+m_2(1-\rho_2\cos^2\varphi)$, which equals the impulsive mass of the striker, the condition for maximal transfer into a receiver at rest, at $\varphi^*=27^\circ$ (\SM{S4}). The theory explains why this fails. The change in $M_2$ is second order in $\varphi$, and the swing is bounded by the strain the ceramic can take: the pendulum pulls the tip with a force of about $m_2g\sin\varphi$, so admissible swings satisfy $|\sin\varphi|\lesssim kx_{\rm lim}/(m_2g)=0.15$ ($8.8^\circ$), where $x_{\rm lim}$ is the deflection at the strain limit. In 30 strain-admissible simulations, recomputing every impact with $M_2$ frozen at $\varphi=0$ changes the delivered energy by a median 0.46\%, whereas recomputing it with the receiver at rest before impact changes it by 127\% [Fig.~\ref{fig:mechanisms}(b)]. What freeing $m_2$ does instead is split the receiver's share of the contact compliance, $p_jm_*$, from 0.33 in one mode into 0.13 and 0.44 in two, which by Eq.~\eqref{eq:G0} inserts new impact resonances. The largest output of the free variant, 170~$\mu$W at 1.82~Hz (beyond the strain limit at this forcing), occurs at the new resonance near 1.81~Hz.
+
+Near this resonance the period-one orbit is inadmissible: on 1.30--2.12~Hz the striker would pass through the pad between impacts. A second impact per period is then forced, as in the single-oscillator scenario near resonance~\cite{GoodmanSimpson2026}. Equations~\eqref{eq:GH} and \eqref{eq:J} extend to $n$ impacts per period: for given impact times the impulses solve a linear system, and the times follow from the $n$ gap conditions (\SM{S9}). This semi-analytical solution reproduces the two-impact orbits observed on 1.38--1.70~Hz (0.7\% in power at 1.6~Hz) and, at 1.82~Hz, a period-two orbit with six impacts per two forcing periods (168.6~$\mu$W against 169.9~$\mu$W simulated; Fig.~\ref{fig:spectra}). The multi-impact motion delivers three times the impulse per period of the unphysical period-one solution. Impact resonances remain the organizing frequencies where the period-one theory fails.
+
+Energy transfer by repeated collisions is thus organized by the zeros of the periodic Green's function of the contact, which depend only on the modal frequencies and contact participations of the colliding bodies. This yields three rules for any linear striker--receiver pair, from impact dampers to frequency up-converting harvesters. Tune the drive to impact resonances rather than to natural frequencies. Use the sensitivity to restitution, for instance by exchanging pads, to tell whether a device operates at one. Add degrees of freedom to the receiver to place impact resonances where they are needed. Contact stiffness, higher modes and inertia modulation matter far less. The theory assumes Newtonian impacts with constant $e$. A velocity-dependent restitution would make $K$ depend on the amplitude; extending the law to that case and to non-periodic regimes is the natural next step.
+
+\begin{acknowledgments}
+A.C.J.\ acknowledges the support of the Brazilian National Council for Scientific and Technological Development (CNPq), grant 303324/2026-0, of the Carlos Chagas Filho Research Foundation of Rio de Janeiro State (FAPERJ), grant 204.477/2024, and of the Coordination for the Improvement of Higher Education Personnel (CAPES), Finance Code 001. He also acknowledges the support of the National Institute of Science and Technology -- Smart Structures in Engineering (INCT-EIE), funded by CNPq under grant 406148/2022-8, and of the Minas Gerais State Research Support Foundation (FAPEMIG).
+
+\textit{Use of AI tools.} The author used an AI assistant (Claude, Anthropic) as a research tool. The author conceived the study, posed its questions, chose the physical model, the theoretical and numerical strategy and the validation criteria, and directed each stage of the work. Under this direction, the assistant helped to implement and test the simulation code, to carry out derivations and numerical studies, to search the literature, and to draft and edit the text. The author reviewed and verified the derivations, code, results and text, and takes full responsibility for the content of this article.
+\end{acknowledgments}
+
+\section*{Data availability}
+% TODO(author): replace the placeholder in Ref. [code] with the repository URL and the Zenodo DOI of the release.
+The code and data that support the findings of this article are openly available~\cite{code}.
+
+\nocite{Hairer1993,Baumgarte1972,Johnson1985,ErturkInman2011,Virtanen2020}
+\bibliography{references,letter_extra}
+
+\end{document}
