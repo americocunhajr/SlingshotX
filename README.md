@@ -116,7 +116,7 @@ If you use **SlingshotX** in your research, please cite the following publicatio
 
 ### Funding
 
-<img src="logo/faperj.png" width="20%"> &nbsp; &nbsp; <img src="logo/cnpq.png" width="20%"> &nbsp; &nbsp; <img src="logo/capes.png" width="10%">
+<img src="logo/faperj.png" width="20%"> &nbsp; &nbsp; <img src="logo/cnpq.png" width="20%"> &nbsp; &nbsp; <img src="logo/capes.png" width="10%"> &nbsp; &nbsp; <img src="logo/logo_inct-eie.png" width="10%">
 
 ### Contact
 For any questions or further information, please contact the author at:
