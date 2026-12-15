@@ -1,3 +1,11 @@
+# ------------------------------------------------------------------------------
+# SlingshotX: Slingshot eXploration of Impact-Driven Energy Transfer
+# Author: Americo Cunha Jr <americo@lncc.br>
+#         LNCC (Petropolis) and UERJ (Rio de Janeiro), Brazil
+# Copyright (c) 2026 Americo Cunha Jr. Released under the MIT License (see LICENSE).
+# https://github.com/americocunhajr/SlingshotX
+# ------------------------------------------------------------------------------
+
 """Figures for the Letter (Figs. 1-3) and the Supplemental Material (Fig. S4).
 
 Fig. 1 is the TikZ/pgfplots source ``fig1_device.tex``; this script writes the
@@ -6,7 +14,7 @@ period-one orbit it plots (``data/fig1_orbit.dat``), after which
 
 Reads the saved study outputs in ``studies/out`` (no re-simulation) plus a few
 closed-form evaluations, and writes vector PDFs next to this script.
-Run from the package root (SlingshotX-1.0):  python figures/make_figures.py
+Run from the repository root:  python paper/figures/make_figures.py
 """
 
 from __future__ import annotations
@@ -33,6 +41,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = ROOT / "studies" / "out"
 OUT = pathlib.Path(__file__).resolve().parent
 
+DATA_HEADER = (
+    "# SlingshotX: data of Fig. 1(c), written by figures/make_figures.py\n"
+    "# Author: Americo Cunha Jr <americo@lncc.br>, LNCC and UERJ, Brazil (MIT License)\n"
+)
 COL = {"free": "#257de0", "frozen": "#f47230", "none": "#00b894"}
 NAME = {"free": r"$m_2$ free", "frozen": r"$m_2$ frozen", "none": r"$m_2$ removed"}
 INK, GREY, LIGHT = "#1f1f1f", "#6b6b6b", "#c8c8c8"
@@ -95,10 +107,10 @@ def fig1_data(A=0.1, f=2.10, n=400):
     pre = [(k / n, (np.real((lin.c_pos @ Z) * np.exp(1j * om * (o.t_impact + k * T / n))) - lin.gap)
             / lin.gap) for k in range(-60, 1)]
     (OUT / "data").mkdir(exist_ok=True)
-    np.savetxt(OUT / "data" / "fig1_orbit.dat", np.array(rows), header="tau delta forced",
-               comments="")
-    np.savetxt(OUT / "data" / "fig1_forced_pre.dat", np.array(pre), header="tau forced",
-               comments="")
+    np.savetxt(OUT / "data" / "fig1_orbit.dat", np.array(rows),
+               header=DATA_HEADER + "tau delta forced", comments="")
+    np.savetxt(OUT / "data" / "fig1_forced_pre.dat", np.array(pre),
+               header=DATA_HEADER + "tau forced", comments="")
 
 
 # --------------------------------------------------------------------------- #
@@ -262,8 +274,9 @@ def elasticity(K, r, sgn):
 def fig3():
     s2 = load("s2_restitution")
     es = np.array(s2["e"])
-    fig, axes = plt.subplots(1, 3, figsize=(W2, 2.3),
-                             gridspec_kw={"wspace": 0.40, "width_ratios": [1.25, 1.0, 1.0]})
+    fig, axes = plt.subplots(1, 4, figsize=(W2, 2.0),
+                             gridspec_kw={"wspace": 0.50, "width_ratios": [1.45, 1.0, 0.95, 0.95]})
+    fig.subplots_adjust(left=0.06, right=0.995, bottom=0.2, top=0.97)
     # ---- (a) geometry
     ax = axes[0]
     t = np.linspace(0, np.pi, 300)
@@ -293,15 +306,15 @@ def fig3():
                         markeredgewidth=0.4, zorder=6)
     ax.plot([0.5, 1.4], [0, 0], "o", color=INK, markersize=2.6, zorder=6)
     ax.plot(1, 0, "x", color=INK, markersize=4.5, markeredgewidth=0.9, zorder=6)
-    ax.text(-0.06, 1.06, r"$j=1$", fontsize=6.5, color=COL["frozen"], ha="right")
-    ax.text(-0.50, 0.74, r"$j_+$", fontsize=6.5, color=COL["none"], ha="right")
-    ax.text(1.03, 0.33, r"$j_-$", fontsize=6.5, color=COL["none"], ha="left")
-    ax.text(0.80, 0.70, "fold", fontsize=6.5, color=COL["none"], ha="left")
-    ax.text(1.0, -0.07, "grazing", fontsize=6.0, color=INK, ha="center", va="top")
-    ax.text(0.46, -0.07, r"$r$", fontsize=7, ha="right", va="top")
-    ax.text(1.40, -0.07, r"$r$", fontsize=7, ha="center", va="top")
-    ax.set_xlim(-1.2, 1.75)
-    ax.set_ylim(-0.30, 1.30)
+    ax.text(0.04, 1.10, r"$j=1$", fontsize=6.3, color=COL["frozen"], ha="left")
+    ax.text(-0.47, 1.0, r"$j_+$", fontsize=6.3, color=COL["none"], ha="right")
+    ax.text(1.10, 0.36, r"$j_-$", fontsize=6.3, color=COL["none"], ha="left")
+    ax.text(0.95, 0.80, "fold", fontsize=6.0, color=COL["none"], ha="left")
+    ax.text(1.0, -0.08, "grazing", fontsize=5.6, color=INK, ha="center", va="top")
+    ax.text(0.47, -0.08, r"$r$", fontsize=6.5, ha="right", va="top")
+    ax.text(1.43, -0.08, r"$r$", fontsize=6.5, ha="left", va="top")
+    ax.set_xlim(-1.15, 1.70)
+    ax.set_ylim(-0.28, 1.28)
     ax.set_aspect("equal")
     ax.set_xlabel(r"$\cos\psi=r+Kj$", labelpad=1)
     ax.set_ylabel(r"$j=J/J_{\rm env}=-\sin\psi$", labelpad=1)
@@ -331,13 +344,13 @@ def fig3():
     ax.set_xscale("symlog", linthresh=0.3, linscale=0.8)
     ax.set_yscale("log")
     ax.set_xlim(-40, 40)
-    ax.set_ylim(1e-3, 20)
+    ax.set_ylim(1e-3, 150)
     ax.set_xticks([-10, -1, 0, 1, 10])
-    ax.set_xticklabels([r"$-10$", r"$-1$", r"$0$", r"$1$", r"$10$"])
+    ax.set_xticklabels([r"$-10$", r"$-1$", r"$0$", r"$1$", r"$10$"], fontsize=6.0)
     ax.set_xlabel(r"$K$")
-    ax.set_ylabel(r"$|\partial\ln J/\partial\ln b^{-1}|$")
-    ax.legend(loc="upper right", frameon=False, fontsize=6.0, handlelength=1.4, borderaxespad=0.1,
-              labelspacing=0.25)
+    ax.set_ylabel(r"$|\partial\ln J/\partial\ln b^{-1}|$", labelpad=1)
+    ax.legend(loc="upper right", frameon=False, fontsize=5.6, handlelength=1.2, borderaxespad=0.1,
+              labelspacing=0.15, ncol=2, columnspacing=0.6, bbox_to_anchor=(1.0, 0.90))
     panel_label(ax, "(b)", x=0.03, y=0.98)
     # ---- (c) simulations: power against restitution
     ax = axes[2]
@@ -365,9 +378,50 @@ def fig3():
     ax.set_xlabel(r"coefficient of restitution $e$")
     ax.set_ylabel(r"$P(e)/P(0.8)$")
     ax.set_ylim(8e-3, 30)
-    ax.legend(loc="upper left", frameon=False, handlelength=2.0, fontsize=6.3,
-              bbox_to_anchor=(0.08, 1.0))
+    ax.legend(loc="upper left", frameon=False, handlelength=1.8, fontsize=5.6,
+              bbox_to_anchor=(0.10, 1.0), labelspacing=0.2)
+    ax.set_xticks([0.4, 0.6, 0.8])
     panel_label(ax, "(c)", x=0.03, y=0.98)
+    # ---- (d) removed variant near the fold: P = P_f - 2JB + J^2 C against e
+    ax = axes[3]
+    s12 = load("s12_fold_and_conversion")["restitution"]["removed_fold"]
+    rows = [r for r in s12["rows"] if "J" in r]
+    e_d = np.array([r["e"] for r in rows])
+    e_min = e_d.min()
+    ax.axvspan(0.28, e_min, color="#eef1f4", zorder=0, linewidth=0)
+    ax.text(0.5 * (0.28 + e_min), 0.30, "no impacting orbit", fontsize=5.0,
+            rotation=90, ha="center", va="center", color=GREY, transform=ax.get_xaxis_transform())
+    to_uW = 1e6
+    ax.plot(e_d, np.full_like(e_d, s12["P_free"] * to_uW), color=GREY, linewidth=0.9,
+            linestyle=(0, (1, 1)), label=r"$P_f$")
+    ax.plot(e_d, np.array([r["interference"] for r in rows]) * to_uW, color="#8e44ad",
+            linewidth=0.9, linestyle=(0, (3, 1.5)), label=r"$-2JB$")
+    ax.plot(e_d, np.array([r["train"] for r in rows]) * to_uW, color=COL["none"], linewidth=1.0,
+            label=r"$J^2C$")
+    ax.plot(e_d, np.array([r["P"] for r in rows]) * to_uW, color=INK, linewidth=1.3, label=r"$P$")
+    sims = sorted([x for x in s2["sims"] if x["internal"] == "none"
+                   and _case_of(s2, x) == "removed, near impact resonance"],
+                  key=lambda x: x["restitution"])
+    for x in sims:
+        p1 = abs(x["impacts_per_period"] - 1) < 1e-6
+        ax.plot(x["restitution"], x["power"] * to_uW, "D", markersize=3,
+                markerfacecolor=INK if p1 else "white", markeredgecolor=INK, markeredgewidth=0.6,
+                zorder=6)
+    ax.axhline(0, color=GREY, linewidth=0.4)
+    ax.set_yscale("symlog", linthresh=1.0, linscale=0.6)
+    ax.set_ylim(-4, 90)
+    ax.set_yticks([-1, 0, 1, 10])
+    ax.set_yticklabels([r"$-1$", r"$0$", r"$1$", r"$10$"])
+    ax.set_xlim(0.28, 0.97)
+    ax.set_xticks([0.4, 0.6, 0.8])
+    ax.set_xlabel(r"coefficient of restitution $e$")
+    ax.set_ylabel(r"power terms ($\mu$W)", labelpad=0)
+    for x_, y_, txt, col, va in ((0.70, 0.62, r"$P_f$", GREY, "bottom"),
+                                 (0.62, -1.30, r"$-2JB$", "#8e44ad", "bottom"),
+                                 (0.47, 5.0, r"$J^2C$", COL["none"], "bottom"),
+                                 (0.66, 2.2, r"$P$", INK, "top")):
+        ax.text(x_, y_, txt, color=col, fontsize=6.3, ha="center", va=va)
+    panel_label(ax, "(d)", x=0.03, y=0.98)
     fig.savefig(OUT / "fig3_restitution.pdf", dpi=400)
     plt.close(fig)
 

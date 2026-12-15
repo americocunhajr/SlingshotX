@@ -1,3 +1,11 @@
+# ------------------------------------------------------------------------------
+# SlingshotX: Slingshot eXploration of Impact-Driven Energy Transfer
+# Author: Americo Cunha Jr <americo@lncc.br>
+#         LNCC (Petropolis) and UERJ (Rio de Janeiro), Brazil
+# Copyright (c) 2026 Americo Cunha Jr. Released under the MIT License (see LICENSE).
+# https://github.com/americocunhajr/SlingshotX
+# ------------------------------------------------------------------------------
+
 """Linearised dynamics and closed-form period-one impacting orbits.
 
 Between impacts, and for small angles and tip deflections, the model reduces to
@@ -719,3 +727,39 @@ def power_decomposition(lin: LinearSystem, orbit: PeriodOneOrbit, n: int = 4000
     J = orbit.impulse
     return {"P_f": Pf, "B": B, "C": C, "P": Pf - 2 * J * B + J * J * C,
             "P_direct": orbit.power_load}
+
+def impulse_power_coefficient(lin: LinearSystem, omega: float, n: int = 4000) -> float:
+    """C = <u^2>/R: mean load power of a unit periodic impulse train (no base forcing).
+
+    u(tau) = c_volt . e^{A tau} (I - Phi)^{-1} b is the load voltage, 0 < tau < T, of the
+    periodic response to unit impulses along -M^{-1} g (Letter Eq. 6).
+    """
+    T = 2.0 * math.pi / omega
+    Phi = expm(lin.A * T)
+    z = np.linalg.solve(np.eye(lin.n) - Phi, lin.b)
+    E_dt = expm(lin.A * (T / n))
+    u = np.empty(n + 1)
+    for k in range(n + 1):
+        u[k] = z[-1]
+        z = E_dt @ z
+    return _periodic_mean(u * u) / lin.load
+
+
+def conversion_factor(lin: LinearSystem, omega: float, n: int = 4000) -> dict[str, float]:
+    """Electrical share of the energy that a periodic impulse train deposits in the receiver.
+
+    Driven by impulses J alone, the receiver absorbs ``J^2 Lambda_r / M2`` per period
+    (Proposition S2 applied to the receiver) and dissipates it in its mechanical damping
+    and in the load, which receives ``J^2 C T``.  Hence
+    ``eta_imp = M2 T C / Lambda_r`` lies in [0, 1], with eta_imp = 1 when the receiver
+    has no mechanical damping.  Requires the striker and receiver to interact only
+    through the contact (block-diagonal M, C, K).
+    """
+    nd = lin.ndof
+    T = 2.0 * math.pi / omega
+    _, w, _, _ = memory(lin, omega)
+    M2 = receiver_impact_mass(lin)
+    Lam_r = 0.5 + M2 * float(w[nd + 1])
+    C = impulse_power_coefficient(lin, omega, n)
+    return {"C": C, "Lambda_r": Lam_r, "M2": M2, "T": T,
+            "absorbed_per_J2": Lam_r / M2, "eta_imp": M2 * T * C / Lam_r}

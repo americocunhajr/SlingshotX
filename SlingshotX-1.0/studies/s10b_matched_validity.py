@@ -1,3 +1,11 @@
+# ------------------------------------------------------------------------------
+# SlingshotX: Slingshot eXploration of Impact-Driven Energy Transfer
+# Author: Americo Cunha Jr <americo@lncc.br>
+#         LNCC (Petropolis) and UERJ (Rio de Janeiro), Brazil
+# Copyright (c) 2026 Americo Cunha Jr. Released under the MIT License (see LICENSE).
+# https://github.com/americocunhajr/SlingshotX
+# ------------------------------------------------------------------------------
+
 """S10b: are the matched impulse maxima of S10 realised by stable, admissible orbits?
 
 S10 locates maxima of the upper-branch impulse, an algebraic quantity.  Here

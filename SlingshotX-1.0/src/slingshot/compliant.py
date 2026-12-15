@@ -1,3 +1,11 @@
+# ------------------------------------------------------------------------------
+# SlingshotX: Slingshot eXploration of Impact-Driven Energy Transfer
+# Author: Americo Cunha Jr <americo@lncc.br>
+#         LNCC (Petropolis) and UERJ (Rio de Janeiro), Brazil
+# Copyright (c) 2026 Americo Cunha Jr. Released under the MIT License (see LICENSE).
+# https://github.com/americocunhajr/SlingshotX
+# ------------------------------------------------------------------------------
+
 """Compliant (finite-duration) contact, for robustness checks of the impulsive model.
 
 Contact force (Flores et al. type Hunt-Crossley law, velocity-independent

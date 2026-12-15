@@ -25,9 +25,9 @@
 **SlingshotX** was developed to study how a driven striker transfers energy, through repeated collisions, into a compliant multi-mode receiver, with emphasis on:
 - Closed-form periodic impacting orbits of linear striker–receiver pairs, and the geometry of their impulse (a line meeting the unit circle): branches, folds, grazing and saturation
 - An impact-damping number that is non-negative for every passive structure
-- A branch-dependent restitution law and the restitution elasticity of the impulse
-- Exact identities linking the impulse to the energy received by the struck body and to the harvested power
-- Impact resonances, the zeros of the conservative periodic Green's function of the contact, and the damped behavior near its poles
+- A branch-dependent restitution law whose sensitivity separates into a geometric factor and the dissipative share of restitution
+- Exact identities linking the impulse to the energy received by the struck body and to the harvested power, a passivity bound on the conversion of absorbed energy, and the role of interference in fold-induced amplification
+- Impact resonances, the zeros of the conservative periodic Green's function of the contact, the damped behavior near its poles, and the gap between spectral and dynamically realizable resonances
 - Event-driven simulation of non-smooth dynamics with exact energy accounting, accessibility and convergence checks
 - Robustness to contact compliance, higher beam modes and pivot friction
 
@@ -48,7 +48,7 @@ The [SlingshotX simulator](https://americocunhajr.github.io/SlingshotX/simulator
 - Semi-analytical periodic orbits with several impacts per period
 - Impact compliance, load-corrected modes and impact resonances
 - Hertzian contact model, finite-element receiver and Coulomb pivot friction for robustness studies
-- 93 verification tests, including an independent symbolic derivation of the equations of motion
+- 99 verification tests, including an independent symbolic derivation of the equations of motion
 - Study scripts that reproduce every number and figure of the accompanying article, including one-to-one resonance matching over random designs, basins of attraction, adaptive steady states and finite-difference Floquet multipliers of the full model
 
 ### Usage

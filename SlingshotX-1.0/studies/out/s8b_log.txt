@@ -1,3 +1,10 @@
+# ------------------------------------------------------------------------------
+# SlingshotX: Slingshot eXploration of Impact-Driven Energy Transfer
+# Author: Americo Cunha Jr <americo@lncc.br>
+#         LNCC (Petropolis) and UERJ (Rio de Janeiro), Brazil
+# Copyright (c) 2026 Americo Cunha Jr. Released under the MIT License (see LICENSE).
+# https://github.com/americocunhajr/SlingshotX
+# ------------------------------------------------------------------------------
 interlacing: 626/626 pole intervals increasing with one zero
 |K| in [0, 0.3): n=2994, ratio median 1.542, 10-90% [1.080, 3.215]
 |K| in [0.3, 1): n=4736, ratio median 1.360, 10-90% [1.064, 1.962]

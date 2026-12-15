@@ -6,6 +6,7 @@
 \usepackage{booktabs}
 \usepackage{placeins}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Americo Cunha Jr},pdftitle={Supplemental Material for: Impulse saturation and a restitution law for energy transfer by repeated collisions},pdfkeywords={vibro-impact dynamics, non-smooth dynamics, impulse saturation, coefficient of restitution, periodic Green's function, energy harvesting}}
 
 \newcommand{\M}{\mathsf{M}}
 \newcommand{\C}{\mathsf{C}}
@@ -60,8 +61,10 @@ Claim in the Letter & Derivation & Computation \\
 Closed-form period-one orbit, Letter Eqs.~(2)--(5) & Sec.~\ref{sec:p1} & \code{src/slingshot/linear.py} \\
 Branches, fold, grazing, saturation & Sec.~\ref{sec:law} & \code{s9\_energy\_power.py}, \code{tests/} \\
 $\Lambda\ge0$, per-body decomposition & Sec.~\ref{sec:lambda} & \code{tests/test\_structure.py} \\
-Restitution law and elasticity, Letter Eq.~(8) & Sec.~\ref{sec:law} & \code{s2\_restitution.py}, \code{s8c\_restitution\_law.py} \\
-Energy and power identities, Letter Eq.~(6) & Sec.~\ref{sec:energy} & \code{s9\_energy\_power.py} \\
+Saturation against the backbone & Sec.~\ref{sec:law} & \code{s12\_fold\_and\_conversion.py} \\
+Restitution law, geometric and dissipative factors, Letter Eq.~(8) & Sec.~\ref{sec:law} & \code{s2\_restitution.py}, \code{s8c\_restitution\_law.py}, \code{s12\_fold\_and\_conversion.py} \\
+Fold-induced amplification, Letter Fig.~3(d) & Secs.~\ref{sec:fold}, \ref{sec:energy} & \code{s12\_fold\_and\_conversion.py} \\
+Energy and power identities, conversion bound, Letter Eq.~(6) & Sec.~\ref{sec:energy} & \code{s9\_energy\_power.py}, \code{s12\_fold\_and\_conversion.py}, \code{tests/test\_structure.py} \\
 Interlacing, poles, Letter Eq.~(7) & Sec.~\ref{sec:resonances} & \code{s4\_figures.py}, \code{s6\_resonance\_shift.py} \\
 Multi-impact orbits of the free variant & Sec.~\ref{sec:multi} & \code{s5\_bifurcation.py} \\
 Accuracy, accessibility, convergence & Secs.~\ref{sec:numerics}, \ref{sec:validation} & \code{s1\_frequency\_sweep.py}, \code{s11\_numerical\_checks.py} \\
@@ -441,19 +444,36 @@ j_\pm=\Phi_\pm(K;r)=\frac{-Kr\pm\sqrt{1+K^2-r^2}}{1+K^2}.
 The cases follow from the position of $(r,0)$ relative to the circle.
 \begin{itemize}
 \item $r<1$ (the point is inside): the line always meets the upper half circle exactly once; $j_+>0>j_-$.
-\item $r>1$ (outside): real roots require $1+K^2\ge r^2$. Both are positive if and only if $K\le-\sqrt{r^2-1}$; for $K\ge\sqrt{r^2-1}$ both are negative. The roots merge at $1+K^2=r^2$, where the line is tangent to the circle and $j_+=j_-=|K|/r>0$. This is an algebraic fold: two impacting orbits with nonzero impulse are born in a saddle-node bifurcation, not at grazing. For $|K|<\sqrt{r^2-1}$ no impacting period-one orbit exists.
+\item $r>1$ (outside): real roots require $1+K^2\ge r^2$. Both are positive if and only if $K\le-\sqrt{r^2-1}$; for $K\ge\sqrt{r^2-1}$ both are negative. The roots merge at $1+K^2=r^2$, where the line is tangent to the circle and $j_+=j_-=|K|/r>0$. This is an algebraic fold: two roots with nonzero impulse coalesce, which is not grazing. It is a saddle-node bifurcation of physical orbits when both orbits are admissible near the fold and the fold is nondegenerate, i.e., the discriminant $1+K^2-r^2$ crosses zero transversally as a parameter varies; an algebraic fold of inadmissible roots is not a bifurcation of the dynamics. For $|K|<\sqrt{r^2-1}$ no impacting period-one orbit exists.
 \item $r=1$ (on the circle): one root is $j=0$, an impact with zero velocity, i.e., grazing of the impact-free motion with the stop.
 \end{itemize}
-An earlier version of this material called the boundary $1+K^2=r^2$ ``grazing''; that was incorrect. In particular, the end of the period-one branch of the removed variant at 3.31~Hz ($A=0.1$~m/s$^2$, $r=1.10$, $K=-0.46$) is a fold, at which $j=0.42$. In the frequency sweeps of Sec.~\ref{sec:energy}, every one of the 2573 stable admissible orbits lies on the upper branch, and all 992 lower-branch orbits are unstable (all are admissible).
+The end of the period-one branch of the removed variant at 3.31~Hz ($A=0.1$~m/s$^2$, $r=1.10$, $K=-0.46$) is such a fold, at which $j=0.42$; near it both orbits are admissible, the upper one stable and the lower one unstable, as for a saddle-node. In the frequency sweeps of Sec.~\ref{sec:energy}, every one of the 2573 stable admissible orbits lies on the upper branch, and all 992 lower-branch orbits are unstable (all are admissible).
 
-\paragraph*{Proposition S4 (saturation).} $J\le J_{\rm env}$, with equality if and only if $K=-r$, i.e.,
+\paragraph*{Proposition S4 (saturation).} On both branches $J\le J_{\rm env}$. Equality holds if and only if the orbit lies on the upper branch and $K=-r$, i.e.,
 \begin{equation}
 G=-\frac{\Delta_0}{J_{\rm env}} .
 \label{eq:sat}
 \end{equation}
-\emph{Proof.} $j=-\sin\psi\le1$, with equality only for $\psi=-\pi/2$; then $\cos\psi=0=r+Kj=r+K$. Algebraically, $\Phi_+\le1$ is the Cauchy--Schwarz inequality $(-K)r+1\cdot\sqrt{1+K^2-r^2}\le\sqrt{K^2+1}\,\sqrt{r^2+1+K^2-r^2}$. $\square$
+For $r>1$ the lower branch at $K=-r$ has $j_-=(r^2-1)/(r^2+1)<1$.
 
-\paragraph*{Saturation and the backbone.} Without forcing and losses ($D=0$, $e=1$, $\Lambda=0$), a periodic impacting motion with impulse $J$ satisfies gap closure in the form $G(\Omega)=-\Delta_0/J$: this relation between the frequency and the impulse is the backbone (skeleton) curve of free vibro-impact motion of the pair~\cite{Babitsky1998,BabitskyKrupenin2001}. Equation~\eqref{eq:sat} is the same relation evaluated at $J=J_{\rm env}$. The forced impulse therefore saturates its envelope where the forced response meets the backbone, the impulsive analog of the classical statement that the peak of a nonlinear resonance curve lies on the backbone. At zero clearance the backbone condition reduces to $G=0$.
+\emph{Proof.} $j=-\sin\psi\le1$, with equality only for $\psi=-\pi/2$; then $\cos\psi=0=r+Kj=r+K$. Conversely, at $K=-r$ the square root in Eq.~\eqref{eq:Phi_sm} equals one, so $\Phi_+=(r^2+1)/(1+r^2)=1$ and $\Phi_-=(r^2-1)/(r^2+1)$, which is positive only for $r>1$ and then smaller than one. Algebraically, $\Phi_+\le1$ is the Cauchy--Schwarz inequality $(-K)r+1\cdot\sqrt{1+K^2-r^2}\le\sqrt{K^2+1}\,\sqrt{r^2+1+K^2-r^2}$. $\square$
+
+\paragraph*{Saturation and the backbone.} At saturation $\cos\psi=0$, so the gap condition~\eqref{eq:gapclose} reduces to $-J_{\rm env}G=\Delta_0$, which is Eq.~\eqref{eq:sat}. Physically, the forced contact displacement vanishes at the instant of impact, the forced approach velocity is maximal, and the displacement memory of the earlier impulses alone closes the gap. Without forcing and dissipation ($D=0$, $e=1$, no damping, short- or open-circuited load), a free periodic impacting motion with impulse $J$ must satisfy $G_0(\Omega)=-\Delta_0/J$: the backbone (skeleton) curve of free vibro-impact motion of the pair~\cite{Babitsky1998,BabitskyKrupenin2001}, provided that this free motion is admissible, i.e., that the gap stays open between impacts. Equation~\eqref{eq:sat} has the same algebraic structure, with the damped compliance $G$ in place of $G_0$ and the envelope in place of the free impulse. The two conditions define different curves: $G\to G_0$ only as all dissipation vanishes, and not uniformly near the poles (Sec.~\ref{sec:poles}). Saturation therefore lies on the damped counterpart of the backbone and approaches the conservative backbone in the weak-damping limit, away from poles; satisfying either relation does not by itself guarantee an admissible orbit. Table~\ref{tab:backbone} quantifies the difference in the device. The conservative backbone point with the saturated impulse lies 0.3--2.0\% below the saturation frequency, although $G$ and $G_0$ differ there by 30--140\%: both vary steeply with $\Omega$, so a large difference in compliance maps to a small difference in frequency. At zero clearance both conditions reduce to the zeros of the respective compliance.
+
+\begin{table}[!htbp]
+\caption{Saturation against the conservative backbone (\code{s12\_fold\_and\_conversion.py}): saturation frequency $f_{\rm sat}$ ($K=-r$), damped $G$ and undamped short-circuit $G_0$ there (s/kg), frequency $f_{\rm b}$ at which $G_0=-\Delta_0/J_{\rm env}(f_{\rm sat})$ in the same pole interval, their relative offset, and $\Lambda$ at saturation.}
+\label{tab:backbone}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+Variant, forcing & $f_{\rm sat}$ (Hz) & $G$ & $G_0$ & $f_{\rm b}$ (Hz) & $(f_{\rm b}-f_{\rm sat})/f_{\rm sat}$ & $\Lambda$ \\
+\hline
+frozen, $A=0.1$ m/s$^2$ & 2.0880 & $-0.391$ & $-0.273$ & 2.0821 & $-0.28\%$ & 0.206 \\
+frozen, $A=0.3$ m/s$^2$ & 2.1019 & $-0.125$ & $+0.007$ & 2.0953 & $-0.31\%$ & 0.190 \\
+removed, $A=0.1$ m/s$^2$ & 3.2272 & $-0.851$ & $-0.508$ & 3.1748 & $-1.62\%$ & 0.066 \\
+removed, $A=0.3$ m/s$^2$ & 3.3235 & $-0.312$ & $+0.119$ & 3.2575 & $-1.99\%$ & 0.076 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
 
 \paragraph*{Envelope saturation, compliance zeros and impulse maxima.} Four conditions must be distinguished: the zeros of the conservative compliance $G_0$, the zeros of the damped $G$, saturation ($K=-r$), and the maxima of $J(\Omega)$. Saturation coincides with the zero of $G$ only for $rb\to0$, i.e., small gaps or nearly elastic, undamped impacts. Because $J_{\rm env}$ varies with $\Omega$, the impulse maximum need not coincide with saturation either; it lies where $\Phi$ is close to one. Table~\ref{tab:env} lists the four locations for frequency sweeps of the exact damped theory, together with the validity of the orbit at the maximum. At large forcing (small $r$) the upper-branch orbit near saturation can be inadmissible: for the frozen variant at $A=1$~m/s$^2$ the gap function between impacts reaches $+6\Delta_0$ at 2.10~Hz, and the largest stable admissible impulse lies on the admissibility boundary at 2.19~Hz, where $\Phi=0.56$.
 
@@ -485,22 +505,23 @@ $G$, $D$, $\Delta_0$ and $\Lambda$ do not depend on $e$. Restitution enters only
 \end{equation}
 In the undamped limit $\gamma(0)=(1+e_1)(1-e_2)/[(1+e_2)(1-e_1)]$, which is 13 for $e_1=0.95$ and $e_2=0.5$; $\gamma\to1$ as $\Lambda\to\infty$.
 
-\paragraph*{Proposition S5 (restitution elasticity).} With $S=\sqrt{1+K^2-r^2}>0$,
+\paragraph*{Proposition S5 (restitution sensitivity).} With $S=\sqrt{1+K^2-r^2}>0$ and $\epsilon=(1-e)/[2(1+e)]$, so that $b=\Lambda+\epsilon$,
 \begin{equation}
-\frac{\partial\ln J_\pm}{\partial\ln b^{-1}}=\pm\frac{\Phi_\pm(K;r)}{S},\qquad
-\frac{\partial\ln J_\pm}{\partial e}=\pm\frac{\Phi_\pm(K;r)}{(1+e)^2\,b\,S}.
+\mathcal{E}_\pm\equiv\frac{\partial\ln J_\pm}{\partial\ln b^{-1}}=\pm\frac{\Phi_\pm(K;r)}{S},\qquad
+\frac{\partial\ln J_\pm}{\partial\ln\epsilon}=-\mathcal{E}_\pm\,\frac{\epsilon}{b},\qquad
+\frac{\partial\ln J_\pm}{\partial e}=\frac{\mathcal{E}_\pm}{(1+e)^2\,b}.
 \label{eq:elast}
 \end{equation}
 \emph{Proof.} Since $J_{\rm env}\propto b^{-1}$ and $K\propto b^{-1}$, $\partial\ln J/\partial\ln b^{-1}=1+K\,\partial_K\ln\Phi$. For the upper branch, with $N=S-Kr$, $\Phi=N/(1+K^2)$ and $\partial_KN=-r+K/S$,
 \[
 1+K\frac{\partial_K\Phi}{\Phi}=\frac{1-K^2}{1+K^2}+\frac{K(K-rS)}{S(S-Kr)} .
 \]
-Multiplying by $(1+K^2)S(S-Kr)$, the right-hand side becomes $(1-K^2)S^2+(1+K^2)K^2-2KrS$, which equals $(S-Kr)^2$ because $S^2=1+K^2-r^2$. Hence $1+K\partial_K\ln\Phi_+=\Phi_+/S$. The lower branch follows with $S\to-S$. Finally $db/de=-1/(1+e)^2$. $\square$
+Multiplying by $(1+K^2)S(S-Kr)$, the right-hand side becomes $(1-K^2)S^2+(1+K^2)K^2-2KrS$, which equals $(S-Kr)^2$ because $S^2=1+K^2-r^2$. Hence $1+K\partial_K\ln\Phi_+=\Phi_+/S$. The lower branch follows with $S\to-S$. Finally, $\partial\ln b^{-1}/\partial\ln\epsilon=-\epsilon/b$ and $d\epsilon/de=-1/(1+e)^2$. $\square$
 
-The elasticity depends on $K$ and $r$ only (Letter Fig.~3b). The upper branch grows with $e$ and the lower branch falls. The elasticity equals 1 at $K=0$ and at saturation ($K=-r$, where $S=1$ and $\Phi_+=1$); for $r\le1$ its supremum over $K$ is 2, approached as $r\to1$, $K\to0^-$; it diverges at folds ($S\to0$); and for $|K|\gg1$ away from folds it is $(1\mp r)/K^2+O(K^{-4})$. Strong sensitivity to restitution therefore signals operation near saturation or near a fold, not only near a zero of $G$.
+\paragraph*{Geometric and dissipative sensitivity.} Equation~\eqref{eq:elast} separates the response of the impulse to restitution into two mechanisms. The \emph{geometric factor} $\mathcal{E}_\pm$ (the normalized elasticity) depends only on $K$, $r$ and the branch (Letter Fig.~3b). The upper branch grows with $e$ and the lower branch falls. $\mathcal{E}_+$ equals 1 at $K=0$ and at saturation ($K=-r$, where $S=1$ and $\Phi_+=1$). For $0<r<1$ its maximum over $K$ is not at saturation: it lies between saturation and the zero of $G$, $-r<K<0$, with values 1.07, 1.39 and 1.75 at $r=0.5$, 0.9 and 0.99, and it tends to 2 as $r\to1$, $K\to0^-$. It diverges at folds ($S\to0$), and for $|K|\gg1$ away from folds it is $(1\mp r)/K^2+O(K^{-4})$. The \emph{dissipative factor} $\epsilon/b\in[0,1]$ is the share of restitution in the total impact damping $b=\Lambda+\epsilon$; equivalently, $1/[(1+e)^2b]$ converts $\mathcal{E}_\pm$ into the physical sensitivity $\partial\ln J/\partial e$. It is small whenever the structural and electrical losses captured by $\Lambda$ dominate the restitution loss. For example, $K=0$, $\Lambda=10$ and $e=0.8$ give $\mathcal{E}_+=1$ but $\partial\ln J/\partial e=0.031$: the impulse is nearly insensitive to restitution although the displacement memory vanishes. Over the random designs of Sec.~\ref{sec:generality}, $\Lambda\in[0.002,9.8]$ and $e\in[0.5,0.95]$ allow $\epsilon/b$ from about $10^{-3}$ to 0.99. A weak dependence on restitution therefore indicates $|K|\gg1$ or $\Lambda\gg\epsilon$, not large $|K|$ alone; a strong dependence requires $|K|\lesssim1$ or a nearby fold, together with $\epsilon\gtrsim\Lambda$.
 
 \subsection{Checks}
-The law is algebra on the closed form, so numerical checks guard the implementation. On 400 random (design, variant, frequency) samples with $\Lambda\in[0.002,9.8]$ and $r\in[0.001,1.4]$, the ratio law agrees with the period-one solver to $3\times10^{-13}$ (\code{s8c\_restitution\_law.py}). The elasticity~\eqref{eq:elast} agrees with central finite differences of the solver ($\Delta e=10^{-6}$) to $2\times10^{-8}$ on 25 cases covering both branches (\code{tests/test\_structure.py}). The physical test is the comparison with simulations of the full model, Letter Fig.~3(c) and Table~\ref{tab:restitution}. For these cases the elasticity at $e=0.8$ is 1.06 (frozen, 2.105~Hz), 1.22 (removed, 3.25~Hz; 4.4 at $e=0.4$, where the orbit is 0.01 from the fold in $1+K^2-r^2$), and 0.02--0.04 off resonance.
+The law is algebra on the closed form, so numerical checks guard the implementation. On 400 random (design, variant, frequency) samples with $\Lambda\in[0.002,9.8]$ and $r\in[0.001,1.4]$, the ratio law agrees with the period-one solver to $3\times10^{-13}$ (\code{s8c\_restitution\_law.py}). The elasticity~\eqref{eq:elast} agrees with central finite differences of the solver ($\Delta e=10^{-6}$) to $2\times10^{-8}$ on 25 cases covering both branches (\code{tests/test\_structure.py}). The physical test is the comparison with simulations of the full model, Letter Fig.~3(c) and Table~\ref{tab:restitution}. For these cases, at $e=0.8$, the geometric factor and the dissipative share are $\mathcal{E}_+=1.06$ and $\epsilon/b=0.23$ (frozen, 2.105~Hz), 1.22 and 0.45 (removed, 3.25~Hz; 4.4 and 0.76 at $e=0.4$, where the orbit is 0.01 from the fold in $1+K^2-r^2$), and 0.02--0.04 and 0.16--0.21 off resonance.
 
 \begin{table}[!htbp]
 \caption{Harvested power ($\mu$W) against restitution in full simulations, with the closed form in brackets. ``--'' means no stable admissible period-one orbit. At $e=0.3$ in the removed case the impacting orbit has disappeared beyond the fold and the motion becomes non-impacting.}
@@ -515,6 +536,35 @@ $e$ & frozen, 2.105 Hz ($A=0.03$) & frozen, 2.6 Hz & removed, 3.25 Hz & removed,
 0.5 & 6.25 (6.28) & 4.52 (4.53) & 1.31 (1.34) & 2.96 (2.96) \\
 0.8 & 10.1 (10.1) & 4.56 (4.56) & 20.6 (20.8) & 3.06 (3.06) \\
 0.95 & 13.3 (13.5) & 4.74 (--) & 52.7 (52.6) & 3.09 (3.09) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Fold-induced amplification}
+\label{sec:fold}
+Near the fold of the removed variant (3.25~Hz, $A=0.1$~m/s$^2$) the power grows 216-fold in the closed form between $e=0.4$ and 0.95 (224-fold in simulation). The power identity of Sec.~\ref{sec:energy}, $P=P_f-2JB+J^2C$, separates the contributions (Table~\ref{tab:fold}, Letter Fig.~3d; \code{s12\_fold\_and\_conversion.py}). $P_f=0.578$~$\mu$W and $C$ do not depend on $e$.
+\begin{enumerate}
+\item \emph{Impulse.} $J$ grows 7.5-fold. Both factors of Eq.~\eqref{eq:elast} are large at small $e$: $\mathcal{E}_+=4.4$ at $e=0.4$, because the orbit is 0.010 from the fold in $1+K^2-r^2$, and $\epsilon/b=0.76$, because $\Lambda=0.068$ is small. As $e$ grows, the orbit moves away from the fold, through saturation near $e=0.9$ ($j=0.996$), and both factors decrease.
+\item \emph{Impulse-train power.} $J^2C$ grows by $7.5^2=56$.
+\item \emph{Interference.} The remaining factor of 3.8 comes from $-2JB$. The impact phase moves from $-27^\circ$ to $-104^\circ$, through the instant of fastest forced approach, and $B$ changes sign: $-2JB$ goes from $-1.22$ to $+1.88$~$\mu$W. At $e=0.4$ destructive interference makes $P=0.24$~$\mu$W smaller than the impact-free power: the impacting orbit harvests less than the coexisting impact-free motion would.
+\end{enumerate}
+The large ratio therefore combines a singular impulse sensitivity, a small reference power reduced by destructive interference, and a change of impact phase. Below $e\approx0.38$ the impacting orbit is lost at the fold, and the simulation settles on the impact-free motion ($P=P_f$).
+
+\begin{table}[!htbp]
+\caption{Removed variant near its fold (3.25~Hz, $A=0.1$~m/s$^2$): impulse, scaled impulse, impact phase, distance from the fold, geometric factor and dissipative share of the restitution sensitivity, and the terms of $P=P_f-2JB+J^2C$ ($P_f=0.578$~$\mu$W at every $e$), with the simulated power of the full model in the last column. Powers in $\mu$W.}
+\label{tab:fold}
+\small
+\begin{ruledtabular}
+\begin{tabular}{lcccccccccc}
+$e$ & $J$ (mN\,s) & $j$ & $\psi$ ($^\circ$) & $1+K^2-r^2$ & $\mathcal{E}_+$ & $\epsilon/b$ & $-2JB$ & $J^2C$ & $P$ & $P$ (sim.) \\
+\hline
+0.40 & 0.227 & 0.449 & $-27$ & 0.010 & 4.39 & 0.76 & $-1.22$ & 0.89 & 0.24 & 0.23 \\
+0.50 & 0.387 & 0.638 & $-40$ & 0.078 & 2.29 & 0.71 & $-1.83$ & 2.59 & 1.34 & 1.31 \\
+0.60 & 0.575 & 0.781 & $-51$ & 0.182 & 1.83 & 0.65 & $-2.26$ & 5.73 & 4.05 & 3.99 \\
+0.70 & 0.818 & 0.899 & $-64$ & 0.351 & 1.52 & 0.56 & $-2.35$ & 11.58 & 9.81 & 9.67 \\
+0.80 & 1.126 & 0.980 & $-78$ & 0.643 & 1.22 & 0.45 & $-1.69$ & 21.95 & 20.83 & 20.58 \\
+0.90 & 1.499 & 0.996 & $-95$ & 1.202 & 0.91 & 0.28 & $+0.27$ & 38.86 & 39.71 & 39.53 \\
+0.95 & 1.702 & 0.970 & $-104$ & 1.684 & 0.75 & 0.16 & $+1.88$ & 50.11 & 52.56 & 52.73 \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -543,6 +593,33 @@ P=P_f-2JB+J^2C,\qquad P_f=\frac{\langle v_f^2\rangle}{R},\quad B=\frac{\langle v
 \label{eq:Pdec}
 \end{equation}
 $P_f$ is the impact-free power, $C$ the power of a unit periodic impulse train (a property of the structure and of $\Omega$), and $B$ the overlap of the forced and impact-induced voltages, which depends on the impact phase. Because $B$ can be positive, $P$ is not monotonic in $J$: for $0<J<2B/C$ the impacts deliver less power than the impact-free motion, and a larger impulse (for instance, from a larger $e$) can lower the power.
+
+\subsection{Conversion of absorbed energy}
+\label{sec:conversion}
+\paragraph*{Proposition S6 (conversion bound).} Let the receiver be passive and asymptotically stable, and let it interact with the striker only through the contact. Then
+\begin{equation}
+0\le CT\le\frac{\Lambda_2}{M_2},\qquad\text{i.e.,}\qquad
+J^2C=\eta_{\rm imp}\,\frac{\Lambda_2}{M_2T}\,J^2,\qquad
+\eta_{\rm imp}=\frac{M_2TC}{\Lambda_2}\in[0,1],
+\label{eq:conv}
+\end{equation}
+with $\eta_{\rm imp}=1$ if and only if the receiver has no mechanical dissipation.
+
+\emph{Proof.} Remove the base forcing and drive the coupled system with the periodic impulse train alone. Because the bodies are coupled only through the contact, the receiver's part of the response is its response to its own share of the impulses, $-J\M_2^{-1}\bm g_2$ per period, and the load voltage is $-Ju(\tau)$. Proposition~S2 applied to the receiver gives the work done on it per period, $J^2\Lambda_2/M_2$. In the periodic steady state this work equals the energy dissipated in the receiver per period: the mechanical part, which is non-negative, plus the electrical part $J^2CT$. Hence $J^2CT\le J^2\Lambda_2/M_2$, with equality only without mechanical damping. $\square$
+
+With $J=J_{\rm env}j$ this gives Letter Eq.~(6),
+\begin{equation}
+P_{\rm imp}\equiv J^2C=\eta_{\rm imp}\,\frac{\Lambda_2}{M_2T}\,J_{\rm env}^2\,j^2 ,
+\end{equation}
+which separates the impulse-induced power into impulse saturation ($J_{\rm env}j$), absorption by the receiver ($\Lambda_2/M_2$, per unit impulse squared and per period) and electrical conversion ($\eta_{\rm imp}$). $\eta_{\rm imp}$ depends only on the receiver and on $\Omega$, not on the striker, the gap or the restitution. The factorization concerns the impulse-induced term; the forced terms $P_f-2JB$ of Eq.~\eqref{eq:Pdec} are not bounded by it, and the interference term can have either sign. Maximizing the impulse alone therefore maximizes neither the absorbed energy, which also depends on $\Lambda_2/M_2$, nor the useful power.
+
+\paragraph*{Values for the device.} Over 1.0--4.2~Hz (Fig.~\ref{fig:conv}), $\eta_{\rm imp}$ lies in 0.57--0.79 (median 0.72) for the frozen variant, 0.58--0.66 (median 0.63) for the removed variant and 0.25--0.75 (median 0.35) for the free variant. In the free variant a large part of the absorbed energy is dissipated by the pivot damping of the internal pendulum: without it, the median rises to 0.52; the remaining difference comes from modes in which the beam, and hence the transducer, moves little. Tests check $0\le\eta_{\rm imp}\le1$ on all three variants and $\eta_{\rm imp}=1$ to $10^{-6}$ for receivers without mechanical damping (\code{tests/test\_structure.py}).
+
+\begin{figure}[!htbp]
+\includegraphics[width=0.8\textwidth]{figures/s12_conversion.pdf}
+\caption{(a)~Conversion factor $\eta_{\rm imp}=M_2TC/\Lambda_2$ of Proposition~S6 for the three variants. (b)~Energy absorbed by the receiver per period and per unit impulse squared, $\Lambda_2/M_2$.}
+\label{fig:conv}
+\end{figure}
 
 \subsection{Checks and the location of the maxima}
 On every orbit of the frequency sweeps (three variants, $A=0.1$ and 0.3~m/s$^2$, 1.0--4.2~Hz in steps of 2.5~mHz), Eqs.~\eqref{eq:dE2} and \eqref{eq:Pdec} agree with the directly computed energy gain and power to $6\times10^{-11}$ and $4\times10^{-13}$ (\code{s9\_energy\_power.py}). For the 99 simulations re-run to record impulses (all runs classified period-one in the sweep), the closed form predicts the impulse with a median error of 0.08\% and at most 2.5\% for the strain-valid runs, and the received energy per impact with a median error of 0.12\% and at most 15\% (a difference of kinetic energies, which amplifies small errors). Table~\ref{tab:maxima} compares the locations of saturation and of the maxima of $J$, $\Delta E_2$ and $P$ along the valid branch. They are close but distinct: impulse, received energy and harvested power are different objectives.
@@ -598,7 +675,7 @@ The positive derivative is the analog of Foster's reactance theorem for lossless
 
 \paragraph*{Meaning of the zeros.} At a zero of $G$ the free responses to all earlier impulses add up to no relative displacement at the instant of impact; for $\Delta_0=0$ this is the condition for free periodic impacting motion (Sec.~\ref{sec:law}), so the zeros of $G_0$ are the backbone frequencies at zero clearance. For a single oscillator striking a rigid stop, $G_0=(p_1/2\omega_1)\cot(\pi\omega_1/\Omega)$, with zeros $\Omega=2\omega_1/(2n+1)$ and poles $\omega_1/n$; together they form the set $\omega_1/\Omega=n/2$ of the classical resonances of period-one motion of the impact oscillator~\cite{Ivanov1993,GoodmanSimpson2026}.
 
-\paragraph*{Relation to the literature.} The periodic Green's function of a linear system, its modal expansion, its use to construct exact periodic vibro-impact motions, and the backbone curves and resonances of vibro-impact systems with lumped and distributed parameters are classical~\cite{Babitsky1998,BabitskyKrupenin1985,BabitskyKrupenin2001,BabitskiiVeprikKrupenin1988,KemberBabitsky1999}. We could not access every part of these monographs, and the monotonicity of $G_0$ between its poles, a direct consequence of the cotangent series, may be stated there. The contributions claimed here are the geometric form of the impulse with its saturation bound and branches, the passivity of $\Lambda$, the branch-dependent restitution law, the energy and power identities, and the explicit statement of interlacing for multimode contacts with its limits.
+\paragraph*{Relation to the literature.} The periodic Green's function of a linear system, its modal expansion, its use to construct exact periodic vibro-impact motions, the representation of periodic vibro-impact processes by the impulse and phase of the impacts, and the backbone curves and resonances of vibro-impact systems with lumped and distributed parameters are classical~\cite{Babitsky1998,BabitskyKrupenin1985,BabitskyKrupenin2001,BabitskiiVeprikKrupenin1988,KemberBabitsky1999,Krupenin2010}. The two conditions of Sec.~\ref{sec:p1}, gap closure and the impact law written in $(J,\psi)$, are an instance of that impulse--phase representation. We could not access every part of these works, including Ref.~\cite{Krupenin2010}; the elimination of the phase that leads to Eq.~\eqref{eq:circle_sm}, and the monotonicity of $G_0$ between its poles, a direct consequence of the cotangent series, may be stated there. We therefore do not claim the line--circle form itself as new. The contributions claimed are its consequences: the normalization to the two invariants $K$ and $r$ with the universal saturation bound and its branch structure (Proposition~S4); the passivity of $\Lambda$ (Proposition~S2) and the resulting conversion bound (Proposition~S6); the separation of the restitution sensitivity into geometric and dissipative factors (Proposition~S5); the energy and power identities and their use to explain fold-induced amplification (Sec.~\ref{sec:fold}); the statement of interlacing for multimode contacts with its limits; and the distinction, measured over random designs, between spectral and realizable impact resonances (Sec.~\ref{sec:generality}).
 
 \subsection{Damped compliance near the poles; primary and subharmonic poles}
 \label{sec:poles}
@@ -616,7 +693,13 @@ Three consequences follow, each checked numerically in Table~\ref{tab:poles}.
 J_{\rm env}\to J_{\rm res}=\frac{\pi|f_j|}{\omega_j\,|\bm g^{\top}\bm\phi_j|}=\frac{|f_j|\,T/2}{|\bm g^{\top}\bm\phi_j|}\quad(\zeta_j\to0).
 \label{eq:Jres}
 \end{equation}
-Each impact removes the modal momentum that the resonant forcing injects per period, independently of $e$, damping and gap. The undamped limit gives the same value, since $J\to|D|/|G_0|$ with both diverging as $1/|\Omega-\omega_j|$. The impulse at a primary resonance is therefore finite, not suppressed; whether it is large or small compared with the peaks near impact resonances depends on the modal forcing.
+Near the pole $K$ and $r$ also vanish ($G$ stays finite while $b$ and $|D|$ diverge), so $j\to1$ and the impulse itself tends to $J_{\rm res}$, independently of $e$, damping and gap. The undamped limit gives the same value, since $J\to|D|/|G_0|$ with both diverging as $1/|\Omega-\omega_j|$.
+
+\emph{Interpretation: harmonic balance.} The net impulse of a harmonic force over a period is zero, so $J_{\rm res}$ is not a momentum injected per period. It follows from the cancellation of the resonant harmonic. A periodic train of impulses $J$ acting on mode $j$ with participation $\bm g^\top\bm\phi_j$ is the modal force $-J\bm g^\top\bm\phi_j\sum_k\delta(t-t_i-kT)=-(J\bm g^\top\bm\phi_j/T)\big[1+2\sum_{m\ge1}\cos m\Omega(t-t_i)\big]$, whose fundamental harmonic has amplitude $2J|\bm g^\top\bm\phi_j|/T$. At $\Omega=\omega_j$ a bounded response of an undamped mode requires the resonant component of the total modal force to vanish, so the impulse-train harmonic must oppose the drive $f_j\cos\Omega t$ with equal amplitude:
+\begin{equation}
+\frac{2J}{T}\,|\bm g^\top\bm\phi_j|=|f_j|\quad\Longleftrightarrow\quad J=J_{\rm res}.
+\end{equation}
+With weak damping the cancellation is nearly complete. The result assumes an isolated primary pole of a contact-active ($\bm g^\top\bm\phi_j\ne0$), directly excited ($f_j\ne0$) mode; a primary pole that coincides with a subharmonic pole of another mode, $\omega_j=\omega_k/n$, requires the joint balance of both modes. The impulse at a primary resonance is therefore finite, not suppressed; whether it is large or small compared with the peaks near impact resonances depends on the modal forcing.
 \end{enumerate}
 
 \begin{table}[!htbp]
@@ -873,7 +956,7 @@ beam damping $\zeta_b$ & 0.2--2\% & pivot damping & 0.2--2\% \\
 \end{table}
 
 \subsection{One-to-one matching of zeros and impulse maxima}
-For every interval between consecutive poles $f_j/n$ of the load-corrected $G_0$ (contact-active modes only; no coincident poles occurred) in the band $[0.6\min f_j,1.3\max f_j]$, the zero of $G_0$ was found by bracketed root finding between the two poles. The monotonicity of $G_0$ was verified on 400 points in every one of the 2447 intervals. The upper-branch impulse was evaluated on 80 points per interval, and every local maximum was refined by bounded maximization. Each zero was matched to the nearest interior maximum in its own interval, and the offset is reported relative to the interval width (local pole spacing) as well as to the frequency (\code{s10\_resonance\_matching.py}). The forcing was $A=3$~m/s$^2$ (small $r$) and, for comparison, 0.3~m/s$^2$. The earlier statistic ``a maximum within 15\% of the frequency'' was too lenient where poles are dense and is replaced by Table~\ref{tab:matching}.
+For every interval between consecutive poles $f_j/n$ of the load-corrected $G_0$ (contact-active modes only; no coincident poles occurred) in the band $[0.6\min f_j,1.3\max f_j]$, the zero of $G_0$ was found by bracketed root finding between the two poles. The monotonicity of $G_0$ was verified on 400 points in every one of the 2447 intervals. The upper-branch impulse was evaluated on 80 points per interval, and every local maximum was refined by bounded maximization. Each zero was matched to the nearest interior maximum in its own interval, and the offset is reported relative to the interval width (local pole spacing) as well as to the frequency (\code{s10\_resonance\_matching.py}). The forcing was $A=3$~m/s$^2$ (small $r$) and, for comparison, 0.3~m/s$^2$. Offsets are measured in units of the interval width because a tolerance relative to the frequency is too lenient where poles are dense.
 
 \begin{table}[!htbp]
 \caption{Matching of the 2447 zeros of $G_0$ to impulse maxima in their own pole interval, by the type of the bounding poles: share of zeros with a maximum, median and 90th percentile of the offset in units of the interval width, median offset relative to the frequency, and share of matched maxima realized by a stable admissible period-one orbit (\code{s10b\_matched\_validity.py}). Values at $A=3$~m/s$^2$; at 0.3~m/s$^2$ in brackets.}
@@ -890,14 +973,14 @@ all & 2447 & 80\% (76\%) & 0.112 (0.363) & 2.2\% & 13\% (17\%) \\
 \end{ruledtabular}
 \end{table}
 
-\emph{Damped zeros.} The damped $G$ crosses zero with positive slope in 56\% of the intervals (median $\Lambda=0.16$ at the crossing) and with negative slope, near poles, 823 times (median $\Lambda=1.5$), as Sec.~\ref{sec:poles} predicts. Where a positive-slope damped zero exists, 96\% of the intervals have an impulse maximum, at a median distance of 0.075 interval widths from that zero; where damping has removed it, 60\% still do. \emph{Saturation.} The matched maxima lie closer to the saturation points (median 0.079 widths) than to the zeros of $G_0$ (0.112), and the median of $\Phi$ at the maxima is 0.96. \emph{Clustering.} Per system, the median share of matched zeros is 86\% and the median of the per-system median offset 0.10 widths (90th percentile 0.20), so the pooled statistics are not dominated by a few designs. \emph{Realization.} Most maxima in intervals bounded by subharmonics are not realized: a period-one orbit at such a frequency spends several natural periods between impacts and would cross the stop, so it is inadmissible (admissible in 7--10\% of these intervals), and multi-impact motion takes over. In the highest interval, 52\% (67\%) are realized.
+\emph{Damped zeros.} The damped $G$ crosses zero with positive slope in 56\% of the intervals (median $\Lambda=0.16$ at the crossing) and with negative slope, near poles, 823 times (median $\Lambda=1.5$), as Sec.~\ref{sec:poles} predicts. Where a positive-slope damped zero exists, 96\% of the intervals have an impulse maximum, at a median distance of 0.075 interval widths from that zero; where damping has removed it, 60\% still do. \emph{Saturation.} The matched maxima lie closer to the saturation points (median 0.079 widths) than to the zeros of $G_0$ (0.112), and the median of $\Phi$ at the maxima is 0.96. \emph{Clustering.} Per system, the median share of matched zeros is 86\% and the median of the per-system median offset 0.10 widths (90th percentile 0.20), so the pooled statistics are not dominated by a few designs. \emph{Realization.} The shares in the last column of Table~\ref{tab:matching} are fractions of the matched maxima (1956 at $A=3$~m/s$^2$, 1870 at 0.3~m/s$^2$), not of all intervals. Most maxima in intervals bounded by subharmonics are not realized: a period-one orbit at such a frequency spends several natural periods between impacts and would cross the stop, so it is inadmissible (admissible in 7--10\% of these intervals), and multi-impact motion takes over. In the highest interval, 52\% (67\%) are realized. \emph{Interpretation.} The zeros of $G_0$ and the impulse maxima are spectral properties: they say where the memory of earlier impacts can close the gap and saturate the impulse. Whether period-one motion realizes them is a dynamical question of admissibility and stability, and over these designs the answer is positive for only 13\% (17\%) of the matched maxima. Spectral impact resonances are therefore far more common than realizable ones, and resonance design from the spectrum of the contact alone overestimates the usable resonances, most strongly in intervals bounded by subharmonics.
 
 \subsection{Restitution across designs}
 Over 15\,381 (design, variant, frequency) points, the median of $J(0.95)/J(0.5)$ is 1.54 for $|K|<0.3$, 1.36 for $0.3\le|K|<1$, 1.09 for $1\le|K|<3$, 1.021 for $3\le|K|<10$ and 1.002 for $|K|\ge10$ (Fig.~\ref{fig:gen}b). The ratio is not a function of $|K|$ alone: by Eq.~\eqref{eq:ratio} it also depends on $\Lambda$, on $r$ and on the sign of $K$, which explains the scatter below $|K|\approx3$. Across 24 period-one runs of the full model on random designs the median power error of the closed form is 0.11\% and the maximum 10.8\%; the maximum occurs at a design whose orbit lies near an admissibility boundary.
 
 \begin{figure}[!htbp]
 \includegraphics[width=0.85\textwidth]{figures/s8_generality.pdf}
-\caption{Random designs. (a) Relative distance between impulse maxima and the nearest load-corrected zero of $G_0$ (superseded by Table~\ref{tab:matching}). (b) Restitution ratio $J(0.95)/J(0.5)$ at the zeros of $G_0$ and at off-resonance points with $|K|\ge5$.}
+\caption{Random designs. (a) Distance, relative to the frequency, between impulse maxima and the nearest load-corrected zero of $G_0$, pooled over all intervals; Table~\ref{tab:matching} gives the one-to-one matching in units of the interval width. (b) Restitution ratio $J(0.95)/J(0.5)$ at the zeros of $G_0$ and at off-resonance points with $|K|\ge5$.}
 \label{fig:gen}
 \end{figure}
 
@@ -948,7 +1031,7 @@ The single-mode beam was replaced by an Euler--Bernoulli finite-element model wi
 
 \emph{Results.} The fundamental agrees with the Ritz model within 0.4\% (1.821 against 1.827~Hz with $m_2$, 4.080 against 4.080~Hz without); the second beam mode lies at 87--89~Hz. The results are mesh-converged: with 8, 16 and 32 elements the frozen peak is 166.63, 166.59 and 166.56~$\mu$W, and the impulsive mass converges at first order in the element size, as expected for a point contact. Table~\ref{tab:fe} lists the peak power at three forcing amplitudes, i.e., at gap ratios that differ by a factor of 100 (Sec.~\ref{sec:similarity}), for the Ritz beam, the full FE beam and the FE beam projected on its first mode.
 
-\emph{Mechanism.} The higher modes act through the impact-damping number. A point impact gives the higher modes the kinetic energy $\tfrac12J^2p_h$, with $p_h$ their contact participation, and they ring down within one forcing period (the second mode completes about 26 cycles between impacts). By Proposition~S2 this energy appears in $\Lambda$, which rises by about $\tfrac12m_*p_h$, and $J_{\rm env}\propto m_*/b$ falls accordingly. For the removed variant ($m_*p_h=0.028$), at 3.36~Hz and small $r$, the FE beam has $\Lambda=0.0869$ against 0.0753 for its first mode alone, so $b$ is 8.9\% larger; together with the 2.8\% smaller $m_*$, $J_{\rm env}$ is 10.7\% smaller, and the peak power 20--23\% smaller than with the first mode alone and 12--15\% smaller than with the Ritz beam, at every amplitude. The electrical coefficient $C$ of Sec.~\ref{sec:energy} changes by less than 5\%, so the reduction comes from the impulse, not from the electrical conversion. Raising the damping ratio of the second mode from 1\% to 10\% leaves $\Lambda$ almost unchanged (0.0859), because the energy decays within a period in both cases; this is why the peak changes little with that damping (Table~\ref{tab:fe}). For the frozen variant ($m_*p_h=0.005$) the changes stay below 3\%. The earlier attribution of the removed-variant difference to an existence boundary was incorrect: the difference persists when the peak is interior ($r=0.011$).
+\emph{Mechanism.} The higher modes act through the impact-damping number. A point impact gives the higher modes the kinetic energy $\tfrac12J^2p_h$, with $p_h$ their contact participation, and they ring down within one forcing period (the second mode completes about 26 cycles between impacts). By Proposition~S2 this energy appears in $\Lambda$, which rises by about $\tfrac12m_*p_h$, and $J_{\rm env}\propto m_*/b$ falls accordingly. For the removed variant ($m_*p_h=0.028$), at 3.36~Hz and small $r$, the FE beam has $\Lambda=0.0869$ against 0.0753 for its first mode alone, so $b$ is 8.9\% larger; together with the 2.8\% smaller $m_*$, $J_{\rm env}$ is 10.7\% smaller, and the peak power 20--23\% smaller than with the first mode alone and 12--15\% smaller than with the Ritz beam, at every amplitude. The electrical coefficient $C$ of Sec.~\ref{sec:energy} changes by less than 5\%, so the reduction comes from the impulse, not from the electrical conversion. Raising the damping ratio of the second mode from 1\% to 10\% leaves $\Lambda$ almost unchanged (0.0859), because the energy decays within a period in both cases; this is why the peak changes little with that damping (Table~\ref{tab:fe}). For the frozen variant ($m_*p_h=0.005$) the changes stay below 3\%. The difference persists when the peak is interior ($r=0.011$), so it is not an effect of an existence boundary.
 
 \begin{table}[!htbp]
 \caption{Peak power of the stable admissible period-one orbit ($\mu$W, frequency in Hz) for the Ritz beam, the 16-element FE beam and the FE beam projected on its first mode, and the impact-damping number at the peak (\code{studies/s7c\_fe\_small\_gap.py}). The gap ratio at the peak is given for the Ritz beam.}

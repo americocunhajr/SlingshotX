@@ -1,13 +1,16 @@
 # SlingshotX-1.0
 
+Author: Americo Cunha Jr (americo@lncc.br), LNCC and UERJ, Brazil. MIT License.
+
 Reference implementation of the model and theory behind **SlingshotX**: a driven
 hammer pendulum strikes the tip of an upright, gravity-loaded piezoelectric
 bimorph, and a second pendulum hangs from that tip. The code supports a theory of
 impact-mediated energy transfer from a driven striker into a multi-mode
 electromechanical receiver (closed-form and multi-impact periodic orbits, the
-geometry and branches of the impulse, restitution law and elasticity, energy and
-power identities, impact resonances), with robustness, accessibility and
-convergence checks. The Python package is
+geometry and branches of the impulse, restitution law and its geometric and
+dissipative factors, energy and power identities, conversion bound, impact
+resonances), with robustness, accessibility and convergence checks. The Python
+package is
 imported as `slingshot`.
 
 ```
@@ -17,14 +20,14 @@ src/slingshot/
   model.py        equations of motion, per-subsystem energy ledger, Newton impact law, friction
   simulate.py     event-driven integrator (impacts, persistent contact, chattering)
   linear.py       linearisation, closed-form period-one orbits, impulse branches and
-                  restitution elasticity, energy and power decompositions, primary-resonance
-                  limit, multi-impact periodic orbits, impact resonances (short-circuit and
-                  load-corrected), capture bound
+                  restitution elasticity, energy and power decompositions, conversion
+                  factor, primary-resonance limit, multi-impact periodic orbits, impact
+                  resonances (short-circuit and load-corrected), capture bound
   compliant.py    Hunt-Crossley (Flores) Hertz contact and its event-driven integrator
   fe.py           finite-element receiver (Hermite beam, geometric stiffness, Rayleigh
                   damping, optional modal truncation) as a LinearSystem
   diagnostics.py  impact statistics, theory curves, validity checks
-tests/            93 verification tests (pytest)
+tests/            99 verification tests (pytest)
 scripts/run_baseline.py   baseline run of the three variants + figures (writes results/)
 scripts/export_web_model.py  linearised model and reference orbits for the web simulator
 studies/          s1 frequency sweep, s2 restitution, s3 gating decomposition, s4 figures,
@@ -36,6 +39,7 @@ studies/          s1 frequency sweep, s2 restitution, s3 gating decomposition, s
                   s10/s10b one-to-one matching of resonances and impulse maxima and its
                   realisation, s11 numerical checks (accounting, admissibility, adaptive
                   steady state, basins, tolerance, Floquet multipliers, strain feasibility)
+                  s12 fold-induced amplification, conversion factor, saturation vs backbone
 studies/out/      saved outputs of every study (JSON data, PDF and PNG figures)
 figures/          make_figures.py (Figs. 2-3 of the Letter, Fig. S4, and the orbit data of
                   Fig. 1 from studies/out) and fig1_device.tex (Fig. 1, TikZ/pgfplots)

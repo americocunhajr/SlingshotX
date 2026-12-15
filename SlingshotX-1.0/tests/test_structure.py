@@ -1,3 +1,11 @@
+# ------------------------------------------------------------------------------
+# SlingshotX: Slingshot eXploration of Impact-Driven Energy Transfer
+# Author: Americo Cunha Jr <americo@lncc.br>
+#         LNCC (Petropolis) and UERJ (Rio de Janeiro), Brazil
+# Copyright (c) 2026 Americo Cunha Jr. Released under the MIT License (see LICENSE).
+# https://github.com/americocunhajr/SlingshotX
+# ------------------------------------------------------------------------------
+
 """Impulse structure, restitution elasticity, energy and power identities, poles."""
 
 from __future__ import annotations
@@ -10,7 +18,9 @@ import pytest
 
 from slingshot import Model, NoExcitation, design_baseline
 from slingshot.linear import (
+    conversion_factor,
     energy_decomposition,
+    impulse_power_coefficient,
     impulse_structure,
     linearize,
     memory,
@@ -124,3 +134,27 @@ def test_damped_memory_at_conservative_pole():
     w, p = undamped_modes(lin)
     j = int(np.argmin(np.abs(w - abs(lam[k]))))
     assert Lam == pytest.approx(lin.m_eff * p[j] / (2 * math.pi * zeta), rel=0.02)
+
+
+@pytest.mark.parametrize("internal", ["free", "frozen", "none"])
+def test_conversion_factor_bound(internal):
+    """0 <= eta_imp <= 1 over the band; C agrees with the power decomposition."""
+    lin = lin_of(internal)
+    for f in np.linspace(1.0, 4.2, 33):
+        c = conversion_factor(lin, 2 * math.pi * f)
+        assert c["Lambda_r"] >= 0.0
+        assert -1e-12 <= c["eta_imp"] <= 1.0 + 1e-9
+    om = 2 * math.pi * 2.2
+    orb = period_one_orbits(lin, 0.1, om)
+    if orb:
+        pd = power_decomposition(lin, orb[0])
+        assert math.isclose(pd["C"], impulse_power_coefficient(lin, om), rel_tol=1e-9)
+
+
+@pytest.mark.parametrize("internal", ["free", "frozen", "none"])
+def test_conversion_factor_lossless_receiver(internal):
+    """Without mechanical damping in the receiver, all absorbed energy reaches the load."""
+    dev = replace(design_baseline(), zeta_beam=0.0, zeta_internal=0.0)
+    lin = linearize(Model(dev, NoExcitation(), internal=internal))
+    for f in (1.3, 2.1, 3.3):
+        assert math.isclose(conversion_factor(lin, 2 * math.pi * f)["eta_imp"], 1.0, rel_tol=1e-6)

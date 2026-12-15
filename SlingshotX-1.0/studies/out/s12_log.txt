@@ -1,0 +1,45 @@
+# ------------------------------------------------------------------------------
+# SlingshotX: Slingshot eXploration of Impact-Driven Energy Transfer
+# Author: Americo Cunha Jr <americo@lncc.br>
+#         LNCC (Petropolis) and UERJ (Rio de Janeiro), Brazil
+# Copyright (c) 2026 Americo Cunha Jr. Released under the MIT License (see LICENSE).
+# https://github.com/americocunhajr/SlingshotX
+# ------------------------------------------------------------------------------
+removed variant, 3.25 Hz, A=0.1: impact-free power 0.578 uW
+ e     J[mNs]   j     psi    1+K2-r2  P_f    -2JB    J2C     P[uW]  valid  E    dlnJ/de
+0.35  no impacting orbit (1+K2-r2=-0.014)
+0.40  0.2265 0.449  -26.7  0.0105  0.578  -1.222   0.888   0.243 True   4.39  7.916
+0.45  0.3067 0.555  -33.7  0.0406  0.578  -1.554   1.628   0.651 True   2.75  5.076
+0.50  0.3869 0.638  -39.7  0.0777  0.578  -1.831   2.591   1.338 True   2.29  4.327
+0.60  0.5754 0.781  -51.3  0.1818  0.578  -2.260   5.729   4.047 True   1.83  3.698
+0.70  0.8178 0.899  -64.0  0.3506  0.578  -2.346  11.575   9.807 True   1.52  3.353
+0.80  1.1261 0.980  -78.4  0.6434  0.578  -1.690  21.947  20.835 True   1.22  3.040
+0.90  1.4986 0.996  -94.9  1.2016  0.578   0.267  38.864  39.709 True   0.91  2.657
+0.95  1.7015 0.970 -104.0  1.6843  0.578   1.881  50.106  52.565 True   0.75  2.419
+frozen_resonance J(0.95)/J(0.4) = 2.088  P(0.95)/P(0.4) = 2.464  share eps/b at 0.8 = 0.229  E(0.8)=1.064
+removed_off J(0.95)/J(0.4) = 1.034  P(0.95)/P(0.4) = 1.062  share eps/b at 0.8 = 0.205  E(0.8)=0.038
+frozen_off J(0.95)/J(0.4) = 1.015  P(0.95)/P(0.4) = 1.013  share eps/b at 0.8 = 0.162  E(0.8)=0.022
+removed_fold J(0.95)/J(0.4) = 7.512  P(0.95)/P(0.4) = 215.9  J2C ratio 56.4  share eps/b at 0.4,0.8: 0.758 0.448
+eta_imp free: min 0.249 max 0.745 median 0.349
+   f=1.75: eta=0.641 Lambda_r=0.445
+   f=2.1: eta=0.369 Lambda_r=0.144
+   f=2.15: eta=0.362 Lambda_r=0.107
+   f=3.2: eta=0.316 Lambda_r=0.131
+   f=3.21: eta=0.315 Lambda_r=0.125
+eta_imp frozen: min 0.573 max 0.787 median 0.723
+   f=1.75: eta=0.787 Lambda_r=1.166
+   f=2.1: eta=0.768 Lambda_r=0.522
+   f=2.15: eta=0.764 Lambda_r=0.384
+   f=3.2: eta=0.665 Lambda_r=0.034
+   f=3.21: eta=0.664 Lambda_r=0.033
+eta_imp none: min 0.577 max 0.659 median 0.632
+   f=1.75: eta=0.621 Lambda_r=0.138
+   f=2.1: eta=0.638 Lambda_r=2.217
+   f=2.15: eta=0.630 Lambda_r=1.749
+   f=3.2: eta=0.634 Lambda_r=0.096
+   f=3.21: eta=0.635 Lambda_r=0.097
+backbone frozen A=0.1: f_sat=2.0880 G=-3.9115e-01 G0=-2.7270e-01 rel diff -0.303; conservative backbone at 2.0821 Hz (-0.28%), Lambda=0.206
+backbone frozen A=0.3: f_sat=2.1019 G=-1.2473e-01 G0=6.7878e-03 rel diff -1.054; conservative backbone at 2.0953 Hz (-0.31%), Lambda=0.190
+backbone none A=0.1: f_sat=3.2272 G=-8.5057e-01 G0=-5.0825e-01 rel diff -0.402; conservative backbone at 3.1748 Hz (-1.62%), Lambda=0.066
+backbone none A=0.3: f_sat=3.3235 G=-3.1248e-01 G0=1.1854e-01 rel diff -1.379; conservative backbone at 3.2575 Hz (-1.99%), Lambda=0.076
+example K=0, Lambda=10, e=0.8: dlnJ/de = 0.030693677102516883
