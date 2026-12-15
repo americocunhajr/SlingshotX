@@ -118,8 +118,6 @@ If you use **SlingshotX** in your research, please cite the following publicatio
 
 <img src="logo/faperj.png" width="20%"> &nbsp; &nbsp; <img src="logo/cnpq.png" width="20%"> &nbsp; &nbsp; <img src="logo/capes.png" width="10%">
 
-This work was also supported by the National Institute of Science and Technology – Smart Structures in Engineering (INCT-EIE), funded by CNPq under grant 406148/2022-8, and by the Minas Gerais State Research Support Foundation (FAPEMIG).
-
 ### Contact
 For any questions or further information, please contact the author at:
 
