@@ -1100,25 +1100,25 @@ $m_2$ removed & 23 $\mu$W at 3.20 Hz (1) & 0.30 Hz & 212 $\mu$W at 3.30 Hz (1) &
 \label{sec:repro}
 %===========================================================================
 
-Code, data and manuscript sources are in the public repository SlingshotX~\cite{code}, released under the MIT license. \code{SlingshotX-1.0} holds the Python package \code{slingshot}, its tests, the study scripts with their saved outputs (including the unsuccessful and rejected cases: every simulation, every theory point and its admissibility and stability flags are stored), and the scripts that regenerate the figures of the Letter. The package requires NumPy, SciPy and Matplotlib (with a LaTeX installation for the figures; Fig.~1 is a TikZ/pgfplots source); the results were obtained with Python 3.13, NumPy 2.5, SciPy 1.18 and Matplotlib 3.11 on two CPU cores. Solver tolerances are given in Sec.~\ref{sec:numerics}. Paths below are relative to \code{SlingshotX-1.0}.
+Code and data are in the public repository SlingshotX~\cite{code}, released under the MIT license. \code{SlingshotX-1.0} holds the Python package \code{slingshot}, its tests, the study scripts with their saved outputs (including unsuccessful and rejected cases), and the scripts that regenerate the figures of the Letter. The package requires NumPy, SciPy and Matplotlib (with a LaTeX installation for the figures; Fig.~1 is a TikZ/pgfplots source); the results were obtained with Python 3.13, NumPy 2.5, SciPy 1.18 and Matplotlib 3.11 on two CPU cores. Solver tolerances are given in Sec.~\ref{sec:numerics}. Paths below are relative to \code{SlingshotX-1.0}.
 
 \begin{ruledtabular}
 \begin{tabular}{p{0.36\linewidth}p{0.56\linewidth}}
 \code{src/slingshot/params.py} & components, derived quantities, dimensionless groups, baseline design \\
 \code{src/slingshot/model.py} & equations of motion, energy ledger, impact law, friction \\
 \code{src/slingshot/simulate.py} & event-driven integrator (impacts, persistent contact, chattering) \\
-\code{src/slingshot/linear.py} & linearization, period-one orbits, impulse branches, energy and power decompositions, multi-impact orbits, impact resonances, loaded modes \\
+\code{src/slingshot/linear.py} & linearization, periodic orbits, impulse branches, energy, resonances \\
 \code{src/slingshot/compliant.py} & Hertzian contact law and its integrator \\
 \code{src/slingshot/fe.py} & finite-element receiver \\
 \code{tests/} & the verification tests of Table~\ref{tab:tests} \\
-\code{studies/s1}--\code{s11} & the studies of Table~\ref{tab:map} \\
+\code{studies/s1}--\code{s12} & the studies of Table~\ref{tab:map} \\
 \code{studies/out/} & saved outputs of every study (JSON data, PDF and PNG figures) \\
 \code{figures/make\_figures.py}, \code{figures/fig1\_device.tex} & Figs.~1--3 of the Letter and Figs.~S4--S5, from the saved outputs \\
 \end{tabular}
 \end{ruledtabular}
 
-\medskip
-To reproduce the results, run from \code{SlingshotX-1.0}: \code{pip install -e ".[dev]"}, then \code{pytest}, then \code{python studies/<name>.py} for each study. The frequency sweep takes about 3~min, the robustness study about 5~min, the random-design studies about 25~min and the numerical checks about 20~min on two cores. Random draws use fixed seeds (20261212 for the designs, 7 and 11 for the initial states). Every simulation stores its energy-ledger residual, so any run can be audited after the fact.
+\smallskip
+To reproduce the results, run \code{pip install -e ".[dev]"}, \code{pytest} and \code{python studies/<name>.py} in \code{SlingshotX-1.0} (3--25~min per study on two cores; fixed seeds 20261212 for the designs, 7 and 11 for the initial states).
 
 \FloatBarrier
 \bibliography{references,letter_extra}

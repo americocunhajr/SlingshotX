@@ -12,10 +12,10 @@
   const MODEL = window.SLINGSHOT_MODEL;
   const GEOM = MODEL.geometry;
   const C = {
-    ink: '#1c2430', graphite: '#5e6875', rule: '#d8dce1', grid: '#e1e5e9', panel: '#f2f4f6',
-    cobalt: '#2f5bd3', orange: '#c2620a', green: '#0f8a5f', pzt: '#f2a65a', pztd: '#c96f1e',
-    flash: '#e3a008', steel: '#8e9aa6', steeld: '#4c5a68', frame: '#3d4752', base: '#c9ced4',
-    shim: '#6e7781', pad: '#2a2f35', white: '#ffffff',
+    ink: '#e6ebf1', graphite: '#9aa6b2', rule: '#2c3743', grid: '#222b35', panel: '#161d26',
+    plot: '#10161d', cobalt: '#6a8ef5', orange: '#e07e2b', green: '#24a878', pzt: '#f2a65a',
+    pztd: '#c96f1e', flash: '#e3a008', steel: '#8e9aa6', steeld: '#7b8896', frame: '#5c6874',
+    base: '#c9ced4', shim: '#9aa3ad', pad: '#0b0f13', white: '#ffffff', neutral: '#7f8b98',
   };
   const SANS = '"Archivo", system-ui, sans-serif';
   const SERIF = '"Source Serif 4", Georgia, serif';
@@ -133,7 +133,7 @@
     const X = (x) => rect.x + (x - xr[0]) / (xr[1] - xr[0]) * rect.w;
     const Y = (y) => rect.y + rect.h - (y - yr[0]) / (yr[1] - yr[0]) * rect.h;
     ctx.save();
-    ctx.fillStyle = C.white; ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+    ctx.fillStyle = C.plot; ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
     ctx.font = `11.5px ${SANS}`; ctx.fillStyle = C.graphite; ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
     const yt = o.yticks || niceTicks(yr[0], yr[1], o.ny || 4);
     const ys = yt.length > 1 ? yt[1] - yt[0] : 1;
@@ -184,7 +184,7 @@
     // ground and rollers
     ctx.save();
     ctx.beginPath(); ctx.rect(X(0.05), Y(-0.40), L(7.1), L(0.22)); ctx.clip();
-    ctx.strokeStyle = 'rgba(94,104,117,0.5)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(154,166,178,0.45)'; ctx.lineWidth = 1;
     for (let gx = 0.05 - 0.3; gx < 7.2; gx += 0.12) { ctx.beginPath(); ctx.moveTo(X(gx), Y(-0.62)); ctx.lineTo(X(gx + 0.22), Y(-0.40)); ctx.stroke(); }
     ctx.restore();
     ctx.strokeStyle = C.graphite; ctx.lineWidth = 1.2;
@@ -297,7 +297,7 @@
     // gap dimension
     const padR = tx + 0.66, bobL = bx1 - 0.33;
     const gapNow = -sim.delta(z) * 1e3;
-    ctx.strokeStyle = 'rgba(94,104,117,0.75)'; ctx.lineWidth = 0.8;
+    ctx.strokeStyle = 'rgba(170,180,192,0.8)'; ctx.lineWidth = 0.8;
     ctx.beginPath(); ctx.moveTo(X(padR), Y(4.43)); ctx.lineTo(X(padR), Y(3.92)); ctx.moveTo(X(bobL), Y(4.40)); ctx.lineTo(X(bobL), Y(3.92)); ctx.stroke();
     if (bobL - padR > 0.05) { ctx.lineWidth = 1; dimArrow(ctx, X(padR), X(bobL), Y(4.0)); }
     ctx.font = `${Math.max(11, L(0.155))}px ${SANS}`; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
@@ -346,7 +346,7 @@
     ctx.lineTo(xb - hl * ux + hl * 0.55 * uy, yb - hl * uy - hl * 0.55 * ux); ctx.closePath(); ctx.fill();
   }
   function dimArrow(ctx, xa, xb, y) {
-    ctx.fillStyle = 'rgba(94,104,117,0.9)'; ctx.strokeStyle = 'rgba(94,104,117,0.9)';
+    ctx.fillStyle = 'rgba(170,180,192,0.9)'; ctx.strokeStyle = 'rgba(170,180,192,0.9)';
     arrow(ctx, (xa + xb) / 2, y, xa, y, 5); arrow(ctx, (xa + xb) / 2, y, xb, y, 5);
   }
   function recentVmax() {
@@ -411,7 +411,7 @@
     const cx0 = m + 8, cy0 = m;
     const X = (x) => cx0 + (x - xmin) * sc, Y = (y) => cy0 + (ymax - y) * sc;
     const rect = { x: X(xmin), y: Y(ymax), w: (xmax - xmin) * sc, h: (ymax - ymin) * sc };
-    ctx.fillStyle = C.white; ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+    ctx.fillStyle = C.plot; ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
     ctx.strokeStyle = C.rule; ctx.strokeRect(rect.x + 0.5, rect.y + 0.5, rect.w - 1, rect.h - 1);
     clip(ctx, rect);
     ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
@@ -419,11 +419,11 @@
     ctx.strokeStyle = C.graphite; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(X(0), Y(0), sc, 0, TWO_PI); ctx.stroke();
     // shade j <= 0 (no approach, no impact)
-    ctx.fillStyle = 'rgba(94,104,117,0.06)'; ctx.fillRect(rect.x, Y(0), rect.w, Y(ymin) - Y(0));
+    ctx.fillStyle = 'rgba(154,166,178,0.06)'; ctx.fillRect(rect.x, Y(0), rect.w, Y(ymin) - Y(0));
     ctx.strokeStyle = C.ink; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(X(r + K * ymin), Y(ymin)); ctx.lineTo(X(r + K * ymax), Y(ymax)); ctx.stroke();
     if (isFinite(st.Jenv) && st.Jenv > 0) {
-      ctx.fillStyle = 'rgba(94,104,117,0.55)';
+      ctx.fillStyle = 'rgba(154,166,178,0.6)';
       for (const im of sim.impacts.slice(-16)) { const j = im.J / st.Jenv; ctx.beginPath(); ctx.arc(X(r + K * j), Y(j), 4.5, 0, TWO_PI); ctx.fill(); }
     }
     const pt = (j, color) => {
@@ -431,8 +431,8 @@
       ctx.setLineDash([3, 3]); ctx.strokeStyle = color; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(X(0), Y(j)); ctx.lineTo(X(r + K * j), Y(j)); ctx.stroke(); ctx.setLineDash([]);
       ctx.beginPath(); ctx.arc(X(r + K * j), Y(j), 6, 0, TWO_PI);
-      if (j > 0) { ctx.fillStyle = color; ctx.strokeStyle = C.white; ctx.lineWidth = 2; ctx.fill(); ctx.stroke(); }
-      else { ctx.fillStyle = C.white; ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.fill(); ctx.stroke(); }
+      if (j > 0) { ctx.fillStyle = color; ctx.strokeStyle = C.plot; ctx.lineWidth = 2; ctx.fill(); ctx.stroke(); }
+      else { ctx.fillStyle = C.plot; ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.fill(); ctx.stroke(); }
     };
     pt(st.jL, C.orange); pt(st.jU, C.cobalt);
     ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(X(r), Y(0), 4, 0, TWO_PI); ctx.fill();
@@ -449,12 +449,12 @@
     };
     const dotk = (color, hollow) => (x, y) => {
       ctx.beginPath(); ctx.arc(x, y, 5, 0, TWO_PI);
-      if (hollow) { ctx.fillStyle = C.white; ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.fill(); ctx.stroke(); } else { ctx.fillStyle = color; ctx.fill(); }
+      if (hollow) { ctx.fillStyle = C.plot; ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.fill(); ctx.stroke(); } else { ctx.fillStyle = color; ctx.fill(); }
     };
     ctx.font = `11.5px ${SANS}`;
     if (isFinite(st.jU)) key(dotk(C.cobalt, !(st.jU > 0)), `j₊ = ${minus(sig(st.jU, 3))}`);
     if (isFinite(st.jL)) key(dotk(C.orange, !(st.jL > 0)), `j₋ = ${minus(sig(st.jL, 3))}`);
-    key(dotk('rgba(94,104,117,0.55)', false), 'simulated');
+    key(dotk('rgba(154,166,178,0.6)', false), 'simulated');
     if ((isFinite(st.jU) && st.jU <= 0) || (isFinite(st.jL) && st.jL <= 0)) {
       if (!side) { lx = rect.x; ly += 18; }
       ctx.fillStyle = C.graphite; ctx.fillText('hollow: j ≤ 0, not an impact', lx, ly);
@@ -480,11 +480,11 @@
     clip(ctx, rect);
     ctx.strokeStyle = C.ink; ctx.setLineDash([4, 3]); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(a.X(0), rect.y); ctx.lineTo(a.X(0), rect.y + rect.h); ctx.stroke(); ctx.setLineDash([]);
-    ctx.strokeStyle = 'rgba(47,91,211,0.35)'; ctx.lineWidth = 1.5; ctx.beginPath();
+    ctx.strokeStyle = 'rgba(106,142,245,0.45)'; ctx.lineWidth = 1.5; ctx.beginPath();
     pts.forEach(([x, y], k) => (k ? ctx.lineTo(a.X(x), a.Y(y)) : ctx.moveTo(a.X(x), a.Y(y)))); ctx.stroke();
     sp.forEach(([x, y], k) => {
       const al = 0.15 + 0.85 * (k + 1) / sp.length;
-      ctx.fillStyle = `rgba(28,36,48,${al})`; ctx.beginPath(); ctx.arc(a.X(x), a.Y(y), k === sp.length - 1 ? 4.5 : 3, 0, TWO_PI); ctx.fill();
+      ctx.fillStyle = `rgba(230,235,241,${al})`; ctx.beginPath(); ctx.arc(a.X(x), a.Y(y), k === sp.length - 1 ? 4.5 : 3, 0, TWO_PI); ctx.fill();
     });
     ctx.restore();
   }
@@ -506,7 +506,7 @@
     for (const o of orbs) {
       const col = o.branch === 'upper' ? C.cobalt : C.orange;
       for (const [re, im] of o.mult) {
-        ctx.fillStyle = col; ctx.strokeStyle = C.white; ctx.lineWidth = 2;
+        ctx.fillStyle = col; ctx.strokeStyle = C.plot; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(a.X(re), a.Y(im), 5.5, 0, TWO_PI); ctx.fill(); ctx.stroke();
       }
     }
@@ -606,12 +606,12 @@
     };
     // envelope
     clip(ctx, r1);
-    ctx.strokeStyle = '#9aa3ad'; ctx.lineWidth = 1.5; ctx.beginPath();
+    ctx.strokeStyle = C.neutral; ctx.lineWidth = 1.5; ctx.beginPath();
     rows.forEach((r, k) => (k ? ctx.lineTo(a1.X(r.f), a1.Y(r.Jenv * 1e3)) : ctx.moveTo(a1.X(r.f), a1.Y(r.Jenv * 1e3)))); ctx.stroke();
     ctx.restore();
     // simulated sweep
     clip(ctx, r1);
-    ctx.fillStyle = 'rgba(94,104,117,0.75)';
+    ctx.fillStyle = 'rgba(154,166,178,0.8)';
     for (const p of ss) for (const J of p.J) { ctx.beginPath(); ctx.arc(a1.X(p.f), a1.Y(J * 1e3), 2.2, 0, TWO_PI); ctx.fill(); }
     ctx.restore();
     clip(ctx, r2);
@@ -635,7 +635,7 @@
     ctx.restore();
     // impact-free power where it exists (r > 1)
     clip(ctx, r2);
-    ctx.strokeStyle = '#9aa3ad'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = C.neutral; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
     let on = false; ctx.beginPath();
     for (const r of rows) {
       if (r.r > 1) { const px = a2.X(r.f), py = a2.Y(r.Pfree * 1e6); if (on) ctx.lineTo(px, py); else ctx.moveTo(px, py); on = true; } else on = false;
@@ -659,8 +659,8 @@
     const seg = (color, dash, lw = 2) => (x, y) => { ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 18, y); ctx.stroke(); ctx.setLineDash([]); };
     item(seg(C.cobalt, []), 'upper branch');
     item(seg(C.orange, []), 'lower branch');
-    item(seg('#9aa3ad', [], 1.5), 'envelope J_env');
-    item(seg('#9aa3ad', [5, 4], 1.5), 'impact-free power');
+    item(seg(C.neutral, [], 1.5), 'envelope J_env');
+    item(seg(C.neutral, [5, 4], 1.5), 'impact-free power');
     item((x, y) => diamond(ctx, x + 9, y, 5), 'saturation');
     if (ss.length) {
       item((x, y) => { ctx.fillStyle = C.graphite; ctx.beginPath(); ctx.arc(x + 9, y, 3.2, 0, TWO_PI); ctx.fill(); }, 'from rest: settled period one');
@@ -670,7 +670,7 @@
     if (sweepHover && rows.length) {
       const f = F0 + (sweepHover.x - r1.x) / r1.w * (F1 - F0);
       if (f >= F0 && f <= F1) {
-        ctx.strokeStyle = 'rgba(28,36,48,0.35)'; ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(230,235,241,0.35)'; ctx.lineWidth = 1;
         for (const rect of [r1, r2]) { ctx.beginPath(); ctx.moveTo(sweepHover.x + 0.5, rect.y); ctx.lineTo(sweepHover.x + 0.5, rect.y + rect.h); ctx.stroke(); }
         const row = rows.reduce((b, r) => (Math.abs(r.f - f) < Math.abs(b.f - f) ? r : b), rows[0]);
         const lines = [`<b>${row.f.toFixed(3)} Hz</b>`];
@@ -693,7 +693,7 @@
     cSweep.layout = r1;
   }
   function diamond(ctx, x, y, r) {
-    ctx.fillStyle = C.ink; ctx.strokeStyle = C.white; ctx.lineWidth = 1.5;
+    ctx.fillStyle = C.ink; ctx.strokeStyle = C.plot; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath(); ctx.fill(); ctx.stroke();
   }
   cSweep.cv.addEventListener('pointermove', (ev) => {
