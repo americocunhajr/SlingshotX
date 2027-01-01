@@ -8,6 +8,7 @@
 /* SlingshotX simulator: user interface, animation and analysis panels. */
 (function () {
   'use strict';
+  document.getElementById('controls').addEventListener('submit', event => event.preventDefault());
   const core = window.SlingshotCore;
   const MODEL = window.SLINGSHOT_MODEL;
   const GEOM = MODEL.geometry;

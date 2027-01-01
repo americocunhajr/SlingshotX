@@ -9,6 +9,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <meta name="author" content="Americo Cunha Jr">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f141a">
@@ -40,7 +43,7 @@
     <figcaption id="device-caption"><b>(a)</b> The device in the moving frame. Displacements are magnified; the dimension line shows the current gap between pad and striker.</figcaption>
   </figure>
 
-  <form class="controls" id="controls" onsubmit="return false">
+  <form class="controls" id="controls">
     <fieldset>
       <legend>Internal pendulum</legend>
       <div class="segmented">
